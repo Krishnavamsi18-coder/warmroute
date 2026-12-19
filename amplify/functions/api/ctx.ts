@@ -24,7 +24,8 @@ export function ctxFrom(event: AppSyncResolverEvent<Record<string, unknown>>): C
     groups,
     isAdmin: groups.includes('ADMIN'),
     args: event.arguments ?? {},
-    field: event.info.fieldName,
+    // Amplify Gen 2 passes { typeName, fieldName, arguments, identity } (fieldName at the top level).
+    field: (event as unknown as { fieldName?: string }).fieldName ?? event.info?.fieldName,
   };
 }
 

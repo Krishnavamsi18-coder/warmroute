@@ -250,12 +250,13 @@ const routes: Record<string, (a: Args) => Promise<unknown>> = {
 };
 
 export const handler = async (event: AppSyncResolverEvent<Args>) => {
-  const fn = routes[event.info.fieldName];
-  if (!fn) throw new Error(`Unknown field ${event.info.fieldName}`);
+  const field = (event as unknown as { fieldName?: string }).fieldName ?? event.info?.fieldName ?? '';
+  const fn = routes[field];
+  if (!fn) throw new Error(`Unknown field ${field}`);
   try {
     return await fn(event.arguments ?? {});
   } catch (e) {
-    console.error(event.info.fieldName, e);
+    console.error(field, e);
     return { ok: false, error: 'server_error' };
   }
 };

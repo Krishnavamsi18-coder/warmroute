@@ -20,7 +20,7 @@ function AfterSignIn() {
 }
 
 export function SignIn() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const s = useSession();
   const [params] = useSearchParams();
   const next = params.get('next');
@@ -30,7 +30,7 @@ export function SignIn() {
     <main className="mx-auto max-w-md px-4 py-8">
       <h1 className="text-2xl font-extrabold mb-2">{t('auth.welcomeBack')}</h1>
       <p className="text-slate-300 mb-6">{t('auth.privacyNote')}</p>
-      <Authenticator socialProviders={custom.googleEnabled ? ['google'] : undefined}>{() => <AfterSignIn />}</Authenticator>
+      <Authenticator key={i18n.language} socialProviders={custom.googleEnabled ? ['google'] : undefined}>{() => <AfterSignIn />}</Authenticator>
       <p className="mt-6 text-sm text-paper/60">{t('auth.demoHint')}</p>
     </main>
   );

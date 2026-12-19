@@ -102,3 +102,16 @@ html[lang="hi"] body { line-height: 1.65; }
 .lantern { animation: lantern-breathe 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .lantern { animation: none; box-shadow: 0 0 60px 12px rgba(245,158,11,.3); } }
 :focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+
+[data-amplify-authenticator] input::placeholder { color: #94A3B8; opacity: 1; }
+[data-amplify-authenticator] {
+  --amplify-components-button-link-color: var(--color-ember-400);
+  --amplify-components-button-link-hover-color: var(--color-ember-500);
+  --amplify-components-button-link-hover-background-color: transparent;
+  --amplify-components-button-link-focus-background-color: transparent;
+  --amplify-components-button-link-active-background-color: transparent;
+  --amplify-components-passwordfield-button-color: #CBD5E1;
+  --amplify-components-fieldcontrol-focus-border-color: var(--color-ember-500);
+  --amplify-components-button-primary-font-weight: 700;
+}
+[data-amplify-authenticator] [data-amplify-router] { border-radius: 18px; overflow: hidden; }

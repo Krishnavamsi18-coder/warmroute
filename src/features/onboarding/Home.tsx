@@ -36,7 +36,13 @@ function CitizenHome() {
   const hi = L === 'hi';
 
   useEffect(() => {
-    const sub = client.models.Shelter.observeQuery().subscribe({ next: ({ items }) => setShelters(items as Shelter[]), error: () => setShelters([]) });
+    const sub = client.models.Shelter.observeQuery().subscribe({
+      next: ({ items }) => {
+        setShelters(items as Shelter[]);
+        try { localStorage.setItem('warmroute.shelters', JSON.stringify({ at: Date.now(), items: (items as Shelter[]).filter((x) => x.openTonight).map((x) => ({ nameEn: x.nameEn, nameHi: x.nameHi, free: freeBeds(x) })) })); } catch { /* storage full */ }
+      },
+      error: () => setShelters([]),
+    });
     call<League>(client.queries.leagues()).then(setLeague).catch(() => setLeague(null));
     return () => sub.unsubscribe();
   }, []);

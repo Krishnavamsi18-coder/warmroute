@@ -234,7 +234,7 @@ async function emailReport(to: string[], s: Stats, html: string, pdf: Uint8Array
   }
 }
 
-export const handler = async (event: { info?: { fieldName?: string }; identity?: { sub?: string } }) => {
+export const handler = async (event: { fieldName?: string; info?: { fieldName?: string }; identity?: { sub?: string } }) => {
   try {
     const c = await db();
     const s = await computeStats();
@@ -250,7 +250,7 @@ export const handler = async (event: { info?: { fieldName?: string }; identity?:
     const rec = must(
       await c.models.WeeklyReport.create({
         weekStart: s.weekStart, pdfKey, htmlEn, htmlHi, stats: JSON.stringify({ ...s, narrativeSource: n.source }), sentTo: to, emailStatus,
-        generatedBy: event?.info?.fieldName ? (event.identity?.sub ?? 'user') : 'schedule', createdAt: nowIso(),
+        generatedBy: event?.fieldName ?? event?.info?.fieldName ? (event.identity?.sub ?? 'user') : 'schedule', createdAt: nowIso(),
       }),
     );
     return { ok: true, reportId: rec!.id, emailStatus, narrativeSource: n.source };
