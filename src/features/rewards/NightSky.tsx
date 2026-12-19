@@ -5,7 +5,6 @@ import { client, call } from '../../lib/api';
 import { fmtDate, fmtNum } from '../../lib/format';
 import { Empty, PageTitle, Sheet, Spinner } from '../../components/ui';
 import { GoalBar } from '../onboarding/Home';
-import { DELHI_BBOX } from '../../../shared/geo';
 
 interface Star { id: string; zone: string; lat: number; lng: number; date: string; temp?: number | null; kind: string; points: number; summaryEn?: string; summaryHi?: string; placeName: string; gratitude?: string | null }
 interface Sky { stars: Star[]; constellations: { zone: string; nameEn: string; nameHi: string; count: number }[]; points: number; tier: string; badges: string[]; trustScore: number; verified: number; streak: number }
@@ -13,10 +12,6 @@ interface League { rows: { mohalla: string; warmthIndex: number; helps: number; 
 
 const W = 1000;
 const H = 760;
-const project = (lat: number, lng: number) => ({
-  x: ((lng - DELHI_BBOX.minLng) / (DELHI_BBOX.maxLng - DELHI_BBOX.minLng)) * W,
-  y: (1 - (lat - DELHI_BBOX.minLat) / (DELHI_BBOX.maxLat - DELHI_BBOX.minLat)) * H,
-});
 const jitter = (id: string, k: number) => ((id.charCodeAt(k % id.length) * 37 + k * 11) % 40) - 20;
 
 export function NightSky() {
@@ -34,10 +29,23 @@ export function NightSky() {
     call<League>(client.queries.leagues()).then(setLeague).catch(() => null);
   }, []);
 
-  const placed = useMemo(() => (sky?.stars ?? []).map((s, i) => {
-    const p = project(s.lat, s.lng);
-    return { ...s, x: p.x + jitter(s.id, i), y: p.y + jitter(s.id, i + 3) };
-  }), [sky]);
+  // Fit the sky to where the user's stars are (padded), so a few neighbourhoods fill the frame like a constellation.
+  const placed = useMemo(() => {
+    const stars = sky?.stars ?? [];
+    if (!stars.length) return [];
+    const lats = stars.map((s) => s.lat), lngs = stars.map((s) => s.lng);
+    const pad = 0.025;
+    let minLat = Math.min(...lats) - pad, maxLat = Math.max(...lats) + pad, minLng = Math.min(...lngs) - pad, maxLng = Math.max(...lngs) + pad;
+    const span = Math.max(maxLat - minLat, (maxLng - minLng) * (H / W), 0.08);
+    const cLat = (minLat + maxLat) / 2, cLng = (minLng + maxLng) / 2;
+    minLat = cLat - span / 2; maxLat = cLat + span / 2;
+    minLng = cLng - (span * W) / H / 2; maxLng = cLng + (span * W) / H / 2;
+    return stars.map((s, i) => ({
+      ...s,
+      x: ((s.lng - minLng) / (maxLng - minLng)) * W + jitter(s.id, i),
+      y: (1 - (s.lat - minLat) / (maxLat - minLat)) * H + jitter(s.id, i + 3),
+    }));
+  }, [sky]);
   const lines = useMemo(() => {
     const byZone = new Map<string, typeof placed>();
     placed.forEach((s) => byZone.set(s.zone, [...(byZone.get(s.zone) ?? []), s]));

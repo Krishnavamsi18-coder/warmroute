@@ -8,8 +8,8 @@ import { fmtNum } from '../lib/format';
 export function PageTitle({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-[1.85rem] leading-tight font-extrabold tracking-tight text-paper">{title}</h1>
+      <div className="min-w-0 max-w-full">
+        <h1 className="text-[1.85rem] leading-tight font-extrabold tracking-tight text-paper break-words">{title}</h1>
         {sub && <p className="mt-1 text-paper/70 max-w-prose">{sub}</p>}
       </div>
       {children}
