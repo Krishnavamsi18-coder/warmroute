@@ -1,0 +1,101 @@
+{
+  "app": {
+    "name": "WarmRoute",
+    "tagline": "No one should spend a cold night alone.",
+    "taglineRoman": "Koi bhi raat thand mein akela na guzaare.",
+    "simulated": "Simulated data"
+  },
+  "lang": {
+    "title": "Choose your language",
+    "subtitle": "You can change this any time from the top bar.",
+    "en": "English",
+    "hi": "हिन्दी",
+    "enHint": "Continue in English",
+    "hiHint": "हिन्दी में आगे बढ़ें",
+    "switchTo": "हिन्दी",
+    "bilingualTitle": "Choose your language · अपनी भाषा चुनें"
+  },
+  "landing": {
+    "headline": "Seen someone sleeping in the cold?",
+    "body": "WarmRoute sends the nearest verified NGO officer, finds a shelter bed that is actually free, and lets you know when help arrives.",
+    "cta": "Get started",
+    "liveShelters": "See shelter beds live",
+    "how1Title": "You report",
+    "how1Body": "Drop a pin. No photos of people, ever.",
+    "how2Title": "An officer comes",
+    "how2Body": "The nearest verified NGO officer accepts within a minute.",
+    "how3Title": "They choose",
+    "how3Body": "A blanket, a shelter bed, food, a doctor — or to be left alone.",
+    "emergency": "Someone not responding or injured? Call 112 first."
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "google": "Continue with Google",
+    "or": "or use email",
+    "welcomeBack": "Welcome to WarmRoute",
+    "privacyNote": "We never share your phone or email with officers. Location is used only on the screens that need it."
+  },
+  "onboarding": {
+    "title": "How would you like to help?",
+    "subtitle": "Everyone starts as a citizen. You can add one more role.",
+    "continue": "Continue",
+    "saving": "Saving…",
+    "inviteCode": "Invite code",
+    "inviteCodeHint": "Government officials get a code from the WarmRoute team.",
+    "displayName": "What should we call you?",
+    "mohalla": "Your neighbourhood (mohalla)",
+    "mohallaPlaceholder": "e.g. Lajpat Nagar",
+    "roles": {
+      "CITIZEN": {
+        "title": "Citizen",
+        "body": "Report someone in the cold and follow help as it arrives."
+      },
+      "OFFICER": {
+        "title": "NGO officer",
+        "body": "Go on duty, accept nearby jobs, hand over blankets, guide people to shelters. Needs verification."
+      },
+      "SHELTER_MANAGER": {
+        "title": "Shelter manager",
+        "body": "Keep your rain basera's free beds and blankets up to date. Needs approval."
+      },
+      "DONOR": {
+        "title": "Donor / drive organiser",
+        "body": "See where blankets are really needed and follow every blanket you give."
+      },
+      "AUTHORITY": {
+        "title": "Government authority",
+        "body": "Weekly reports, live occupancy and exports. Invite only."
+      }
+    },
+    "pending": "Thanks! Your {{role}} application is recorded. You can use WarmRoute as a citizen while we verify you.",
+    "invalidInvite": "That invite code didn't work. Check it with the WarmRoute team, or continue as a citizen.",
+    "error": "Something went wrong while saving. Please try again."
+  },
+  "nav": {
+    "home": "Home",
+    "live": "Live shelters",
+    "role": "Role",
+    "language": "Language"
+  },
+  "roles": {
+    "CITIZEN": "Citizen",
+    "OFFICER": "NGO officer",
+    "SHELTER_MANAGER": "Shelter manager",
+    "DONOR": "Donor",
+    "AUTHORITY": "Authority",
+    "ADMIN": "Admin"
+  },
+  "home": {
+    "greeting": "Namaste, {{name}}",
+    "reportCta": "Report someone in the cold",
+    "comingNext": "This part of WarmRoute is being switched on. Check back shortly.",
+    "call112": "Call 112"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "notConfigured": "The WarmRoute backend is not connected yet. Run the Amplify sandbox to create it."
+  }
+}
