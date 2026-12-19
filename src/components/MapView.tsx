@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
+// MapLibre 6 loads its worker relative to its own module; give it a Vite-bundled worker so dev and build both work.
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+maplibregl.setWorkerUrl(workerUrl);
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { Feature, FeatureCollection } from 'geojson';
 import { useTranslation } from 'react-i18next';
@@ -172,7 +175,7 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
 
   return (
     <div className={`relative overflow-hidden rounded-[18px] border border-white/10 ${className}`}>
-      <div ref={ref} className="absolute inset-0" role="region" aria-label={ariaLabel} />
+      <div ref={ref} className="h-full w-full" role="region" aria-label={ariaLabel} />
       {fallback && <span className="absolute left-2 bottom-2 z-10 rounded-md bg-night-900/80 px-2 py-1 text-xs text-paper/70">{t('map.fallback')}</span>}
     </div>
   );

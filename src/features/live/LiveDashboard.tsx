@@ -45,7 +45,7 @@ export function LiveDashboard() {
     const sub = client.models.Shelter.observeQuery({ authMode }).subscribe({ next: ({ items }) => {
       setShelters(items);
       try { localStorage.setItem('warmroute.shelters', JSON.stringify({ at: Date.now(), items: items.filter((x) => x.openTonight).map((x) => ({ nameEn: x.nameEn, nameHi: x.nameHi, free: freeBeds(x) })) })); } catch { /* storage full */ }
-    }, error: () => setShelters([]) });
+    }, error: () => setShelters((cur) => cur ?? []) });
     const load = () => {
       call<{ officersOnDuty: number }>(client.queries.publicStats({ authMode })).then(setStats).catch(() => null);
       if (s.groups.includes('ADMIN') || s.groups.includes('AUTHORITY')) call<{ cards: { openReports: number } }>(client.queries.insights({ days: 1 })).then((r) => setOpenReports(r.cards.openReports)).catch(() => null);

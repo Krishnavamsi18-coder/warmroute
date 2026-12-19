@@ -44,7 +44,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         groups, profile: profile ?? null,
       });
       setActive((cur) => {
-        if (groups.includes(cur)) return cur;
+        // Respect an explicit choice; otherwise default to the most specific role the user holds.
+        const stored = localStorage.getItem(ACTIVE_KEY) as Role | null;
+        if (stored && groups.includes(stored) && stored === cur) return cur;
         return ROLE_PRIORITY.find((r) => groups.includes(r)) ?? 'CITIZEN';
       });
     } catch {

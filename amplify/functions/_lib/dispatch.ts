@@ -173,7 +173,8 @@ export async function checkReport(reportId: string): Promise<string> {
   if ((report.status === 'OFFERED' || report.status === 'PRECONFIRM') && report.currentOfferId && report.offerExpiresAt && new Date(report.offerExpiresAt).getTime() < now) {
     return (await closeOfferAndRedispatch(report, report.currentOfferId, 'TIMEOUT')).status;
   }
-  if (report.status === 'NEW') return (await dispatchReport(report.id)).status;
+  // submitReport dispatches synchronously; only rescue NEW reports that have been stuck for 20 s (avoids duplicate offers).
+  if (report.status === 'NEW') return now - new Date(report.createdAt).getTime() > 20_000 ? (await dispatchReport(report.id)).status : 'NEW';
   if (report.status === 'ESCALATED' && report.escalatedAt) {
     const sinceEsc = now - new Date(report.escalatedAt).getTime();
     const sinceLast = now - new Date(report.lastDispatchAt ?? report.escalatedAt).getTime();

@@ -61,14 +61,14 @@ export function SosButton() {
     <>
       <button
         type="button"
-        className="fixed z-40 right-4 bottom-24 sm:bottom-6 h-[72px] w-[72px] rounded-full bg-danger-600 text-white font-extrabold shadow-[0_0_30px_rgba(239,68,68,.5)] select-none touch-none"
+        className="fixed z-40 right-3 bottom-[5.5rem] sm:bottom-6 h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-danger-600 text-white font-extrabold shadow-[0_0_30px_rgba(239,68,68,.5)] select-none touch-none"
         aria-label={t('sos.button')}
         onPointerDown={begin} onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
         onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !timer.current) begin(); }}
         onKeyUp={end}
         onContextMenu={(e) => e.preventDefault()}
       >
-        <svg className="absolute inset-0 -rotate-90" viewBox="0 0 72 72" aria-hidden>
+        <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 72 72" aria-hidden>
           <circle cx="36" cy="36" r={r} stroke="rgba(255,255,255,.95)" strokeWidth="5" fill="none" strokeDasharray={c} strokeDashoffset={c * (1 - progress)} />
         </svg>
         <span className="relative text-lg">SOS</span>

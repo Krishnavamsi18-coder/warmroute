@@ -23,7 +23,7 @@ export function Authority() {
         setReports(sorted);
         setSel((cur: WR | null) => cur ?? sorted[0] ?? null);
       },
-      error: () => setReports([]),
+      error: () => setReports((cur) => cur ?? []),
     });
     return () => sub.unsubscribe();
   }, []);

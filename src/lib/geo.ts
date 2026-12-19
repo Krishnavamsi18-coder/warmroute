@@ -9,7 +9,7 @@ export const hasLocationKey = () => Boolean(key());
 
 /** Amazon Location v2 map style (dark), or OpenStreetMap raster fallback. */
 export function mapStyle(): string | StyleSpecification {
-  if (key()) return `https://maps.geo.${REGION}.amazonaws.com/v2/styles/Standard/descriptors?key=${key()}&color-scheme=Dark`;
+  if (key()) return `https://maps.geo.${REGION}.amazonaws.com/v2/styles/Standard/descriptor?key=${key()}&color-scheme=Dark`;
   return osmStyle;
 }
 
@@ -45,16 +45,16 @@ export async function reverseGeocode(lat: number, lng: number, lang = 'en'): Pro
 export interface PlaceHit { title: string; lat: number; lng: number }
 
 /** Landmark search filtered to Delhi. */
-export async function searchPlaces(text: string, near?: { lat: number; lng: number }): Promise<PlaceHit[]> {
+export async function searchPlaces(text: string, _near?: { lat: number; lng: number }): Promise<PlaceHit[]> {
+  void _near;
   if (!key() || text.trim().length < 3) return [];
   const b = DELHI_BBOX;
   const r = await post<{ ResultItems?: { Title?: string; Position?: [number, number] }[] }>(
     `https://places.geo.${REGION}.amazonaws.com/v2/search-text?key=${key()}`,
     {
+      // SearchText takes either BiasPosition or Filter.BoundingBox, not both — keep results inside Delhi.
       QueryText: text, MaxResults: 6,
-      ...(near ? { BiasPosition: [near.lng, near.lat] } : {}),
       Filter: { BoundingBox: [b.minLng, b.minLat, b.maxLng, b.maxLat], IncludeCountries: ['IND'] },
-      ...(near ? {} : { BiasPosition: [77.209, 28.6139] }),
     },
   ).catch(() => ({ ResultItems: [] }));
   return (r.ResultItems ?? []).filter((i) => i.Position).map((i) => ({ title: i.Title ?? '', lng: i.Position![0], lat: i.Position![1] }));

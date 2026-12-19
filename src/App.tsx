@@ -72,7 +72,7 @@ function Shell() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
       <Header />
       <ColdBanner />
-      <div id="main" className={s.signedIn && s.profile ? 'pb-24' : ''}>
+      <div id="main" className={s.signedIn && s.profile ? 'pb-40' : ''}>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Root />} />
@@ -103,7 +103,7 @@ function Shell() {
         </Suspense>
       </div>
       {s.signedIn && s.profile && <SosButton />}
-      <Suspense fallback={null}><HelperChat /></Suspense>
+      {!(s.signedIn && s.profile) && <Suspense fallback={null}><HelperChat /></Suspense>}
       <BottomNav />
     </>
   );

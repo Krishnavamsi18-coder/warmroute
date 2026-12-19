@@ -41,7 +41,7 @@ function CitizenHome() {
         setShelters(items as Shelter[]);
         try { localStorage.setItem('warmroute.shelters', JSON.stringify({ at: Date.now(), items: (items as Shelter[]).filter((x) => x.openTonight).map((x) => ({ nameEn: x.nameEn, nameHi: x.nameHi, free: freeBeds(x) })) })); } catch { /* storage full */ }
       },
-      error: () => setShelters([]),
+      error: () => setShelters((cur) => cur ?? []),
     });
     call<League>(client.queries.leagues()).then(setLeague).catch(() => setLeague(null));
     return () => sub.unsubscribe();

@@ -84,9 +84,11 @@ const apiKey = new location.CfnAPIKey(geoStack, 'BrowserKey', {
   keyName,
   description: 'WarmRoute browser key: map tiles, reverse geocode, autocomplete, routes',
   noExpiry: true,
+  forceUpdate: true, // the key is in use; restriction changes need explicit confirmation
   restrictions: {
     allowActions: [
-      'geo-maps:GetTile', 'geo-maps:GetStaticMap',
+      // Map styles need descriptor + sprites + glyphs + tiles; key restrictions only accept 'geo-maps:*' for that.
+      'geo-maps:*',
       'geo-places:ReverseGeocode', 'geo-places:Autocomplete', 'geo-places:GetPlace', 'geo-places:Suggest', 'geo-places:SearchText',
       'geo-routes:CalculateRoutes',
     ],

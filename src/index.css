@@ -115,3 +115,7 @@ html[lang="hi"] body { line-height: 1.65; }
   --amplify-components-button-primary-font-weight: 700;
 }
 [data-amplify-authenticator] [data-amplify-router] { border-radius: 18px; overflow: hidden; }
+
+/* Chip rows scroll sideways on phones without showing a scrollbar */
+.overflow-x-auto { scrollbar-width: none; }
+.overflow-x-auto::-webkit-scrollbar { display: none; }

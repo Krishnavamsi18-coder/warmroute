@@ -465,7 +465,7 @@ async function tick(acceptDelaySec: number) {
         }
       }
       const wishes = ['blanket', ...(job.holdId ? ['shelter'] : []), ...(Math.random() < 0.3 ? ['food'] : [])];
-      await jobAction(ctx({ action: 'COMPLETE', wishes, gratitude: pick(['He smiled and said shukriya.', 'Woh boli — aaj bachche garam soyenge.', 'Thank you for not walking past.']) }, 'jobAction'));
+      await jobAction(ctx({ action: 'COMPLETE', wishes, gratitude: pick(['They smiled and said shukriya.', 'Thank you for not walking past.', 'Garam kambal ke liye dhanyavaad, unhone kaha.']) }, 'jobAction'));
       if (job.holdId) {
         const hold = must(await c.models.BedHold.get({ id: job.holdId }));
         if (hold) {

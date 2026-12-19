@@ -16,7 +16,7 @@ export function Community() {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [filter, setFilter] = useState<string>('all');
   useEffect(() => {
-    const sub = client.models.Post.observeQuery().subscribe({ next: ({ items }) => setPosts(items), error: () => setPosts([]) });
+    const sub = client.models.Post.observeQuery().subscribe({ next: ({ items }) => setPosts(items), error: () => setPosts((cur) => cur ?? []) });
     return () => sub.unsubscribe();
   }, []);
   const visible = (posts ?? []).filter((p) => p.moderationStatus === 'APPROVED' && (filter === 'all' || p.type === filter)).sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''));

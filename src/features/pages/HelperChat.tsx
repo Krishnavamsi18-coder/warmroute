@@ -8,7 +8,7 @@ import { CloseButton, Spinner } from '../../components/ui';
 type Msg = { role: 'user' | 'assistant'; text: string };
 
 /** WarmRoute Helper: bilingual help chat (Bedrock agent when enabled; rule-based answers + nearest-shelter tool otherwise). */
-export function HelperChat() {
+export function HelperChat({ inHeader = false }: { inHeader?: boolean }) {
   const { t, i18n } = useTranslation();
   const s = useSession();
   const [open, setOpen] = useState(false);
@@ -34,12 +34,12 @@ export function HelperChat() {
 
   return (
     <>
-      <button className={`fixed z-40 left-4 ${s.signedIn && s.profile ? 'bottom-24' : 'bottom-6'} sm:bottom-6 h-14 px-4 rounded-full bg-night-700 border border-white/15 shadow-lg flex items-center gap-2 font-semibold`} onClick={() => setOpen(true)} aria-label={t('helper.open')}>
+      <button className={inHeader ? 'btn-ghost !min-h-12 !w-12 !p-0 rounded-full' : 'fixed z-40 left-4 bottom-6 h-14 px-4 rounded-full bg-night-700 border border-white/15 shadow-lg flex items-center gap-2 font-semibold'} onClick={() => setOpen(true)} aria-label={t('helper.open')}>
         <svg viewBox="0 0 24 24" className="h-5 w-5 text-ember-400" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M4 5h16v11H9l-5 4z" /></svg>
-        <span className="hidden sm:inline">{t('helper.label')}</span>
+        {!inHeader && <span className="hidden sm:inline">{t('helper.label')}</span>}
       </button>
       {open && (
-        <div className="fixed inset-0 sm:inset-auto sm:left-4 sm:bottom-24 sm:w-[380px] sm:h-[560px] z-50 bg-night-800 sm:rounded-[20px] border border-white/10 flex flex-col" role="dialog" aria-label={t('helper.title')}>
+        <div className="fixed inset-0 sm:inset-auto sm:right-4 sm:top-20 sm:w-[380px] sm:h-[560px] z-50 text-left bg-night-800 sm:rounded-[20px] border border-white/10 flex flex-col" role="dialog" aria-label={t('helper.title')}>
           <div className="flex items-center justify-between p-4 border-b border-white/8">
             <div><p className="font-bold">{t('helper.title')}</p><p className="text-xs text-paper/60">{t('helper.sub')}</p></div>
             <CloseButton onClick={() => setOpen(false)} />

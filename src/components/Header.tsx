@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+const HelperChat = lazy(() => import('../features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { setLang } from '../lib/i18n';
@@ -96,6 +97,7 @@ export function Header() {
             </select>
           </label>
         )}
+        {s.signedIn && s.profile && <Suspense fallback={null}><HelperChat inHeader /></Suspense>}
         {s.signedIn && <Bell />}
         <button className="btn-ghost !px-3 !min-h-12 text-sm" onClick={() => setLang(i18n.language === 'hi' ? 'en' : 'hi')} aria-label={t('nav.language')} lang={i18n.language === 'hi' ? 'en' : 'hi'}>
           {t('lang.switchTo')}
