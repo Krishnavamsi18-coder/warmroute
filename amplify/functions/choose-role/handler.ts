@@ -4,7 +4,6 @@ import {
   AdminAddUserToGroupCommand,
   AdminListGroupsForUserCommand,
 } from '@aws-sdk/client-cognito-identity-provider';
-import { env } from '$amplify/env/choose-role';
 
 const cognito = new CognitoIdentityProviderClient();
 
@@ -22,7 +21,7 @@ export const handler: Handler = async (event) => {
   const username = identity?.username;
   if (!username) throw new Error('Not signed in');
   const { role, inviteCode } = event.arguments;
-  const UserPoolId = env.AMPLIFY_AUTH_USERPOOL_ID;
+  const UserPoolId = process.env.AMPLIFY_AUTH_USERPOOL_ID!;
 
   const add = (GroupName: string) =>
     cognito.send(new AdminAddUserToGroupCommand({ UserPoolId, Username: username, GroupName }));
@@ -36,7 +35,7 @@ export const handler: Handler = async (event) => {
   if (role === 'DONOR') {
     await add('DONOR');
   } else if (role === 'AUTHORITY') {
-    if (inviteCode && inviteCode.trim() === env.AUTHORITY_INVITE_CODE) {
+    if (inviteCode && inviteCode.trim() === process.env.AUTHORITY_INVITE_CODE) {
       await add('AUTHORITY');
     } else {
       status = 'REJECTED';

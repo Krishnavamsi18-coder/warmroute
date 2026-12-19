@@ -34,3 +34,6 @@ amplifyconfiguration*
 .amplify
 amplify_outputs*
 amplifyconfiguration*
+.invite-code.local
+seed-result.json
+.sandbox-deploy.log

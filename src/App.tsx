@@ -1,18 +1,112 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { SessionProvider, useSession } from './app/session';
-import { Header } from './components/Header';
+import { lazy, Suspense, type ReactNode } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { SessionProvider, useSession, type Role } from './app/session';
+import { Header, BottomNav } from './components/Header';
+import { SosButton } from './components/SosButton';
+import { ColdBanner } from './components/ColdBanner';
+import { Spinner } from './components/ui';
 import { getStoredLang } from './lib/i18n';
 import { LanguagePicker } from './features/onboarding/LanguagePicker';
 import { Landing } from './features/onboarding/Landing';
-import { SignIn } from './features/auth/SignIn';
-import { Onboarding } from './features/onboarding/Onboarding';
-import { Home } from './features/onboarding/Home';
+
+const SignIn = lazy(() => import('./features/auth/SignIn').then((m) => ({ default: m.SignIn })));
+const Onboarding = lazy(() => import('./features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
+const Home = lazy(() => import('./features/onboarding/Home').then((m) => ({ default: m.Home })));
+const Apply = lazy(() => import('./features/onboarding/Apply').then((m) => ({ default: m.Apply })));
+const ReportFlow = lazy(() => import('./features/report/ReportFlow').then((m) => ({ default: m.ReportFlow })));
+const ReportStatus = lazy(() => import('./features/report/ReportStatus').then((m) => ({ default: m.ReportStatus })));
+const OfficerConsole = lazy(() => import('./features/officer/OfficerConsole').then((m) => ({ default: m.OfficerConsole })));
+const ManagerConsole = lazy(() => import('./features/manager/ManagerConsole').then((m) => ({ default: m.ManagerConsole })));
+const LiveDashboard = lazy(() => import('./features/live/LiveDashboard').then((m) => ({ default: m.LiveDashboard })));
+const FeedbackPage = lazy(() => import('./features/feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })));
+const SurveyRunner = lazy(() => import('./features/survey/SurveyRunner').then((m) => ({ default: m.SurveyRunner })));
+const Community = lazy(() => import('./features/community/Community').then((m) => ({ default: m.Community })));
+const NightSky = lazy(() => import('./features/rewards/NightSky').then((m) => ({ default: m.NightSky })));
+const VerifyCertificate = lazy(() => import('./features/rewards/VerifyCertificate').then((m) => ({ default: m.VerifyCertificate })));
+const Donate = lazy(() => import('./features/donate/Donate').then((m) => ({ default: m.Donate })));
+const Insights = lazy(() => import('./features/insights/Insights').then((m) => ({ default: m.Insights })));
+const Authority = lazy(() => import('./features/insights/Authority').then((m) => ({ default: m.Authority })));
+const Admin = lazy(() => import('./features/admin/Admin').then((m) => ({ default: m.Admin })));
+const Me = lazy(() => import('./features/pages/Me').then((m) => ({ default: m.Me })));
+const TrustPage = lazy(() => import('./features/pages/Trust').then((m) => ({ default: m.TrustPage })));
+const Promises = lazy(() => import('./features/pages/Promises').then((m) => ({ default: m.Promises })));
+const About = lazy(() => import('./features/pages/About').then((m) => ({ default: m.About })));
+const HelperChat = lazy(() => import('./features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
 
 function Root() {
   const s = useSession();
   if (!getStoredLang()) return <Navigate to="/language" replace />;
+  if (s.loading) return <Loading />;
   if (s.signedIn) return <Navigate to={s.profile ? '/home' : '/onboarding'} replace />;
   return <Landing />;
+}
+
+function Loading() {
+  return <div className="p-8 grid place-items-center"><Spinner /></div>;
+}
+
+/** Route guard: signed in, onboarded, and (optionally) in one of the groups. */
+function Guard({ roles, children }: { roles?: Role[]; children: ReactNode }) {
+  const s = useSession();
+  const { t } = useTranslation();
+  const loc = useLocation();
+  if (s.loading) return <Loading />;
+  if (!s.signedIn) return <Navigate to={`/signin?next=${encodeURIComponent(loc.pathname)}`} replace />;
+  if (!s.profile) return <Navigate to="/onboarding" replace />;
+  if (roles && !roles.some((r) => s.groups.includes(r))) {
+    return (
+      <main className="mx-auto max-w-xl p-6">
+        <h1 className="text-2xl font-bold">{t('guard.title')}</h1>
+        <p className="mt-2 text-paper/75">{t('guard.body')}</p>
+      </main>
+    );
+  }
+  return <>{children}</>;
+}
+
+function Shell() {
+  const s = useSession();
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
+      <Header />
+      <ColdBanner />
+      <div id="main" className={s.signedIn && s.profile ? 'pb-24' : ''}>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route path="/" element={<Root />} />
+            <Route path="/signin" element={<SignIn />} />
+            <Route path="/onboarding" element={<Onboarding />} />
+            <Route path="/live" element={<LiveDashboard />} />
+            <Route path="/feedback/:shelterId" element={<FeedbackPage />} />
+            <Route path="/verify/:certId" element={<VerifyCertificate />} />
+            <Route path="/promises" element={<Promises />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/trust" element={<TrustPage />} />
+            <Route path="/home" element={<Guard><Home /></Guard>} />
+            <Route path="/apply/:kind" element={<Guard><Apply /></Guard>} />
+            <Route path="/report" element={<Guard><ReportFlow /></Guard>} />
+            <Route path="/report/:id" element={<Guard><ReportStatus /></Guard>} />
+            <Route path="/officer" element={<Guard roles={['OFFICER', 'ADMIN']}><OfficerConsole /></Guard>} />
+            <Route path="/survey" element={<Guard roles={['OFFICER', 'ADMIN']}><SurveyRunner /></Guard>} />
+            <Route path="/manager" element={<Guard roles={['SHELTER_MANAGER', 'ADMIN']}><ManagerConsole /></Guard>} />
+            <Route path="/community" element={<Guard><Community /></Guard>} />
+            <Route path="/sky" element={<Guard><NightSky /></Guard>} />
+            <Route path="/donate" element={<Guard><Donate /></Guard>} />
+            <Route path="/insights" element={<Guard roles={['AUTHORITY', 'ADMIN']}><Insights /></Guard>} />
+            <Route path="/authority" element={<Guard roles={['AUTHORITY', 'ADMIN']}><Authority /></Guard>} />
+            <Route path="/admin" element={<Guard roles={['ADMIN']}><Admin /></Guard>} />
+            <Route path="/me" element={<Guard><Me /></Guard>} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </div>
+      {s.signedIn && s.profile && <SosButton />}
+      <Suspense fallback={null}><HelperChat /></Suspense>
+      <BottomNav />
+    </>
+  );
 }
 
 export default function App() {
@@ -21,21 +115,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/language" element={<LanguagePicker />} />
-          <Route
-            path="*"
-            element={
-              <>
-                <Header />
-                <Routes>
-                  <Route path="/" element={<Root />} />
-                  <Route path="/signin" element={<SignIn />} />
-                  <Route path="/onboarding" element={<Onboarding />} />
-                  <Route path="/home" element={<Home />} />
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-              </>
-            }
-          />
+          <Route path="*" element={<Shell />} />
         </Routes>
       </BrowserRouter>
     </SessionProvider>

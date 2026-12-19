@@ -9,19 +9,22 @@
   --color-ember-400: #FBBF24;
   --color-ember-500: #F59E0B;
   --color-ember-600: #F97316;
+  --color-frost-100: #DBEAFE;
   --color-frost-300: #93C5FD;
+  --color-paper: #F5EFE6;
   --color-frost-400: #60A5FA;
   --color-ok-500: #22C55E;
   --color-danger-500: #EF4444;
   --color-danger-600: #DC2626;
   --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-quote: "Noto Serif", "Noto Serif Devanagari", Georgia, serif;
   --radius-card: 16px;
 }
 
 html { font-size: 17px; }
 html[lang="hi"] { --font-sans: "Noto Sans Devanagari", "Noto Sans", system-ui, sans-serif; }
 body {
-  @apply bg-night-900 text-slate-100 antialiased;
+  @apply bg-night-900 text-paper antialiased;
   font-family: var(--font-sans);
   min-height: 100dvh;
 }
@@ -44,6 +47,9 @@ html[lang="hi"] body { line-height: 1.65; }
 }
 @utility glass {
   @apply rounded-[16px] bg-night-900/70 backdrop-blur-md border border-white/10;
+}
+@utility font-quote {
+  font-family: var(--font-quote);
 }
 @utility field {
   @apply w-full min-h-12 rounded-xl bg-night-950/60 border border-white/15 px-4 text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-ember-500;
@@ -82,3 +88,17 @@ html[lang="hi"] body { line-height: 1.65; }
   --amplify-components-divider-label-background-color: var(--color-night-800);
   --amplify-components-divider-label-color: #CBD5E1;
 }
+
+/* MapLibre controls on dark glass */
+.maplibregl-ctrl-group { background: rgba(11,20,38,.85) !important; border: 1px solid rgba(255,255,255,.12); }
+.maplibregl-ctrl-group button span { filter: invert(1); }
+.maplibregl-ctrl-attrib { background: rgba(11,20,38,.7) !important; color: #cbd5e1; font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: #93C5FD; }
+.maplibregl-popup-content { background: #121E36; color: #F5EFE6; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
+.maplibregl-popup-tip { border-top-color: #121E36 !important; border-bottom-color: #121E36 !important; }
+
+/* The lantern: the one bold element */
+@keyframes lantern-breathe { 0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,.45), 0 0 60px 10px rgba(245,158,11,.25); } 50% { box-shadow: 0 0 0 14px rgba(249,115,22,0), 0 0 90px 24px rgba(245,158,11,.35); } }
+.lantern { animation: lantern-breathe 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .lantern { animation: none; box-shadow: 0 0 60px 12px rgba(245,158,11,.3); } }
+:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }

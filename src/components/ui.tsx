@@ -1,0 +1,221 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { speak, listen, voiceInputSupported } from '../lib/speech';
+import { quoteOfTheNight } from '../content/quotes';
+import { fmtNum } from '../lib/format';
+
+export function PageTitle({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="text-[1.85rem] leading-tight font-extrabold tracking-tight text-paper">{title}</h1>
+        {sub && <p className="mt-1 text-paper/70 max-w-prose">{sub}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export function Stepper({ value, onChange, min = 0, max = 999, label, big = false }: { value: number; onChange: (v: number) => void; min?: number; max?: number; label: string; big?: boolean }) {
+  const { t, i18n } = useTranslation();
+  const size = big ? 'h-20 w-20 text-4xl' : 'h-14 w-14 text-2xl';
+  return (
+    <div className="flex items-center gap-3" role="group" aria-label={label}>
+      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.max(min, value - 1))} aria-label={t('ui.decrease', { label })} disabled={value <= min}>−</button>
+      <motion.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-extrabold tabular-nums ${big ? 'text-5xl' : 'text-3xl'}`} aria-live="polite">
+        {fmtNum(value, i18n.language)}
+      </motion.output>
+      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.min(max, value + 1))} aria-label={t('ui.increase', { label })} disabled={value >= max}>+</button>
+    </div>
+  );
+}
+
+export function Chip({ active, onClick, children, tone = 'ember' }: { active: boolean; onClick: () => void; children: ReactNode; tone?: 'ember' | 'danger' }) {
+  const on = tone === 'danger' ? 'bg-danger-600 border-danger-500 text-white' : 'bg-ember-500 border-ember-500 text-night-950';
+  return (
+    <button type="button" aria-pressed={active} onClick={onClick}
+      className={`min-h-12 px-4 rounded-full border font-semibold transition ${active ? on : 'border-white/20 text-paper hover:border-white/40'}`}>
+      {children}
+    </button>
+  );
+}
+
+export function Toggle({ checked, onChange, label, hint }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string }) {
+  return (
+    <label className="flex items-center justify-between gap-4 min-h-14 cursor-pointer">
+      <span>
+        <span className="block font-semibold">{label}</span>
+        {hint && <span className="block text-sm text-paper/60">{hint}</span>}
+      </span>
+      <button type="button" role="switch" aria-checked={checked} aria-label={label} onClick={() => onChange(!checked)}
+        className={`relative h-8 w-14 shrink-0 rounded-full transition ${checked ? 'bg-ok-500' : 'bg-night-600'}`}>
+        <span className={`absolute top-1 h-6 w-6 rounded-full bg-white transition-all ${checked ? 'left-7' : 'left-1'}`} />
+      </button>
+    </label>
+  );
+}
+
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <div className={`animate-pulse rounded-xl bg-night-700/60 ${className}`} aria-hidden />;
+}
+
+export function Empty({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
+  return (
+    <div className="rounded-[16px] border border-dashed border-white/15 p-6 text-center">
+      <p className="font-semibold text-paper">{title}</p>
+      {body && <p className="mt-1 text-paper/65">{body}</p>}
+      {action && <div className="mt-4 flex justify-center">{action}</div>}
+    </div>
+  );
+}
+
+export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | 'error' | 'ok'; children: ReactNode }) {
+  const map = {
+    info: 'border-frost-300/40 bg-frost-300/10 text-frost-100',
+    warn: 'border-ember-500/50 bg-ember-500/10 text-amber-100',
+    error: 'border-danger-500/50 bg-danger-500/10 text-red-100',
+    ok: 'border-ok-500/50 bg-ok-500/10 text-green-100',
+  } as const;
+  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-[14px] border px-4 py-3 ${map[tone]}`}>{children}</div>;
+}
+
+/** Circular countdown ring (offers, holds). */
+export function Ring({ seconds, total, size = 120, children }: { seconds: number; total: number; size?: number; children?: ReactNode }) {
+  const r = size / 2 - 8;
+  const c = 2 * Math.PI * r;
+  const frac = Math.max(0, Math.min(1, seconds / total));
+  return (
+    <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90" aria-hidden>
+        <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,.12)" strokeWidth="8" fill="none" />
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={frac > 0.3 ? '#F59E0B' : '#EF4444'} strokeWidth="8" fill="none" strokeLinecap="round"
+          strokeDasharray={c} strokeDashoffset={c * (1 - frac)} style={{ transition: 'stroke-dashoffset 1s linear' }} />
+      </svg>
+      <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
+    </div>
+  );
+}
+
+export function useCountdown(until?: string | null) {
+  const [left, setLeft] = useState(() => (until ? Math.max(0, Math.round((new Date(until).getTime() - Date.now()) / 1000)) : 0));
+  useEffect(() => {
+    if (!until) return;
+    const tick = () => setLeft(Math.max(0, Math.round((new Date(until).getTime() - Date.now()) / 1000)));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [until]);
+  return left;
+}
+
+/** Polly read-aloud button. */
+export function ReadAloud({ text, lang, label, className = '' }: { text: string; lang?: 'en' | 'hi'; label?: string; className?: string }) {
+  const { t, i18n } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const l = lang ?? (i18n.language === 'hi' ? 'hi' : 'en');
+  return (
+    <button type="button" className={`btn-ghost !min-h-12 !px-3 text-sm ${className}`} disabled={busy}
+      onClick={async () => { setBusy(true); await speak(text, l); setBusy(false); }} aria-label={label ?? t('ui.readAloud')}>
+      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+      <span>{label ?? t('ui.readAloud')}</span>
+    </button>
+  );
+}
+
+/** Web Speech voice input (hi-IN / en-IN) with a typed fallback hint when unsupported. */
+export function MicButton({ onText, maxMs = 15000 }: { onText: (text: string) => void; maxMs?: number }) {
+  const { t, i18n } = useTranslation();
+  const [on, setOn] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const stop = useRef<null | (() => void)>(null);
+  if (!voiceInputSupported()) return <p className="text-sm text-paper/60">{t('ui.voiceUnsupported')}</p>;
+  return (
+    <div className="flex items-center gap-2">
+      <button type="button" aria-pressed={on} className={`btn ${on ? 'bg-danger-600 text-white' : 'btn-ghost'}`}
+        onClick={() => {
+          if (on) { stop.current?.(); setOn(false); return; }
+          setErr(null); setOn(true);
+          stop.current = listen(i18n.language === 'hi' ? 'hi' : 'en', (text) => onText(text), (e) => { setOn(false); if (e && e !== 'aborted' && e !== 'no-speech') setErr(e); }, maxMs);
+        }}>
+        <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="2"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+        {on ? t('ui.stopListening') : t('ui.speak')}
+      </button>
+      {on && <span className="text-sm text-ember-400 animate-pulse">{t('ui.listening')}</span>}
+      {err && <span className="text-sm text-red-200">{t('ui.voiceError')}</span>}
+    </div>
+  );
+}
+
+/** Quote of the night — the one serif moment in the interface. */
+export function QuoteCard({ seed, tempC, compact = false }: { seed?: number | null; tempC?: number | null; compact?: boolean }) {
+  const { t, i18n } = useTranslation();
+  const q = quoteOfTheNight(seed);
+  const hi = i18n.language === 'hi';
+  return (
+    <figure className={`relative overflow-hidden rounded-[20px] border border-ember-500/25 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(249,115,22,.18),transparent_55%),linear-gradient(180deg,#121E36,#0E182D)] ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
+      <p className="text-sm text-ember-400 font-semibold">{t('quote.title')}{tempC != null ? ` · ${fmtNum(tempC, i18n.language, 1)} °C` : ''}</p>
+      <blockquote className={`mt-3 font-quote text-paper ${compact ? 'text-xl' : 'text-2xl sm:text-[1.75rem]'} leading-snug`}>
+        “{hi ? q.hi : q.en}”
+      </blockquote>
+      <figcaption className="mt-3 text-paper/60">{hi ? q.byHi : q.byEn}</figcaption>
+    </figure>
+  );
+}
+
+export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <motion.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
+            initial={reduce ? false : { y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
+            className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px] bg-night-800 border border-white/10 p-5">
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <h2 className="text-xl font-bold">{title}</h2>
+              <CloseButton onClick={onClose} />
+            </div>
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function CloseButton({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <button type="button" onClick={onClick} className="btn-ghost !min-h-12 !w-12 !p-0 rounded-full" aria-label={t('common.close')}>
+      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  );
+}
+
+export function Stat({ label, value, tone = 'paper', hint }: { label: string; value: ReactNode; tone?: 'paper' | 'ember' | 'frost' | 'ok' | 'danger'; hint?: string }) {
+  const color = { paper: 'text-paper', ember: 'text-ember-400', frost: 'text-frost-300', ok: 'text-ok-500', danger: 'text-danger-500' }[tone];
+  return (
+    <div className="rounded-[14px] bg-night-800/70 border border-white/8 px-4 py-3">
+      <div className={`text-2xl font-extrabold tabular-nums ${color}`}>{value}</div>
+      <div className="text-sm text-paper/70">{label}</div>
+      {hint && <div className="text-xs text-paper/50 mt-0.5">{hint}</div>}
+    </div>
+  );
+}
+
+export function Spinner({ label }: { label?: string }) {
+  const { t } = useTranslation();
+  return (
+    <span className="inline-flex items-center gap-2 text-paper/70" role="status">
+      <span className="h-4 w-4 rounded-full border-2 border-ember-500 border-t-transparent animate-spin" aria-hidden />
+      {label ?? t('common.loading')}
+    </span>
+  );
+}

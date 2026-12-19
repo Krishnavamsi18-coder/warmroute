@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { client } from '../../lib/amplify';
 import { useSession } from '../../app/session';
@@ -12,6 +12,8 @@ export function Onboarding() {
   const { t, i18n } = useTranslation();
   const s = useSession();
   const nav = useNavigate();
+  const [params] = useSearchParams();
+  const next = params.get('next');
   const [choice, setChoice] = useState<Choice>('CITIZEN');
   const [name, setName] = useState(s.name ?? '');
   const [mohalla, setMohalla] = useState('');
@@ -31,6 +33,7 @@ export function Onboarding() {
 
       const base = {
         displayName: name.trim() || s.name || undefined,
+        emergencyContacts: s.email ? [{ name: t('onboarding.selfContact'), email: s.email }] : [],
         preferredLanguage: (i18n.language === 'hi' ? 'hi' : 'en') as 'en' | 'hi',
         mohalla: mohalla.trim() || undefined,
         requestedRole: res.data.status === 'PENDING' ? choice : undefined,
@@ -43,11 +46,10 @@ export function Onboarding() {
 
       await s.refresh(true);
       if (res.data.status === 'PENDING') {
-        setMsg(t('onboarding.pending', { role: t(`roles.${choice}`) }));
-        setTimeout(() => nav('/home', { replace: true }), 2500);
+        nav(`/apply/${choice === 'OFFICER' ? 'officer' : 'manager'}`, { replace: true });
       } else {
         if (choice !== 'CITIZEN') s.setActiveRole(choice);
-        nav('/home', { replace: true });
+        nav(next || '/home', { replace: true });
       }
     } catch {
       setMsg(t('onboarding.error'));
