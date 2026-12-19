@@ -39,3 +39,21 @@ These override the original build prompt wherever they conflict.
 | 23 | Owner-scoped models use `identityClaim('sub')`, so owner fields hold the plain Cognito `sub` and Lambdas can write records on behalf of other users (e.g. offers to officers). |
 | 24 | Offer timeouts: the reporter's and officer's screens call `checkOffer` every 10 s, and the `sweeps` function (EventBridge, every minute) is the backstop. EventBridge's 1-minute minimum makes a scheduler-only 60 s timeout impossible. |
 | 25 | Trust and points live in a separate `Trust` model (owner read-only; Lambda writes) so users can never edit their own score. Handover codes live in `HandoverSecret` (reporter-only read) so officers never see them. |
+
+## Build & test findings (2026-12-20)
+
+| # | Decision | Why |
+|---|---|---|
+| 26 | Custom mutations named `submitReport` / `publishPost` | `createReport` / `createPost` collide with Amplify's generated model mutations. |
+| 27 | Weekly cron uses numeric day-of-week (`30 3 ? * 2 *`) | Amplify's schedule parser rejects `MON`. |
+| 28 | CloudWatch alarm covers 5 functions (10 metrics) | Metric-math alarms allow at most 10 metrics; the dashboard still shows every function. |
+| 29 | Lambda handlers read `event.fieldName` (top level) | Amplify Gen 2 resolver payload is `{ typeName, fieldName, arguments, identity }`, not AppSync's `info`. |
+| 30 | Browser Location key: `geo-maps:*`, `forceUpdate: true`; style URL `/v2/styles/Standard/descriptor` | Key restrictions accept only `geo-maps:*` for full map rendering; in-use keys need ForceUpdate; the path is singular. |
+| 31 | MapLibre 6 worker supplied via `?worker&url` + `setWorkerUrl` | Its default worker URL breaks under Vite dependency pre-bundling. |
+| 32 | Places `SearchText` uses only `Filter.BoundingBox` (Delhi) | `BiasPosition` and `BoundingBox` are mutually exclusive. |
+| 33 | `checkReport` only re-dispatches `NEW` reports older than 20 s | Prevents a duplicate offer race between `submitReport` and the autopilot/sweeps. |
+| 34 | Default active role = most specific group the user holds | Fresh sign-ins of officers otherwise landed on citizen tabs. |
+| 35 | Helper chat launcher lives in the header for signed-in users; floating pill only for guests | Floating bubble covered primary actions on 360 px screens next to SOS. |
+| 36 | Authorization letters are uploaded as photos (JPEG/PNG/WebP) | Keeps one path for Rekognition / Nova image blocks; the form tells users to photograph PDFs. |
+| 37 | `amplify.yml` falls back to `npm install` if `npm ci` fails | Lockfile written by npm 11 locally drifted from the build image's npm. |
+| 38 | Weekly report email attaches the PDF (SES raw email) instead of a 7-day pre-signed link | Pre-signed URLs from Lambda role credentials expire with the session (hours), so a 7-day link would break. The portal serves fresh links on demand. |
