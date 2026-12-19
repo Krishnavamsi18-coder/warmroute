@@ -37,3 +37,5 @@ amplifyconfiguration*
 .invite-code.local
 seed-result.json
 .sandbox-deploy.log
+qa/
+.playwright-mcp/
