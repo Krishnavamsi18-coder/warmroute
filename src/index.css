@@ -148,7 +148,7 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
 /* Header: full nav at the top, collapses after 80 px to logo · Report · Menu (no blur, no jitter) */
 .header-nav, .header-extra { transition: opacity var(--dur-2) var(--ease-move), visibility var(--dur-2); }
 .header-nav.is-collapsed, .header-extra.is-collapsed { opacity: 0; visibility: hidden; pointer-events: none; }
-.header-nav.is-collapsed { position: absolute; }
+.header-nav { position: absolute; left: 50%; transform: translateX(-50%); }
 .live-dot.is-pulsing { animation: live-pulse 1.2s var(--ease-move) 2; }
 @keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgb(35 201 142 / 0.6); } 100% { box-shadow: 0 0 0 10px rgb(35 201 142 / 0); } }
 @media (prefers-reduced-motion: reduce) { .live-dot.is-pulsing { animation: none; } }
@@ -168,3 +168,34 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
   animation: fog-sweep 400ms var(--ease-move) forwards;
 }
 @keyframes fog-sweep { to { transform: translateX(100%); } }
+
+/* Home hero: slow drifting blobs under grain (static with reduced motion) */
+.hero-drift { background: var(--color-night-900); }
+.hero-blob { position: absolute; z-index: -1; border-radius: 9999px; filter: blur(80px); opacity: 0.7; will-change: transform; }
+.hero-blob-a { width: 60vmax; height: 60vmax; left: -20vmax; top: -25vmax; background: radial-gradient(circle, #0F1B33 0%, transparent 70%); animation: drift-a 26s var(--ease-move) infinite alternate; }
+.hero-blob-b { width: 50vmax; height: 50vmax; right: -18vmax; top: 10vmax; background: radial-gradient(circle, #3A5A7A 0%, transparent 70%); opacity: 0.45; animation: drift-b 30s var(--ease-move) infinite alternate; }
+.hero-blob-c { width: 40vmax; height: 40vmax; left: 20vmax; bottom: -28vmax; background: radial-gradient(circle, #F06A1F 0%, transparent 70%); opacity: 0.16; animation: drift-c 22s var(--ease-move) infinite alternate; }
+@keyframes drift-a { to { transform: translate(14vmax, 10vmax); } }
+@keyframes drift-b { to { transform: translate(-12vmax, 8vmax); } }
+@keyframes drift-c { to { transform: translate(10vmax, -6vmax); } }
+.enter { opacity: 0; animation: enter var(--dur-3) var(--ease-enter) forwards; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.explore-mouse { position: relative; display: block; width: 22px; height: 34px; border: 1.75px solid currentColor; border-radius: 9999px; }
+.explore-dot { position: absolute; left: 50%; top: 6px; width: 4px; height: 6px; margin-left: -2px; border-radius: 9999px; background: var(--color-ember-500); animation: scroll-dot 1.8s var(--ease-move) infinite; }
+@keyframes scroll-dot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob, .explore-dot { animation: none; }
+  .enter { animation: none; opacity: 1; }
+}
+
+/* Slogan marquee: two rows, opposite directions, 40 s, pauses on hover; static with reduced motion */
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee-track.is-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-row { flex-wrap: wrap; }
+  .marquee-track[aria-hidden] { display: none; }
+  .marquee-track { flex-wrap: wrap; white-space: normal; }
+}

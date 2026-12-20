@@ -10,6 +10,7 @@ export interface PublicStats {
   peopleHelpedWeek: number;
   peopleHelpedTonight?: number;
   blanketsWeek: number;
+  bedsFilledWeek?: number;
   medianArrivalMinutes: number | null;
   coldNightMode?: boolean | null;
   nightMinTempC?: number | null;

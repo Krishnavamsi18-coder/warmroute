@@ -124,7 +124,7 @@ export function Header() {
             <Logo className="h-8 w-8" />
             <span className="font-display text-lg">{t('app.name')}</span>
           </Link>
-          <nav className={`header-nav hidden items-center gap-1 lg:flex ${collapsed ? 'is-collapsed' : ''}`} aria-label={t('nav.main')} aria-hidden={collapsed || undefined}>
+          <nav className={`header-nav hidden items-center gap-1 xl:flex ${collapsed ? 'is-collapsed' : ''}`} aria-label={t('nav.main')} aria-hidden={collapsed || undefined}>
             {TOP_NAV.map((it) => (
               <NavLink key={it.to} to={it.to} tabIndex={collapsed ? -1 : undefined}
                 className={({ isActive }) => `group relative grid min-h-12 place-items-center px-4 ${isActive ? 'text-ember-400' : 'text-snow/80 hover:text-snow'}`}>
@@ -144,10 +144,10 @@ export function Header() {
               </button>
               {!s.signedIn && <Link to="/signin" tabIndex={collapsed ? -1 : undefined} className="grid min-h-12 place-items-center px-2 font-semibold text-snow/85 hover:text-snow">{t('auth.signIn')}</Link>}
             </div>
-            {s.signedIn && s.profile && <Suspense fallback={null}><HelperChat inHeader /></Suspense>}
+            <Suspense fallback={null}><HelperChat inHeader /></Suspense>
             {s.signedIn && <Bell />}
             <Link to="/report" className="btn-primary !min-h-12 !rounded-full !px-6 text-sm">{t('nav.report')}</Link>
-            <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'lg:hidden'}`} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(true)}>
+            <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'xl:hidden'}`} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(true)}>
               <MenuIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden /> <span className="hidden sm:inline">{t('nav.menu')}</span>
             </button>
           </div>

@@ -33,6 +33,7 @@ export async function publicStats() {
     peopleHelpedWeek: week.reduce((a, o) => a + (o.peopleCount ?? 1), 0),
     peopleHelpedTonight: helpedTonight.reduce((a, o) => a + (o.peopleCount ?? 1), 0),
     blanketsWeek: week.reduce((a, o) => a + (o.blanketsGiven ?? 0), 0),
+    bedsFilledWeek: week.filter((o) => o.shelterId).reduce((a, o) => a + (o.peopleCount ?? 1), 0),
     medianArrivalMinutes: median(week.map((o) => o.minutesToArrival ?? NaN)),
     coldNightMode: state.coldNightMode,
     nightMinTempC: state.nightMinTempC,

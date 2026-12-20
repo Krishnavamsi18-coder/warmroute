@@ -5,6 +5,10 @@ import { Grain } from '../ui/Grain';
 const KEY = 'warmroute.lastVisit';
 const DAY = 86_400_000;
 
+/** Decided once per page load, so the hero can delay its entrance until the loader lifts. */
+export const LOADER_ACTIVE = shouldShow();
+export const ENTRANCE_DELAY_MS = LOADER_ACTIVE ? 1000 : 0;
+
 function shouldShow() {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -17,7 +21,7 @@ function shouldShow() {
 /** First visit in 24 h: the mark draws its outline, the flame catches, then the page fades in (1.1 s). */
 export function Loader() {
   const { t } = useTranslation();
-  const [show] = useState(shouldShow);
+  const [show] = useState(LOADER_ACTIVE);
   const [gone, setGone] = useState(!show);
   useEffect(() => {
     if (!show) return;

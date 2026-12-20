@@ -8,8 +8,9 @@ import { ColdBanner } from './components/ColdBanner';
 import { Spinner, ToastProvider } from './components/ui';
 import { getStoredLang } from './lib/i18n';
 import { LanguagePicker } from './features/onboarding/LanguagePicker';
-import { Landing } from './features/onboarding/Landing';
+import { HomeHero } from './features/home/HomeHero';
 import { lazyPage } from './lib/lazy';
+const HomeRest = lazyPage(() => import('./features/home/HomeRest'));
 import { Loader } from './components/shell/Loader';
 import { FogWipe } from './components/shell/FogWipe';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -36,14 +37,19 @@ const Me = lazyPage(() => import('./features/pages/Me').then((m) => ({ default: 
 const TrustPage = lazyPage(() => import('./features/pages/Trust').then((m) => ({ default: m.TrustPage })));
 const Promises = lazyPage(() => import('./features/pages/Promises').then((m) => ({ default: m.Promises })));
 const About = lazyPage(() => import('./features/pages/About').then((m) => ({ default: m.About })));
-const HelperChat = lazyPage(() => import('./features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
 
 function Root() {
   const s = useSession();
+  const loc = useLocation();
   if (!getStoredLang()) return <Navigate to="/language" replace />;
-  if (s.loading) return <Loading />;
-  if (s.signedIn) return <Navigate to={s.profile ? '/home' : '/onboarding'} replace />;
-  return <Landing />;
+  // Signed-in people land on their dashboard, unless they came for the story film.
+  if (s.signedIn && !loc.hash) return <Navigate to={s.profile ? '/home' : '/onboarding'} replace />;
+  return (
+    <>
+      <HomeHero />
+      <Suspense fallback={<div className="h-[100svh]" />}><HomeRest /></Suspense>
+    </>
+  );
 }
 
 function Loading() {
@@ -113,7 +119,6 @@ function Shell() {
         </ErrorBoundary>
       </div>
       {s.signedIn && s.profile && <SosButton />}
-      {!(s.signedIn && s.profile) && <Suspense fallback={null}><HelperChat /></Suspense>}
       <BottomNav />
     </>
   );
