@@ -92,10 +92,12 @@ for (const [key, [email, run]] of Object.entries(FLOWS).filter(([k]) => !process
   const list = keep.map((f, i) => `file '${path.resolve(f.file).replace(/\\/g, '/')}'\nduration ${Math.max(0.02, (keep[i + 1]?.t ?? end) - f.t).toFixed(3)}`).join('\n');
   const listFile = path.join(dir, 'list.txt');
   fs.writeFileSync(listFile, `ffconcat version 1.0\n${list}\nfile '${path.resolve(keep[keep.length - 1].file).replace(/\\/g, '/')}'\n`);
-  const mp4 = path.join(OUT, `${key}.mp4`);
+  const mp4 = path.join(dir, `${key}.mp4`); // intermediate only: Amplify's SPA rewrite does not serve .mp4
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', listFile, '-vf', 'scale=960:-2,fps=24', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '28', '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart', mp4]);
   execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-sseof', '-3', '-i', mp4, '-frames:v', '1', '-vf', 'scale=960:-2', '-c:v', 'libwebp', '-quality', '78', path.join(OUT, `${key}.webp`)]);
-  console.log(key, `${keep.length} frames`, `${(fs.statSync(mp4).size / 1024).toFixed(0)} KB`);
+  const anim = path.join(OUT, `${key}.anim.webp`);
+  execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', mp4, '-vf', 'fps=8,scale=480:-2:flags=lanczos', '-loop', '0', '-c:v', 'libwebp', '-quality', '45', '-compression_level', '6', anim]);
+  console.log(key, `${keep.length} frames`, `${(fs.statSync(anim).size / 1024).toFixed(0)} KB`);
 }
 await browser.close();
 

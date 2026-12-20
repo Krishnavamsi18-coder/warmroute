@@ -7,7 +7,7 @@ const DAY = 86_400_000;
 
 /** Decided once per page load, so the hero can delay its entrance until the loader lifts. */
 export const LOADER_ACTIVE = shouldShow();
-export const ENTRANCE_DELAY_MS = LOADER_ACTIVE ? 1000 : 0;
+export const ENTRANCE_DELAY_MS = LOADER_ACTIVE ? 1900 : 0;
 
 function shouldShow() {
   try {
@@ -25,7 +25,7 @@ export function Loader() {
   const [gone, setGone] = useState(!show);
   useEffect(() => {
     if (!show) return;
-    const id = setTimeout(() => setGone(true), 1150);
+    const id = setTimeout(() => setGone(true), 2500);
     return () => clearTimeout(id);
   }, [show]);
   if (gone) return null;

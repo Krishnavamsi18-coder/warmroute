@@ -112,6 +112,9 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
   --amplify-components-button-primary-font-weight: 700;
 }
 [data-amplify-authenticator] [data-amplify-router] { border-radius: 16px; overflow: hidden; }
+/* Amplify's sheet loads later and fixes the box at 480px: follow the column instead. */
+[data-amplify-authenticator][data-amplify-authenticator] { --amplify-components-authenticator-container-width-max: 100%; display: block; width: 100%; }
+[data-amplify-authenticator][data-amplify-authenticator] [data-amplify-container], [data-amplify-authenticator][data-amplify-authenticator] [data-amplify-router] { width: 100%; max-width: 100%; min-width: 0; }
 
 /* Chip rows scroll sideways on phones without showing a scrollbar */
 .overflow-x-auto { scrollbar-width: none; }
@@ -136,9 +139,10 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
 }
 
 /* Full-screen menu: 600 ms clip-path reveal from the top; items rise in after it */
-.menu-reveal { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-3) var(--ease-move); }
+.menu-reveal { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-4) var(--ease-move); }
 .menu-reveal[data-open] { clip-path: inset(0 0 0 0); }
-.menu-item { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-3) var(--ease-enter), transform var(--dur-3) var(--ease-enter); }
+.menu-reveal:not([data-open]) { transition-duration: var(--dur-3); }
+.menu-item { opacity: 0; transform: translateY(48px); transition: opacity var(--dur-3) var(--ease-enter), transform var(--dur-3) var(--ease-enter); }
 .menu-reveal[data-open] .menu-item { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .menu-reveal { transition: none; }
@@ -154,20 +158,22 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
 @media (prefers-reduced-motion: reduce) { .live-dot.is-pulsing { animation: none; } }
 
 /* Loader: outline draws, flame catches, overlay lifts */
-.loader { animation: loader-out var(--dur-2) var(--ease-move) 850ms forwards; }
-.loader-house { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--ease-move) 50ms forwards; }
-.loader-flame { opacity: 0; transform-origin: 32px 47px; transform: scale(0.6); animation: catch var(--dur-2) var(--ease-enter) 600ms forwards; }
+.loader { animation: loader-out 900ms var(--ease-move) 1500ms forwards; }
+.loader-house { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1100ms var(--ease-move) 100ms forwards; }
+.loader-flame { opacity: 0; transform-origin: 32px 47px; transform: scale(0.6); animation: catch var(--dur-2) var(--ease-enter) 1000ms forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes catch { to { opacity: 1; transform: none; } }
 @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
 
 /* Fog wipe between routes: a soft night band sweeps across */
 .fog-wipe {
-  background: linear-gradient(90deg, transparent 0%, rgb(7 11 24 / 0.92) 30%, rgb(15 27 51 / 0.92) 70%, transparent 100%);
-  transform: translateX(-100%);
-  animation: fog-sweep 400ms var(--ease-move) forwards;
+  background: radial-gradient(120% 80% at 50% 110%, rgb(240 106 31 / 0.22), transparent 60%), var(--color-night-900);
+  transform: translateY(0);
+  animation: curtain-lift 1300ms var(--ease-move) 250ms forwards;
 }
-@keyframes fog-sweep { to { transform: translateX(100%); } }
+.fog-wipe .curtain-mark { animation: curtain-mark 1300ms var(--ease-move) forwards; }
+@keyframes curtain-lift { to { transform: translateY(-101%); } }
+@keyframes curtain-mark { 0% { opacity: 0; transform: translateY(12px); } 25% { opacity: 1; transform: none; } 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
 
 /* Home hero: slow drifting blobs under grain (static with reduced motion) */
 .hero-drift { background: var(--color-night-900); }

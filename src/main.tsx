@@ -6,6 +6,7 @@ import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/noto-sans-devanagari/wght.css';
 import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
 import '@fontsource/tiro-devanagari-hindi/latin-400.css';
+import 'lenis/dist/lenis.css';
 import './index.css';
 import './lib/i18n';
 import './lib/amplify';

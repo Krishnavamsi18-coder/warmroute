@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { lockScroll } from '../../lib/smoothScroll';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Play, X, LogOut } from 'lucide-react';
@@ -35,14 +36,14 @@ export function FullMenu({ open, onClose }: { open: boolean; onClose: () => void
       return () => cancelAnimationFrame(id);
     }
     setRevealed(false);
-    const id = window.setTimeout(() => setRender(false), 600);
+    const id = window.setTimeout(() => setRender(false), 1150);
     return () => clearTimeout(id);
   }, [open]);
 
   useEffect(() => {
     if (!open || !render) return;
     const prev = document.activeElement as HTMLElement | null;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden'; lockScroll(true);
     const first = ref.current?.querySelector<HTMLElement>('a, button');
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -54,7 +55,7 @@ export function FullMenu({ open, onClose }: { open: boolean; onClose: () => void
       else if (!e.shiftKey && document.activeElement === b) { e.preventDefault(); a.focus(); }
     };
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; prev?.focus(); };
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; lockScroll(false); prev?.focus(); };
   }, [open, render, onClose]);
 
   if (!render) return null;
@@ -62,7 +63,7 @@ export function FullMenu({ open, onClose }: { open: boolean; onClose: () => void
   const temp = stats?.nightMinTempC;
 
   return (
-    <div ref={ref} id="site-menu" role="dialog" aria-modal="true" aria-label={t('menu.title')} className="menu-reveal fixed inset-0 z-50 overflow-y-auto bg-night-900 text-snow" data-open={revealed || undefined}>
+    <div ref={ref} id="site-menu" role="dialog" aria-modal="true" aria-label={t('menu.title')} data-lenis-prevent className="menu-reveal fixed inset-0 z-50 overflow-y-auto bg-night-900 text-snow" data-open={revealed || undefined}>
       <Grain />
       <div className="relative mx-auto flex min-h-full max-w-[1200px] flex-col px-4 pb-8 sm:px-6">
         <div className="flex h-16 items-center justify-between">
@@ -78,7 +79,7 @@ export function FullMenu({ open, onClose }: { open: boolean; onClose: () => void
           <nav aria-label={t('nav.main')}>
             <ol className="space-y-2">
               {ITEMS.map((it, i) => (
-                <li key={it.to} className="menu-item" style={{ transitionDelay: revealed ? `${150 + i * 60}ms` : '0ms' }}>
+                <li key={it.to} className="menu-item" style={{ transitionDelay: revealed ? `${450 + i * 110}ms` : '0ms' }}>
                   <Link to={it.to} onClick={(e) => { e.preventDefault(); go(it.to); }} className="group flex items-baseline gap-4 py-1">
                     <span className="w-8 text-sm tabular-nums text-frost-300">{String(i + 1).padStart(2, '0')}</span>
                     <span className="roll relative inline-block overflow-hidden font-display text-4xl leading-[1.15] sm:text-6xl">

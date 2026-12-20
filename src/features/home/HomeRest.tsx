@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
@@ -8,6 +8,7 @@ import { MapPin, Navigation, KeyRound, BedDouble, Phone, Code, ArrowRight, Play,
 import { StoryStage } from './story/StoryStage';
 import { Counter, LinkArrow, Section, Skeleton, SplitText, Grain } from '../../components/ui';
 import { usePublicStats } from '../../app/usePublicStats';
+import { getLenis } from '../../lib/smoothScroll';
 import { quoteOfTheNight } from '../../content/quotes';
 import { BlanketIcon } from '../../components/icons';
 
@@ -103,16 +104,18 @@ const TILES = [
   { key: 'donor', to: '/donate', label: 'home.tileDonor', Icon: HeartHandshake },
 ];
 
-/** A looping clip of the real app: muted, plays only while in view, poster first. */
+/** A looping clip of the real app (animated WebP). The still poster shows first; the clip
+ *  loads only once the tile scrolls into view, and never for reduced motion. */
 function Tile({ k, to, label, tall }: { k: string; to: string; label: string; tall?: boolean }) {
   const Icon = TILES.find((x) => x.key === k)?.Icon ?? MapPin;
   const { t } = useTranslation();
-  const ref = useRef<HTMLVideoElement>(null);
+  const ref = useRef<HTMLImageElement>(null);
+  const [play, setPlay] = useState(false);
   useEffect(() => {
-    const v = ref.current;
-    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) void v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
-    io.observe(v);
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setPlay(true); io.disconnect(); } }, { rootMargin: '200px 0px' });
+    io.observe(el);
     return () => io.disconnect();
   }, []);
   return (
@@ -120,9 +123,8 @@ function Tile({ k, to, label, tall }: { k: string; to: string; label: string; ta
       <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(80%_80%_at_30%_20%,#1A2B4A,#0F1B33)]" aria-hidden>
         <Icon className="h-16 w-16 text-ember-500/80" strokeWidth={1.25} />
       </div>
-      <video ref={ref} className="relative h-full w-full object-cover object-top transition-transform duration-600 group-hover:scale-[1.02]" muted loop playsInline preload="none" poster={`/media/tiles/${k}.webp`} aria-label={t(label)}>
-        <source src={`/media/tiles/${k}.mp4`} type="video/mp4" />
-      </video>
+      <img ref={ref} src={play ? `/media/tiles/${k}.anim.webp` : `/media/tiles/${k}.webp`} alt={t(label)} loading="lazy" decoding="async"
+        className="relative h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.04]" />
       <span className="absolute left-4 top-4 z-10 rounded-full bg-night-900/85 px-4 py-2 text-sm font-semibold">{t(label)}</span>
     </Link>
   );
@@ -167,8 +169,10 @@ function StoryFilm() {
     const go = () => {
       const el = document.getElementById('story-film');
       if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      window.setTimeout(() => api.current?.play(), 700);
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(el, { offset: -(window.innerHeight - el.offsetHeight) / 2, duration: 2.4 });
+      else el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      window.setTimeout(() => api.current?.play(), 1600);
     };
     if (loc.hash === '#story-film') window.setTimeout(go, 400);
     window.addEventListener('warmroute:play-story', go);
@@ -203,7 +207,7 @@ function HowItWorks() {
       const el = track.current!;
       gsap.to(el, {
         x: () => -(el.scrollWidth - window.innerWidth + 96), ease: 'none',
-        scrollTrigger: { trigger: wrap.current, start: 'top top', end: () => `+=${el.scrollWidth}`, pin: true, scrub: 0.6, invalidateOnRefresh: true },
+        scrollTrigger: { trigger: wrap.current, start: 'top top', end: () => `+=${el.scrollWidth}`, pin: true, scrub: 1, invalidateOnRefresh: true },
       });
     });
   }, { scope: wrap });

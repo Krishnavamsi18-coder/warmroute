@@ -50,9 +50,9 @@ export function CitizenDoor() {
             <StoryMist />
           </div>
         }>
-        <div className="flex flex-col items-center gap-2 py-4" aria-live="polite">
-          <span className={`diya-ring grid h-24 w-24 place-items-center rounded-full border ${lit ? 'is-lit border-ember-500/60' : 'border-white/15'}`}>
-            <DiyaIcon lit={lit} className={`h-14 w-14 ${lit ? 'text-ember-500' : 'text-snow/50'}`} />
+        <div className="flex items-center justify-center gap-3 py-1" aria-live="polite">
+          <span className={`diya-ring grid h-16 w-16 place-items-center rounded-full border ${lit ? 'is-lit border-ember-500/60' : 'border-white/15'}`}>
+            <DiyaIcon lit={lit} className={`h-10 w-10 ${lit ? 'text-ember-500' : 'text-snow/50'}`} />
           </span>
           {lit && <p className="font-semibold text-ember-400">{t('door.warming')}</p>}
         </div>

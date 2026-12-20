@@ -13,12 +13,13 @@ import { buildStoryTimeline, buildAmbientLoops, SCENES } from './buildStoryTimel
 import { DOORWAYS } from '../../auth/door-data';
 import { usePublicStats } from '../../../app/usePublicStats';
 import { fmtNum } from '../../../lib/format';
+import { getLenis } from '../../../lib/smoothScroll';
 import { BlanketIcon } from '../../../components/icons';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollToPlugin, MotionPathPlugin);
 
 type Mode = 'scroll' | 'film';
-const FILM_SECONDS = 40;
+const FILM_SECONDS = 56;
 
 /**
  * "Ek Raat, Ek Kambal": the seven-scene story. In `scroll` mode it pins and scrubs with the page;
@@ -66,13 +67,17 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
 
     if (mode === 'scroll') {
       stRef.current = ScrollTrigger.create({
-        trigger: root.current, start: 'top top+=64', end: () => `+=${window.innerHeight * 7}`,
-        pin: true, scrub: 0.6, animation: tl, anticipatePin: 1,
+        trigger: root.current, start: 'top top+=64', end: () => `+=${window.innerHeight * 9}`,
+        pin: true, scrub: 1.4, animation: tl, anticipatePin: 1,
       });
     } else {
       tl.timeScale(tl.duration() / FILM_SECONDS);
-      tl.eventCallback('onComplete', () => setPlaying(false));
-      ScrollTrigger.create({ trigger: root.current, start: 'top bottom', end: 'bottom top', onLeave: () => { tl.pause(); setPlaying(false); }, onLeaveBack: () => { tl.pause(); setPlaying(false); } });
+      // Showreel: plays by itself while in view, rests 2.5 s on the dawn frame, then loops.
+      let rest: gsap.core.Tween | null = null;
+      tl.eventCallback('onComplete', () => { rest = gsap.delayedCall(2.5, () => { tl.progress(0).play(); }); });
+      const start = () => { if (tl.progress() >= 0.999) tl.progress(0); tl.play(); setPlaying(true); };
+      const stop = () => { rest?.kill(); tl.pause(); setPlaying(false); };
+      ScrollTrigger.create({ trigger: root.current, start: 'top 75%', end: 'bottom 25%', onEnter: start, onEnterBack: start, onLeave: stop, onLeaveBack: stop });
       tl.seek(sceneEnd(tl, 0)).pause();
     }
   }, { scope: root, dependencies: [L, mode], revertOnUpdate: true });
@@ -114,13 +119,18 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
     const st = stRef.current;
     if (!st) return;
     autoRef.current?.kill(); setPlaying(false);
-    window.scrollTo({ top: st.start + (time / tl.duration()) * (st.end - st.start), behavior: 'smooth' });
+    const top = st.start + (time / tl.duration()) * (st.end - st.start);
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(top, { duration: 2.2 }); else window.scrollTo({ top, behavior: 'smooth' });
   };
 
   const skip = () => {
     pause();
     const after = afterId ? document.getElementById(afterId) : null;
-    if (mode === 'scroll' && stRef.current) window.scrollTo({ top: stRef.current.end + 2 });
+    if (mode === 'scroll' && stRef.current) {
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(stRef.current.end + 2, { immediate: true }); else window.scrollTo({ top: stRef.current.end + 2 });
+    }
     else after?.scrollIntoView();
     after?.focus({ preventScroll: true });
   };

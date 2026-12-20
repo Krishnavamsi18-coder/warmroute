@@ -12,8 +12,8 @@ export function DoorLayout({ tone, title, role, body, visual, children }: { tone
   const muted = tone === 'dark' ? 'text-snow/75' : 'text-ink/70';
   const ghost = tone === 'dark' ? 'btn-ghost' : 'btn bg-white text-ink border border-ink/15 hover:border-ink/40';
   return (
-    <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-[1200px] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_440px] lg:items-center lg:gap-16">
-      <div className="flex flex-col gap-6">
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pb-40 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-start lg:gap-12 lg:pt-8">
+      <div className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-wrap items-center gap-2">
           <Link to={`/signin${search}`} className={`${ghost} !min-h-12 !rounded-full !px-4`}><ArrowLeft className="h-5 w-5" strokeWidth={1.75} aria-hidden />{t('door.back')}</Link>
           <button type="button" className={`${ghost} !min-h-12 !rounded-full !px-4`} onClick={() => setLang(L === 'hi' ? 'en' : 'hi')} lang={L === 'hi' ? 'en' : 'hi'} aria-label={t('nav.language')}>{t('nav.langShort')}</button>
@@ -26,10 +26,10 @@ export function DoorLayout({ tone, title, role, body, visual, children }: { tone
         </div>
         <div className="hidden lg:block">{visual}</div>
       </div>
-      <div className="flex flex-col gap-4">
-        <div className="lg:hidden">{visual}</div>
+      <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-20">
         {children}
         <p className={`text-sm ${muted}`}>{t('door.demo')}</p>
+        <div className="mt-4 lg:hidden">{visual}</div>
       </div>
     </div>
   );

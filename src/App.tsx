@@ -15,6 +15,7 @@ import { Loader } from './components/shell/Loader';
 import { useRouteMeta } from './app/useRouteMeta';
 import { FogWipe } from './components/shell/FogWipe';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { useSmoothScroll } from './lib/smoothScroll';
 
 const Doorways = lazyPage(() => import('./features/auth/Doorways').then((m) => ({ default: m.Doorways })));
 const CitizenDoor = lazyPage(() => import('./features/auth/Doors').then((m) => ({ default: m.CitizenDoor })));
@@ -83,13 +84,16 @@ function Shell() {
   const s = useSession();
   const loc = useLocation();
   useRouteMeta();
+  useSmoothScroll();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
       <Header />
       <FogWipe />
       <ColdBanner />
-      <div id="main" className={s.signedIn && s.profile ? 'pb-32' : ''}>
+      {/* Generous bottom room on every page, so the last button (Submit, Sign in) can always be
+          scrolled well above the screen edge, a bottom nav, or a taskbar that overlaps the window. */}
+      <div id="main" className={loc.pathname === '/' ? '' : 'pb-[max(10rem,30svh)]'}>
         <ErrorBoundary resetKey={loc.pathname}>
         <Suspense fallback={<Loading />}>
           <Routes>
