@@ -34,7 +34,7 @@ export function FeedbackPage() {
 
   if (done) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-10 space-y-4 text-center">
+      <main className="mx-auto max-w-xl px-4 py-12 space-y-4 text-center">
         <p className="text-5xl" aria-hidden>🙏</p>
         <h1 className="text-2xl font-bold">{t('feedback.thanks')}</h1>
         <p className="text-paper/75">{t('feedback.thanksBody')}</p>
@@ -44,7 +44,7 @@ export function FeedbackPage() {
   }
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-6 space-y-5">
+    <main className="mx-auto max-w-xl px-4 py-6 space-y-6">
       <div>
         <p className="text-ember-400 font-semibold">{t('feedback.kicker')}</p>
         <h1 className="text-[1.8rem] font-extrabold leading-tight">{hi ? shelter.nameHi : shelter.nameEn}</h1>
@@ -52,7 +52,7 @@ export function FeedbackPage() {
       </div>
       <ReadAloud text={t('feedback.readAloud')} />
       {s.groups.includes('OFFICER') && (
-        <label className="flex items-center gap-3 min-h-12"><input type="checkbox" className="h-5 w-5 accent-ember-500" checked={assisted} onChange={(e) => setAssisted(e.target.checked)} />{t('feedback.assisted')}</label>
+        <label className="flex items-center gap-4 min-h-12"><input type="checkbox" className="h-5 w-5 accent-ember-500" checked={assisted} onChange={(e) => setAssisted(e.target.checked)} />{t('feedback.assisted')}</label>
       )}
       {RATING_KEYS.map((k) => (
         <fieldset key={k}>
@@ -60,7 +60,7 @@ export function FeedbackPage() {
           <div className="grid grid-cols-5 gap-2">
             {FACES.map((f, i) => (
               <button key={i} type="button" aria-pressed={ratings[k] === i + 1} aria-label={`${t(`rating.${k}`)}: ${i + 1}/5`}
-                className={`min-h-14 rounded-xl text-3xl border-2 ${ratings[k] === i + 1 ? 'border-ember-500 bg-ember-500/15' : 'border-white/10 bg-night-800/60'}`}
+                className={`min-h-14 rounded-sm text-3xl border-2 ${ratings[k] === i + 1 ? 'border-ember-500 bg-ember-500/15' : 'border-white/10 bg-night-800/60'}`}
                 onClick={() => setRatings({ ...ratings, [k]: i + 1 })}>{f}</button>
             ))}
           </div>
@@ -68,7 +68,7 @@ export function FeedbackPage() {
       ))}
       <label className="block">
         <span className="block font-semibold mb-1">{t('feedback.comment')}</span>
-        <textarea className="field min-h-24 py-3" value={comment} onChange={(e) => setComment(e.target.value.slice(0, 600))} placeholder={t('feedback.commentPh')} />
+        <textarea className="field min-h-24 py-4" value={comment} onChange={(e) => setComment(e.target.value.slice(0, 600))} placeholder={t('feedback.commentPh')} />
       </label>
       <MicButton onText={(x) => setComment(x.slice(0, 600))} />
       {err && <Notice tone="error">{t('feedback.error')}</Notice>}

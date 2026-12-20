@@ -81,7 +81,7 @@ export function SosButton() {
           {result && (
             <Notice tone="ok">
               <p className="font-semibold">{t('sos.alerted')}</p>
-              <ul className="mt-1 text-sm list-disc pl-5">
+              <ul className="mt-1 text-sm list-disc pl-6">
                 <li>{result.controlRoomAlerted ? t('sos.controlRoomOk') : t('sos.controlRoomFail')}</li>
                 <li>{t('sos.contacts', { sent: result.contactsEmailed ?? 0 })}{(result.contactsFailed ?? 0) > 0 ? ` ${t('sos.contactsSandbox', { n: result.contactsFailed })}` : ''}</li>
                 <li>{t('sos.officers', { n: result.officersAlerted ?? 0 })}</li>
@@ -90,7 +90,7 @@ export function SosButton() {
           )}
           <div className="grid grid-cols-2 gap-2">
             {DIALS.map((d) => (
-              <a key={d.n} href={`tel:${d.n}`} className="btn-ghost flex-col !items-start !py-3">
+              <a key={d.n} href={`tel:${d.n}`} className="btn-ghost flex-col !items-start !py-4">
                 <span className="text-xl font-extrabold">{d.n}</span>
                 <span className="text-sm text-paper/70">{t(`sos.dial.${d.key}`)}</span>
               </a>

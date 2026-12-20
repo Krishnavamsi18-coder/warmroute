@@ -12,7 +12,7 @@ import { PageTitle, Spinner, Stat } from '../../components/ui';
 export const SERIES = ['#e76624', '#338ced', '#00a888', '#d28e05', '#e24d8b', '#9887ef'];
 const AXIS = { stroke: 'rgba(245,239,230,.35)', tick: { fill: 'rgba(245,239,230,.75)', fontSize: 12 } };
 const GRID = <CartesianGrid stroke="rgba(255,255,255,.07)" vertical={false} />;
-const TIP = { contentStyle: { background: '#121E36', border: '1px solid rgba(255,255,255,.15)', borderRadius: 12, color: '#F5EFE6' }, labelStyle: { color: '#F5EFE6' }, itemStyle: { color: '#F5EFE6' } };
+const TIP = { contentStyle: { background: '#0F1B33', border: '1px solid rgba(255,255,255,.15)', borderRadius: 12, color: '#F4F6FB' }, labelStyle: { color: '#F4F6FB' }, itemStyle: { color: '#F4F6FB' } };
 
 export interface InsightsData {
   days: number;
@@ -34,8 +34,8 @@ export interface InsightsData {
 function ChartCard({ title, children, table }: { title: string; children: ReactNode; table: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <section className="rounded-[20px] border border-white/10 bg-[#0E182D] p-4">
-      <h2 className="font-bold mb-3">{title}</h2>
+    <section className="rounded-md border border-white/10 bg-[#0E182D] p-4">
+      <h2 className="font-bold mb-4">{title}</h2>
       <div className="h-64">{children}</div>
       <details className="mt-2 text-sm">
         <summary className="cursor-pointer text-paper/70 min-h-12 grid items-center">{t('insights.showTable')}</summary>
@@ -50,8 +50,8 @@ function Table({ rows }: { rows: Record<string, unknown>[] }) {
   const cols = Object.keys(rows[0]);
   return (
     <table className="w-full text-left tabular-nums">
-      <thead><tr>{cols.map((c) => <th key={c} className="py-1 pr-3 text-paper/60 font-semibold">{c}</th>)}</tr></thead>
-      <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-white/5">{cols.map((c) => <td key={c} className="py-1 pr-3">{String(r[c] ?? '')}</td>)}</tr>)}</tbody>
+      <thead><tr>{cols.map((c) => <th key={c} className="py-1 pr-4 text-paper/60 font-semibold">{c}</th>)}</tr></thead>
+      <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-white/5">{cols.map((c) => <td key={c} className="py-1 pr-4">{String(r[c] ?? '')}</td>)}</tr>)}</tbody>
     </table>
   );
 }
@@ -106,7 +106,7 @@ export function Insights() {
       </PageTitle>
       <p className="text-xs text-paper/55">{t('app.simulatedNote')}</p>
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Stat label={t('insights.cards.reportsToday')} value={fmtNum(c.reportsToday as number, L)} />
         <Stat label={t('insights.cards.reportsWeek')} value={fmtNum(c.reportsWeek as number, L)} />
         <Stat label={t('insights.cards.peopleHelped')} value={fmtNum(c.peopleHelped as number, L)} tone="ok" />
@@ -138,7 +138,7 @@ export function Insights() {
           <ResponsiveContainer><LineChart data={d.charts.occupancySeries} margin={{ left: -10, right: 10 }}>
             {GRID}<XAxis dataKey="date" tickFormatter={(v) => String(v).slice(5)} {...AXIS} /><YAxis domain={[0, 100]} unit="%" {...AXIS} />
             <Tooltip {...TIP} />
-            <Legend wrapperStyle={{ color: '#F5EFE6', fontSize: 12 }} />
+            <Legend wrapperStyle={{ color: '#F4F6FB', fontSize: 12 }} />
             {d.charts.occupancyShelters.map((name, i) => <Line key={name} type="monotone" dataKey={name} stroke={SERIES[i % SERIES.length]} strokeWidth={2} dot={false} connectNulls />)}
           </LineChart></ResponsiveContainer>
         </ChartCard>
@@ -164,7 +164,7 @@ export function Insights() {
           <ResponsiveContainer><LineChart data={d.charts.traffic} margin={{ left: -10, right: 10 }}>
             {GRID}<XAxis dataKey="date" tickFormatter={(v) => String(v).slice(5)} {...AXIS} /><YAxis allowDecimals={false} {...AXIS} />
             <Tooltip {...TIP} />
-            <Legend wrapperStyle={{ color: '#F5EFE6', fontSize: 12 }} />
+            <Legend wrapperStyle={{ color: '#F4F6FB', fontSize: 12 }} />
             <Line type="monotone" dataKey="reports" name={t('insights.col.reportsDay')} stroke={SERIES[0]} strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="activeHelpers" name={t('insights.col.activeHelpers')} stroke={SERIES[1]} strokeWidth={2} dot={false} />
           </LineChart></ResponsiveContainer>

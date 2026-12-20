@@ -46,11 +46,11 @@ export function Authority() {
       </PageTitle>
       {msg && <Notice tone={msg.tone}>{msg.text}</Notice>}
       {!reports ? <Spinner /> : reports.length === 0 ? <Empty title={t('authority.none')} body={t('authority.noneBody')} /> : (
-        <div className="grid gap-5 lg:grid-cols-[16rem_1fr]">
+        <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
           <ul className="space-y-2" aria-label={t('authority.archive')}>
             {reports.map((r) => (
               <li key={r.id}>
-                <button aria-pressed={sel?.id === r.id} className={`w-full text-left rounded-[14px] border px-4 py-3 ${sel?.id === r.id ? 'border-ember-500 bg-ember-500/10' : 'border-white/10'}`} onClick={() => setSel(r)}>
+                <button aria-pressed={sel?.id === r.id} className={`w-full text-left rounded-md border px-4 py-4 ${sel?.id === r.id ? 'border-ember-500 bg-ember-500/10' : 'border-white/10'}`} onClick={() => setSel(r)}>
                   <span className="block font-semibold">{t('authority.weekOf', { date: r.weekStart })}</span>
                   <span className="block text-sm text-paper/60">{fmtDateTime(r.createdAt, i18n.language)}</span>
                 </button>
@@ -58,7 +58,7 @@ export function Authority() {
             ))}
           </ul>
           {sel && (
-            <article className="rounded-[20px] border border-white/10 bg-paper text-night-900 p-6 space-y-4">
+            <article className="rounded-md border border-white/10 bg-paper text-night-900 p-6 space-y-4">
               <div className="flex flex-wrap gap-2">
                 <button className={`btn !min-h-12 ${lang === 'en' ? 'bg-night-900 text-paper' : 'border border-night-900/30'}`} onClick={() => setLang('en')}>English</button>
                 <button className={`btn !min-h-12 ${lang === 'hi' ? 'bg-night-900 text-paper' : 'border border-night-900/30'}`} onClick={() => setLang('hi')} lang="hi">हिन्दी</button>
@@ -66,7 +66,7 @@ export function Authority() {
               </div>
               <p className="text-sm text-night-900/70">{t('authority.sentTo', { to: (sel.sentTo ?? []).filter(Boolean).join(', ') || '—', status: sel.emailStatus ?? '—' })}</p>
               {/* HTML is generated server-side from computed stats with every value escaped. */}
-              <div className="report-html space-y-3 [&_h1]:text-2xl [&_h1]:font-extrabold [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-1" lang={lang}
+              <div className="report-html space-y-4 [&_h1]:text-2xl [&_h1]:font-extrabold [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-1" lang={lang}
                 dangerouslySetInnerHTML={{ __html: (lang === 'hi' ? sel.htmlHi : sel.htmlEn) ?? '' }} />
             </article>
           )}

@@ -46,9 +46,9 @@ export function ReportStatus() {
 
   const markers = useMemo<MapMarker[]>(() => {
     if (!report) return [];
-    const list: MapMarker[] = [{ id: 'person', lat: report.lat, lng: report.lng, kind: 'person', color: '#F97316', label: report.landmark ?? '' }];
+    const list: MapMarker[] = [{ id: 'person', lat: report.lat, lng: report.lng, kind: 'person', color: '#F06A1F', label: report.landmark ?? '' }];
     if (report.officerLat != null && report.officerLng != null && ['ASSIGNED', 'EN_ROUTE', 'ARRIVED'].includes(report.status ?? '')) {
-      list.push({ id: 'officer', lat: report.officerLat, lng: report.officerLng, kind: 'officer', color: '#22C55E', pulse: true, label: report.officerName ?? '' });
+      list.push({ id: 'officer', lat: report.officerLat, lng: report.officerLng, kind: 'officer', color: '#23C98E', pulse: true, label: report.officerName ?? '' });
     }
     return list;
   }, [report]);
@@ -62,7 +62,7 @@ export function ReportStatus() {
   const closed = ['RESOLVED', 'NOT_FOUND', 'FALSE_REPORT', 'CANCELLED', 'HANDED_OVER'].includes(st);
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-5 space-y-5">
+    <main className="mx-auto max-w-3xl px-4 py-6 space-y-6">
       <div>
         <p className="text-paper/60 text-sm">{report.landmark} · {fmtTime(report.createdAt, L)}</p>
         <m.h1 key={st} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[1.9rem] font-extrabold leading-tight">{t(`statusHeadline.${st}`)}</m.h1>
@@ -78,7 +78,7 @@ export function ReportStatus() {
       {st === 'ESCALATED' && <Notice tone="warn">{t('statusBody.ESCALATED_LONG')}</Notice>}
 
       {active && (
-        <section className="rounded-[20px] border border-ok-500/40 bg-ok-500/5 p-5 flex flex-wrap items-center gap-5">
+        <section className="rounded-md border border-ok-500/40 bg-ok-500/5 p-6 flex flex-wrap items-center gap-6">
           <div className="text-4xl" aria-hidden>{VEHICLE_ICON[report.officerVehicle ?? 'walk'] ?? '🚶'}</div>
           <div className="flex-1 min-w-[12rem]">
             <p className="text-xl font-bold">{report.officerName}</p>
@@ -94,7 +94,7 @@ export function ReportStatus() {
       )}
 
       {code && !closed && (
-        <section className="rounded-[20px] border-2 border-ember-500 p-5 text-center bg-night-800">
+        <section className="rounded-md border-2 border-ember-500 p-6 text-center bg-night-800">
           <p className="font-semibold text-ember-400">{t('status.codeTitle')}</p>
           <p className="mt-2 text-6xl font-extrabold tracking-[0.35em] tabular-nums pl-[0.35em]" aria-label={code.split('').join(' ')}>{code}</p>
           <p className="mt-2 text-sm text-paper/70">{t('status.codeBody')}</p>
@@ -122,7 +122,7 @@ export function ReportStatus() {
       {st === 'NOT_FOUND' && <Notice tone="info">{t('statusBody.NOT_FOUND_LONG')}</Notice>}
 
       {st === 'FALSE_REPORT' && (
-        <section className="space-y-3">
+        <section className="space-y-4">
           <Notice tone="warn">{t('status.falseReason', { reason: report.falseReason ?? '—' })}</Notice>
           {report.appealed || appealDone ? <p className="text-paper/70">{t('status.appealed')}</p> : <button className="btn-ghost" onClick={() => setAppealOpen(true)}>{t('status.appeal')}</button>}
         </section>
@@ -135,9 +135,9 @@ export function ReportStatus() {
       )}
 
       <Sheet open={appealOpen} onClose={() => setAppealOpen(false)} title={t('status.appealTitle')}>
-        <p className="text-paper/75 mb-3">{t('status.appealBody')}</p>
-        <textarea className="field min-h-28 py-3" value={appealText} onChange={(e) => setAppealText(e.target.value.slice(0, 500))} />
-        <button className="btn-primary w-full mt-3" disabled={appealText.trim().length < 10} onClick={async () => {
+        <p className="text-paper/75 mb-4">{t('status.appealBody')}</p>
+        <textarea className="field min-h-28 py-4" value={appealText} onChange={(e) => setAppealText(e.target.value.slice(0, 500))} />
+        <button className="btn-primary w-full mt-4" disabled={appealText.trim().length < 10} onClick={async () => {
           const r = await call<{ ok: boolean }>(client.mutations.appealReport({ reportId: id, reason: appealText })).catch(() => ({ ok: false }));
           if (r.ok) { setAppealDone(true); setAppealOpen(false); }
         }}>{t('status.appealSend')}</button>

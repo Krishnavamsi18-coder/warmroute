@@ -36,7 +36,7 @@ function AfterSignIn() {
     if (s.signedIn) nav(s.profile ? next || '/home' : `/onboarding${next ? `?next=${encodeURIComponent(next)}` : ''}`, { replace: true });
   }, [s.signedIn, s.profile, nav, next]);
   return (
-    <div role="status" aria-live="polite" className="flex items-center gap-3 py-8 text-paper/80">
+    <div role="status" aria-live="polite" className="flex items-center gap-4 py-8 text-paper/80">
       <Spinner />
       <span>{t('auth.signingIn')}</span>
       {stuck && <button type="button" className="btn-ghost ml-auto" onClick={() => void signOut()}>{t('auth.startOver')}</button>}
@@ -49,7 +49,7 @@ export function SignIn() {
   const s = useSession();
   const [params] = useSearchParams();
   const next = params.get('next');
-  if (!backendConfigured) return <p className="card m-5">{t('common.notConfigured')}</p>;
+  if (!backendConfigured) return <p className="card m-6">{t('common.notConfigured')}</p>;
   if (s.signedIn) return <Navigate to={s.profile ? next || '/home' : '/onboarding'} replace />;
   return (
     <main className="mx-auto max-w-md px-4 py-8">

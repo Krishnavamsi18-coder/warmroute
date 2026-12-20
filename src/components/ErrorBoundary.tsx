@@ -31,7 +31,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey?: s
           <p className="mt-4 text-paper/75">This screen didn't load. Your reports and data are safe.</p>
           <p className="mt-1 text-paper/75" lang="hi">यह स्क्रीन नहीं खुली। आपकी रिपोर्ट और डेटा सुरक्षित हैं।</p>
         </div>
-        <div className="flex w-full flex-col gap-3">
+        <div className="flex w-full flex-col gap-4">
           <button type="button" className="btn-primary w-full" onClick={() => window.location.reload()}>
             Try again · फिर से कोशिश करें
           </button>

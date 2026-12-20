@@ -35,24 +35,24 @@ export function Donate() {
     return () => sub.unsubscribe();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const markers: MapMarker[] = (need?.lowStock ?? []).map((x) => ({ id: x.id, lat: x.lat, lng: x.lng, kind: 'shelter', color: '#93C5FD', label: `${hi ? x.nameHi : x.nameEn}: ${x.blanketsInStock} ${t('donate.blanketsLeft')}` }));
+  const markers: MapMarker[] = (need?.lowStock ?? []).map((x) => ({ id: x.id, lat: x.lat, lng: x.lng, kind: 'shelter', color: '#9CC9FF', label: `${hi ? x.nameHi : x.nameEn}: ${x.blanketsInStock} ${t('donate.blanketsLeft')}` }));
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 space-y-8">
       <PageTitle title={t('donate.title')} sub={t('donate.sub')} />
       <Notice tone="info">{t('donate.dignity')}</Notice>
 
-      <section className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+      <section className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div>
           <h2 className="text-xl font-bold mb-2">{t('donate.needMap')}</h2>
           {need ? <MapView className="h-96" ariaLabel={t('donate.needMapAria')} zoom={10.8} heat={need.cells.map((c) => ({ lat: c.lat, lng: c.lng, weight: c.demand }))} markers={markers} /> : <Spinner />}
           <p className="mt-2 text-xs text-paper/55">{t('donate.heatLegend')}</p>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-4">
           <h2 className="text-xl font-bold">{t('donate.topZones')}</h2>
-          <ol className="divide-y divide-white/8 rounded-[16px] border border-white/10">
+          <ol className="divide-y divide-white/8 rounded-md border border-white/10">
             {(need?.cells ?? []).slice(0, 6).map((c) => (
-              <li key={c.zone} className="px-4 py-3">
+              <li key={c.zone} className="px-4 py-4">
                 <p className="font-semibold">{c.name}</p>
                 <p className="text-sm text-paper/65">{t('donate.zoneLine', { unmet: c.unmetBeds, noBlanket: c.noBlanket })}</p>
               </li>
@@ -66,7 +66,7 @@ export function Donate() {
       </section>
 
       {isDonor ? (
-        <section className="rounded-[20px] border border-ember-500/40 p-5 space-y-4">
+        <section className="rounded-md border border-ember-500/40 p-6 space-y-4">
           <h2 className="text-xl font-bold">{t('donate.planTitle')}</h2>
           <div className="grid gap-4 sm:grid-cols-3 items-end">
             <div><p className="font-semibold mb-1">{t('donate.qty')}</p><Stepper value={qty} min={10} max={5000} label={t('donate.qty')} onChange={setQty} /></div>
@@ -81,11 +81,11 @@ export function Donate() {
           }}>{busy ? t('common.loading') : t('donate.suggest')}</button>
 
           {plan && (
-            <div className="space-y-3">
+            <div className="space-y-4">
               <p className="text-paper/80">{t('donate.planSummary', { window: plan.timeWindow, officers: plan.officersNeeded, temp: plan.forecastMinC != null ? fmtNum(plan.forecastMinC, L, 1) : '—' })}</p>
-              <ul className="divide-y divide-white/8 rounded-[14px] border border-white/10">
+              <ul className="divide-y divide-white/8 rounded-md border border-white/10">
                 {plan.allocations.map((a, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <li key={i} className="flex items-center justify-between gap-4 px-4 py-4">
                     <span><span className="font-semibold">{a.name}</span><span className="block text-sm text-paper/60">{hi ? a.reasonHi : a.reasonEn}</span></span>
                     <span className="text-xl font-extrabold text-ember-400 tabular-nums">{a.blankets}</span>
                   </li>
@@ -114,18 +114,18 @@ export function Donate() {
       )}
 
       {journey && (
-        <section className="space-y-3">
+        <section className="space-y-4">
           <h2 className="text-xl font-bold">{t('donate.journeyTitle')}</h2>
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-[14px] bg-night-800/70 px-4 py-3"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.pledged, L)}</div><div className="text-sm text-paper/70">{t('donate.pledged')}</div></div>
-            <div className="rounded-[14px] bg-night-800/70 px-4 py-3"><div className="text-2xl font-extrabold tabular-nums text-ok-500">{fmtNum(journey.totals.delivered, L)}</div><div className="text-sm text-paper/70">{t('donate.delivered')}</div></div>
-            <div className="rounded-[14px] bg-night-800/70 px-4 py-3"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.drives, L)}</div><div className="text-sm text-paper/70">{t('donate.drives')}</div></div>
+          <div className="grid grid-cols-3 gap-4">
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.pledged, L)}</div><div className="text-sm text-paper/70">{t('donate.pledged')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums text-ok-500">{fmtNum(journey.totals.delivered, L)}</div><div className="text-sm text-paper/70">{t('donate.delivered')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.drives, L)}</div><div className="text-sm text-paper/70">{t('donate.drives')}</div></div>
           </div>
           {journey.events.length === 0 ? <Empty title={t('donate.journeyEmpty')} /> : (
             <ol className="relative border-l-2 border-ember-500/50 ml-2 space-y-4">
               {journey.events.slice(0, 15).map((e) => (
-                <li key={e.id} className="pl-5">
-                  <span className="absolute -left-[7px] mt-1.5 h-3 w-3 rounded-full bg-ember-500" aria-hidden />
+                <li key={e.id} className="pl-6">
+                  <span className="absolute -left-[7px] mt-2 h-3 w-3 rounded-full bg-ember-500" aria-hidden />
                   <p className="font-quote text-lg">{e.count ? t('donate.journeyLine', { n: e.count, place: e.placeName, temp: e.nightMinTempC != null ? fmtNum(e.nightMinTempC, L, 1) : '—' }) : t('donate.journeyReceived', { place: e.placeName })}</p>
                   <p className="text-sm text-paper/60">{fmtDateTime(e.at, L)} · {e.qrCode}</p>
                 </li>
@@ -136,14 +136,14 @@ export function Donate() {
         </section>
       )}
 
-      <section className="space-y-3">
+      <section className="space-y-4">
         <h2 className="text-xl font-bold">{t('donate.drivesTitle')}</h2>
         {drives.length === 0 && <Empty title={t('donate.noDrives')} />}
         {drives.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).map((d) => {
           const pct = d.blanketsPlanned ? Math.min(100, Math.round(((d.blanketsHandedOver ?? 0) / d.blanketsPlanned) * 100)) : 0;
           const joined = (d.volunteerIds ?? []).includes(s.userId ?? '');
           return (
-            <article key={d.id} className="rounded-[16px] border border-white/10 bg-night-800/50 p-4 space-y-2">
+            <article key={d.id} className="rounded-md border border-white/10 bg-night-800/50 p-4 space-y-2">
               <div className="flex flex-wrap justify-between gap-2"><h3 className="font-bold">{d.title}</h3><span className="text-sm text-paper/60">{fmtDate(d.date, L)} · {d.timeWindow} · {t(`driveStatus.${d.status ?? 'PLANNED'}`)}</span></div>
               {d.zoneNames?.length ? <p className="text-sm text-paper/70">{d.zoneNames.filter(Boolean).join(', ')}</p> : null}
               <div className="h-3 rounded-full bg-night-600 overflow-hidden" role="progressbar" aria-valuenow={d.blanketsHandedOver ?? 0} aria-valuemax={d.blanketsPlanned ?? 0}><div className="h-full bg-linear-to-r from-ember-500 to-ember-600" style={{ width: `${pct}%` }} /></div>

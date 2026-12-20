@@ -36,9 +36,9 @@ interface Props {
 }
 
 const ICONS: Record<string, string> = {
-  officer: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#0B1426"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>',
-  person: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#0B1426"><path d="M12 3c-1 3-4 4.5-4 8a4 4 0 0 0 8 0c0-3.5-3-5-4-8z"/></svg>',
-  shelter: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#0B1426"><path d="M3 11 12 4l9 7v9H3z"/></svg>',
+  officer: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#070B18"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>',
+  person: '<svg viewBox="0 0 24 24" width="18" height="18" fill="#070B18"><path d="M12 3c-1 3-4 4.5-4 8a4 4 0 0 0 8 0c0-3.5-3-5-4-8z"/></svg>',
+  shelter: '<svg viewBox="0 0 24 24" width="16" height="16" fill="#070B18"><path d="M3 11 12 4l9 7v9H3z"/></svg>',
 };
 
 function markerEl(m: MapMarker) {
@@ -48,8 +48,8 @@ function markerEl(m: MapMarker) {
   el.setAttribute('aria-label', m.label ?? '');
   if (m.label) el.title = m.label;
   Object.assign(el.style, {
-    width: `${size}px`, height: `${size}px`, borderRadius: '9999px', background: m.color ?? '#F59E0B', border: '2px solid rgba(255,255,255,.85)',
-    display: 'grid', placeItems: 'center', cursor: m.onClick ? 'pointer' : 'default', boxShadow: `0 0 ${m.pulse ? 22 : 10}px ${m.color ?? '#F59E0B'}`,
+    width: `${size}px`, height: `${size}px`, borderRadius: '9999px', background: m.color ?? '#FF8A3D', border: '2px solid rgba(255,255,255,.85)',
+    display: 'grid', placeItems: 'center', cursor: m.onClick ? 'pointer' : 'default', boxShadow: `0 0 ${m.pulse ? 22 : 10}px ${m.color ?? '#FF8A3D'}`,
     transition: 'transform .3s',
   } as CSSStyleDeclaration);
   if (m.kind && ICONS[m.kind]) el.innerHTML = ICONS[m.kind];
@@ -100,8 +100,8 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
       if (existing) {
         existing.setLngLat([mk.lng, mk.lat]);
         const el = existing.getElement();
-        el.style.background = mk.color ?? '#F59E0B';
-        el.style.boxShadow = `0 0 ${mk.pulse ? 22 : 10}px ${mk.color ?? '#F59E0B'}`;
+        el.style.background = mk.color ?? '#FF8A3D';
+        el.style.boxShadow = `0 0 ${mk.pulse ? 22 : 10}px ${mk.color ?? '#FF8A3D'}`;
         if (mk.label) { el.title = mk.label; el.setAttribute('aria-label', mk.label); }
       } else {
         live.current.set(mk.id, new maplibregl.Marker({ element: markerEl(mk) }).setLngLat([mk.lng, mk.lat]).addTo(m));
@@ -122,7 +122,7 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
     if (!pin) { pinRef.current?.remove(); pinRef.current = null; return; }
     if (!pinRef.current) {
       const el = document.createElement('div');
-      el.innerHTML = '<svg viewBox="0 0 32 44" width="36" height="48"><path d="M16 0C7 0 0 7 0 16c0 12 16 28 16 28s16-16 16-28C32 7 25 0 16 0z" fill="#F97316" stroke="white" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#0B1426"/></svg>';
+      el.innerHTML = '<svg viewBox="0 0 32 44" width="36" height="48"><path d="M16 0C7 0 0 7 0 16c0 12 16 28 16 28s16-16 16-28C32 7 25 0 16 0z" fill="#F06A1F" stroke="white" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#070B18"/></svg>';
       el.setAttribute('aria-label', t('map.pin'));
       pinRef.current = new maplibregl.Marker({ element: el, draggable: true, anchor: 'bottom' }).setLngLat([pin.lng, pin.lat]).addTo(m);
       pinRef.current.on('dragend', () => {
@@ -148,7 +148,7 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
       if (m.getSource('route')) (m.getSource('route') as maplibregl.GeoJSONSource).setData(lineData);
       else {
         m.addSource('route', { type: 'geojson', data: lineData });
-        m.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#F59E0B', 'line-width': 5, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
+        m.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#FF8A3D', 'line-width': 5, 'line-opacity': 0.9 }, layout: { 'line-cap': 'round', 'line-join': 'round' } });
       }
       const heatData = { type: 'FeatureCollection', features: (heat ?? []).map((h) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [h.lng, h.lat] }, properties: { w: h.weight } })) } as FeatureCollection;
       if (m.getSource('heat')) (m.getSource('heat') as maplibregl.GeoJSONSource).setData(heatData);
@@ -174,7 +174,7 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
   }, [center?.lat, center?.lng]);
 
   return (
-    <div className={`relative overflow-hidden rounded-[18px] border border-white/10 ${className}`}>
+    <div className={`relative overflow-hidden rounded-md border border-white/10 ${className}`}>
       <div ref={ref} className="h-full w-full" role="region" aria-label={ariaLabel} />
       {fallback && <span className="absolute left-2 bottom-2 z-10 rounded-md bg-night-900/80 px-2 py-1 text-xs text-paper/70">{t('map.fallback')}</span>}
     </div>

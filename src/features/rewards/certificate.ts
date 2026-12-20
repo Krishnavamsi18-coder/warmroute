@@ -7,7 +7,7 @@ export async function downloadCertificate(t: TFunction, lang: string) {
   const c = await call<{ ok: boolean; certId: string; name: string; jobs: number; verified: number; blankets: number; surveys: number; hours: number; points: number; issuedAt: string }>(client.mutations.issueCertificate());
   if (!c.ok) throw new Error('cert');
   const url = `${window.location.origin}/verify/${c.certId}`;
-  const qr = await QR.toDataURL(url, { margin: 1, width: 260, color: { dark: '#0B1426', light: '#FFFFFF' } });
+  const qr = await QR.toDataURL(url, { margin: 1, width: 260, color: { dark: '#070B18', light: '#FFFFFF' } });
   const doc = await PDFDocument.create();
   const page = doc.addPage([842, 595]);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);

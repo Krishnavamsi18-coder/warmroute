@@ -1,6 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LazyMotion } from 'framer-motion';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/noto-sans-devanagari/wght.css';
+import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+import '@fontsource/tiro-devanagari-hindi/latin-400.css';
 import './index.css';
 import './lib/i18n';
 import './lib/amplify';

@@ -78,7 +78,7 @@ export function ManagerConsole() {
   const stale = shelter.lastUpdatedAt && Date.now() - new Date(shelter.lastUpdatedAt).getTime() > 2 * 3600_000;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-5 space-y-6">
+    <main className="mx-auto max-w-4xl px-4 py-6 space-y-6">
       <PageTitle title={hi ? shelter.nameHi : shelter.nameEn} sub={`${t(`category.${shelter.category ?? 'men'}`)} · ${t('manager.updated', { when: relMinutes(shelter.lastUpdatedAt, i18n.language) })}`}>
         {isAdmin && all.length > 0 && (
           <select className="field !w-auto" value={shelterId ?? ''} onChange={(e) => setShelterId(e.target.value)} aria-label={t('manager.pickShelter')}>
@@ -96,29 +96,29 @@ export function ManagerConsole() {
       )}
 
       <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-[20px] bg-night-800/70 border border-white/10 p-5">
+        <div className="rounded-md bg-night-800/70 border border-white/10 p-6">
           <p className="font-semibold">{t('manager.occupied')}</p>
           <p className="text-sm text-paper/60">{t('manager.ofTotal', { total: shelter.bedsTotal })}</p>
-          <div className="mt-3"><Stepper big value={occ} min={0} max={shelter.bedsTotal} label={t('manager.occupied')} onChange={(v) => bump(() => setOcc(v))} /></div>
-          <p className={`mt-3 text-lg font-bold ${free === 0 ? 'text-danger-500' : free < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{t('manager.freeNow', { n: free, held: shelter.bedsHeld })}</p>
+          <div className="mt-4"><Stepper big value={occ} min={0} max={shelter.bedsTotal} label={t('manager.occupied')} onChange={(v) => bump(() => setOcc(v))} /></div>
+          <p className={`mt-4 text-lg font-bold ${free === 0 ? 'text-danger-500' : free < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{t('manager.freeNow', { n: free, held: shelter.bedsHeld })}</p>
         </div>
-        <div className="rounded-[20px] bg-night-800/70 border border-white/10 p-5">
+        <div className="rounded-md bg-night-800/70 border border-white/10 p-6">
           <p className="font-semibold">{t('manager.blankets')}</p>
           <p className="text-sm text-paper/60">{t('manager.inStock')}</p>
-          <div className="mt-3"><Stepper big value={blankets} min={0} max={100000} label={t('manager.blankets')} onChange={(v) => bump(() => setBlankets(v))} /></div>
+          <div className="mt-4"><Stepper big value={blankets} min={0} max={100000} label={t('manager.blankets')} onChange={(v) => bump(() => setBlankets(v))} /></div>
         </div>
       </section>
-      <div className="flex flex-wrap gap-3 items-center">
+      <div className="flex flex-wrap gap-4 items-center">
         <button id="wr-save" className="btn-primary" disabled={saving || !dirty} onClick={() => void save()}>{saving ? t('manager.saving') : t('manager.save')}</button>
         <button className="btn-danger" onClick={() => void save({ markFull: true })}>{t('manager.markFull')}</button>
         {saved && <span role="status" className="text-paper/80">{saved}</span>}
       </div>
 
-      <section className="rounded-[20px] border border-white/10 p-5 space-y-3">
+      <section className="rounded-md border border-white/10 p-6 space-y-4">
         <h2 className="text-xl font-bold">{t('manager.quickUpdate')}</h2>
         <p className="text-paper/70">{t('manager.quickHint')}</p>
-        <textarea className="field min-h-20 py-3" value={text} onChange={(e) => { setText(e.target.value); setParsed(null); }} placeholder="aaj 12 bistar khali hain, 30 kambal bache" />
-        <div className="flex flex-wrap gap-3 items-center">
+        <textarea className="field min-h-20 py-4" value={text} onChange={(e) => { setText(e.target.value); setParsed(null); }} placeholder="aaj 12 bistar khali hain, 30 kambal bache" />
+        <div className="flex flex-wrap gap-4 items-center">
           <MicButton onText={(x) => { setText(x); setParsed(null); }} />
           <button className="btn-ghost" disabled={!text.trim()} onClick={async () => {
             const r = await call<{ parsed: typeof parsed }>(client.mutations.parseShelterUpdate({ text })).catch(() => null);
@@ -126,7 +126,7 @@ export function ManagerConsole() {
           }}>{t('manager.parse')}</button>
         </div>
         {parsed && (
-          <div className="rounded-xl bg-night-900/60 p-4 space-y-2">
+          <div className="rounded-sm bg-night-900/60 p-4 space-y-2">
             {parsed.bedsFree === undefined && parsed.bedsOccupied === undefined && parsed.blanketsInStock === undefined && !parsed.markFull
               ? <p>{t('manager.parseNothing')}</p>
               : (
@@ -151,7 +151,7 @@ export function ManagerConsole() {
         )}
       </section>
 
-      <section className="rounded-[20px] border border-white/10 p-5 space-y-1">
+      <section className="rounded-md border border-white/10 p-6 space-y-1">
         <h2 className="text-xl font-bold mb-2">{t('manager.facilities')}</h2>
         <Toggle label={t('manager.openTonight')} checked={!!shelter.openTonight} onChange={(v) => void save({ openTonight: v })} />
         <Toggle label={t('facility.hotWater')} checked={!!shelter.hasHotWater} onChange={(v) => void save({ hasHotWater: v })} />
@@ -160,20 +160,20 @@ export function ManagerConsole() {
         <Toggle label={t('facility.open24h')} checked={!!shelter.open24h} onChange={(v) => void save({ open24h: v })} />
       </section>
 
-      <section className="rounded-[20px] border border-white/10 p-5 space-y-3">
+      <section className="rounded-md border border-white/10 p-6 space-y-4">
         <h2 className="text-xl font-bold">{t('manager.apiTitle')}</h2>
         <p className="text-paper/70">{t('manager.apiBody')}</p>
         {apiKey ? (
           <>
             <Notice tone="warn">{t('manager.apiOnce')}</Notice>
-            <pre className="overflow-x-auto rounded-xl bg-night-950 p-4 text-sm text-frost-100 whitespace-pre-wrap break-all">{`curl -X POST "${custom.occupancyApiUrl ?? ''}shelters/${shelter.id}/occupancy" \\
+            <pre className="overflow-x-auto rounded-sm bg-night-950 p-4 text-sm text-frost-100 whitespace-pre-wrap break-all">{`curl -X POST "${custom.occupancyApiUrl ?? ''}shelters/${shelter.id}/occupancy" \\
   -H "x-shelter-key: ${apiKey}" -H "content-type: application/json" \\
   -d '{"bedsOccupied": ${occ}, "blanketsInStock": ${blankets}}'`}</pre>
           </>
         ) : (
           <button className="btn-ghost" onClick={async () => { const r = await call<{ apiKey?: string }>(client.mutations.rotateShelterKey({ shelterId: shelter.id })).catch(() => ({} as { apiKey?: string })); setApiKey(r.apiKey ?? null); }}>{t('manager.apiRotate')}</button>
         )}
-        <a className="inline-block text-ember-400 underline min-h-12 py-3" href={`/feedback/${shelter.id}`} target="_blank" rel="noreferrer">{t('manager.feedbackLink')}</a>
+        <a className="inline-block text-ember-400 underline min-h-12 py-4" href={`/feedback/${shelter.id}`} target="_blank" rel="noreferrer">{t('manager.feedbackLink')}</a>
       </section>
       <p className="text-sm text-paper/60">{t('manager.quality', { q: fmtNum(shelter.qualityScore, i18n.language, 1), n: shelter.feedbackCount ?? 0 })}</p>
     </main>
@@ -185,7 +185,7 @@ function IncomingCard({ hold }: { hold: Hold }) {
   const left = useCountdown(hold.expiresAt);
   const [busy, setBusy] = useState(false);
   return (
-    <div className="rounded-[16px] border-2 border-ember-500 bg-ember-500/10 p-4 flex items-center gap-4">
+    <div className="rounded-md border-2 border-ember-500 bg-ember-500/10 p-4 flex items-center gap-4">
       <Ring seconds={left} total={45 * 60} size={72}><span className="text-sm font-bold tabular-nums">{Math.floor(left / 60)}′</span></Ring>
       <div className="flex-1 min-w-0">
         <p className="text-lg font-bold">{t('manager.incomingPeople', { n: hold.beds })}</p>

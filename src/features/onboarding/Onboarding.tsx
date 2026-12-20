@@ -73,11 +73,11 @@ export function Onboarding() {
         </label>
       </div>
 
-      <fieldset className="mt-6 grid gap-3">
+      <fieldset className="mt-6 grid gap-4">
         <legend className="sr-only">{t('onboarding.title')}</legend>
         {CHOICES.map((c) => (
           <label key={c} className={`card flex gap-4 items-start cursor-pointer transition ${choice === c ? 'border-ember-500 ring-2 ring-ember-500/40' : 'hover:border-white/20'}`}>
-            <input type="radio" name="role" value={c} checked={choice === c} onChange={() => setChoice(c)} className="mt-1.5 h-5 w-5 accent-ember-500" />
+            <input type="radio" name="role" value={c} checked={choice === c} onChange={() => setChoice(c)} className="mt-2 h-5 w-5 accent-ember-500" />
             <span aria-hidden className="text-3xl">{ICONS[c]}</span>
             <span>
               <span className="block font-bold text-lg">{t(`onboarding.roles.${c}.title`)}</span>

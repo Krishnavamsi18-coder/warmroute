@@ -11,7 +11,7 @@ export function Promises() {
       <PageTitle title={t('promises.title')} sub={t('promises.sub')} />
       <ol className="space-y-4">
         {KEYS.map((k) => (
-          <li key={k} className="rounded-[16px] border border-white/10 bg-night-800/50 p-5">
+          <li key={k} className="rounded-md border border-white/10 bg-night-800/50 p-6">
             <h2 className="font-bold text-lg">{t(`promises.${k}.title`)}</h2>
             <p className="mt-1 text-paper/80">{t(`promises.${k}.body`)}</p>
           </li>

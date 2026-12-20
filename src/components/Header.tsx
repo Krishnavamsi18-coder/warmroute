@@ -50,7 +50,7 @@ function Bell() {
         <ul className="space-y-2">
           {notes.slice(0, 30).map((n) => (
             <li key={n.id}>
-              <button className={`w-full text-left rounded-xl p-3 border ${n.read ? 'border-white/5 bg-night-900/40' : 'border-ember-500/40 bg-ember-500/5'}`}
+              <button className={`w-full text-left rounded-sm p-4 border ${n.read ? 'border-white/5 bg-night-900/40' : 'border-ember-500/40 bg-ember-500/5'}`}
                 onClick={async () => {
                   await client.models.Notification.update({ id: n.id, read: true });
                   setOpen(false);
@@ -64,7 +64,7 @@ function Bell() {
           ))}
         </ul>
         {unread > 0 && (
-          <button className="btn-ghost w-full mt-3" onClick={() => notes.filter((n) => !n.read).forEach((n) => void client.models.Notification.update({ id: n.id, read: true }))}>
+          <button className="btn-ghost w-full mt-4" onClick={() => notes.filter((n) => !n.read).forEach((n) => void client.models.Notification.update({ id: n.id, read: true }))}>
             {t('notifications.markAll')}
           </button>
         )}
@@ -79,27 +79,27 @@ export function Header() {
   const roles = s.groups;
   return (
     <header className="sticky top-0 z-30 bg-night-900/85 backdrop-blur border-b border-white/5">
-      <div className="mx-auto max-w-6xl flex items-center gap-2 px-3 sm:px-4 h-16">
+      <div className="mx-auto max-w-6xl flex items-center gap-2 px-4 sm:px-4 h-16">
         <Link to={s.signedIn ? '/home' : '/'} className="flex items-center gap-2 min-h-12 mr-auto" aria-label={t('nav.homeAria')}>
           <Logo className="h-9 w-9" />
           <span className="font-extrabold tracking-tight text-lg hidden xs:inline sm:inline">{t('app.name')}</span>
         </Link>
         <nav className="hidden md:flex items-center gap-1 mr-2" aria-label={t('nav.main')}>
-          <NavLink to="/live" className={({ isActive }) => `px-3 min-h-12 grid place-items-center rounded-xl ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.live')}</NavLink>
-          {s.signedIn && <NavLink to="/community" className={({ isActive }) => `px-3 min-h-12 grid place-items-center rounded-xl ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.community')}</NavLink>}
-          <NavLink to="/promises" className={({ isActive }) => `px-3 min-h-12 grid place-items-center rounded-xl ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.promises')}</NavLink>
+          <NavLink to="/live" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.live')}</NavLink>
+          {s.signedIn && <NavLink to="/community" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.community')}</NavLink>}
+          <NavLink to="/promises" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.promises')}</NavLink>
         </nav>
         {s.signedIn && roles.length > 1 && (
           <label className="flex items-center">
             <span className="sr-only">{t('nav.role')}</span>
-            <select className="min-h-12 max-w-[9.5rem] rounded-xl bg-night-800 border border-white/15 px-2 text-paper text-sm" value={s.activeRole} onChange={(e) => s.setActiveRole(e.target.value as Role)}>
+            <select className="min-h-12 max-w-[9.5rem] rounded-sm bg-night-800 border border-white/15 px-2 text-paper text-sm" value={s.activeRole} onChange={(e) => s.setActiveRole(e.target.value as Role)}>
               {roles.map((r) => <option key={r} value={r}>{t(`roles.${r}`)}</option>)}
             </select>
           </label>
         )}
         {s.signedIn && s.profile && <Suspense fallback={null}><HelperChat inHeader /></Suspense>}
         {s.signedIn && <Bell />}
-        <button className="btn-ghost !px-3 !min-h-12 text-sm" onClick={() => setLang(i18n.language === 'hi' ? 'en' : 'hi')} aria-label={t('nav.language')} lang={i18n.language === 'hi' ? 'en' : 'hi'}>
+        <button className="btn-ghost !px-4 !min-h-12 text-sm" onClick={() => setLang(i18n.language === 'hi' ? 'en' : 'hi')} aria-label={t('nav.language')} lang={i18n.language === 'hi' ? 'en' : 'hi'}>
           {t('lang.switchTo')}
         </button>
         {!s.signedIn && <Link to="/signin" className="btn-primary !min-h-12 text-sm">{t('auth.signIn')}</Link>}
@@ -160,7 +160,7 @@ export function BottomNav() {
       <ul className="mx-auto max-w-xl flex">
         {items.map((it) => (
           <li key={it.to} className="flex-1">
-            <NavLink to={it.to} className={({ isActive }) => `flex flex-col items-center justify-center gap-0.5 min-h-16 text-xs ${isActive ? 'text-ember-400' : 'text-paper/70'}`}>
+            <NavLink to={it.to} className={({ isActive }) => `flex flex-col items-center justify-center gap-1 min-h-16 text-xs ${isActive ? 'text-ember-400' : 'text-paper/70'}`}>
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={it.icon} /></svg>
               <span>{t(`nav.tabs.${it.key}`)}</span>
             </NavLink>

@@ -10,7 +10,7 @@ export function LanguagePicker() {
   const choose = (l: Lang) => { setLang(l); nav('/', { replace: true }); };
 
   return (
-    <main className="min-h-dvh flex flex-col items-center justify-center px-5 py-10 bg-[radial-gradient(ellipse_at_bottom,_#2a1a08_0%,_#0B1426_60%)]">
+    <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-[radial-gradient(ellipse_at_bottom,_#2a1a08_0%,_#070B18_60%)]">
       <Logo className="h-20 w-20 mb-4" />
       <h1 className="text-2xl font-extrabold text-center">{t('lang.bilingualTitle')}</h1>
       <div className="mt-8 grid w-full max-w-md gap-4">

@@ -15,15 +15,15 @@ export function TrustPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-6 space-y-6">
       <PageTitle title={t('trust.title')} sub={t('trust.sub')} />
-      <dl className="divide-y divide-white/8 rounded-[20px] border border-white/10">
+      <dl className="divide-y divide-white/8 rounded-md border border-white/10">
         {rows.map(([k, v, c]) => (
-          <div key={k} className="flex items-center justify-between gap-4 px-5 py-4">
+          <div key={k} className="flex items-center justify-between gap-4 px-6 py-4">
             <dt>{t(`trust.rows.${k}`)}</dt>
             <dd className={`text-2xl font-extrabold tabular-nums ${tone[c]}`}>{v}</dd>
           </div>
         ))}
       </dl>
-      <section className="space-y-3">
+      <section className="space-y-4">
         <h2 className="text-xl font-bold">{t('trust.lowTitle')}</h2>
         <p className="text-paper/80">{t('trust.lowBody', { n: TRUST.lowTierAfterFalseCount, days: TRUST.falseWindowDays })}</p>
         <h2 className="text-xl font-bold">{t('trust.recoverTitle')}</h2>
@@ -31,7 +31,7 @@ export function TrustPage() {
         <h2 className="text-xl font-bold">{t('trust.honorTitle')}</h2>
         <p className="text-paper/80">{t('trust.honorBody', { score: TRUST.honorMinScore, n: TRUST.honorMinVerified })}</p>
         <h2 className="text-xl font-bold">{t('trust.fairTitle')}</h2>
-        <ul className="list-disc pl-5 space-y-1 text-paper/80">
+        <ul className="list-disc pl-6 space-y-1 text-paper/80">
           <li>{t('trust.fair1', { min: TRUST.falseMarkMinMinutesAfterArrival })}</li>
           <li>{t('trust.fair2')}</li>
           <li>{t('trust.fair3')}</li>

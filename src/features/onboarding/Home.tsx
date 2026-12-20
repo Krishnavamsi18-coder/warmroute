@@ -67,8 +67,8 @@ function CitizenHome() {
       {tier === 'low' && <Notice tone="warn">{t('home.lowTier')} <Link to="/trust" className="underline">{t('home.lowTierLink')}</Link></Notice>}
 
       <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
-        <Link to="/report" className="lantern mx-auto grid place-items-center text-center h-60 w-60 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FDE68A_0%,#F59E0B_38%,#F97316_70%,#9A3412_100%)] text-night-950">
-          <span className="px-7 text-[1.45rem] font-extrabold leading-tight">{t('home.reportCta')}</span>
+        <Link to="/report" className="lantern mx-auto grid place-items-center text-center h-60 w-60 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FDE68A_0%,#FF8A3D_38%,#F06A1F_70%,#9A3412_100%)] text-night-950">
+          <span className="px-8 text-[1.45rem] font-extrabold leading-tight">{t('home.reportCta')}</span>
         </Link>
         <div className="space-y-4">
           <EmergencyBar />
@@ -76,7 +76,7 @@ function CitizenHome() {
             <div className="space-y-2">
               <h2 className="font-bold">{t('home.yourOpen')}</h2>
               {data!.openReports!.map((r) => (
-                <Link key={r.id} to={`/report/${r.id}`} className="flex items-center justify-between gap-3 rounded-[14px] border border-white/10 bg-night-800/70 px-4 min-h-14">
+                <Link key={r.id} to={`/report/${r.id}`} className="flex items-center justify-between gap-4 rounded-md border border-white/10 bg-night-800/70 px-4 min-h-14">
                   <span className="truncate">{r.landmark}</span>
                   <span className={`text-sm font-semibold shrink-0 ${STATUS_TONE[r.status] ?? 'text-paper/70'}`}>{t(`status.${r.status}`)}</span>
                 </Link>
@@ -91,10 +91,10 @@ function CitizenHome() {
           <h2 className="text-xl font-bold">{t('home.openShelters')}</h2>
           <Link to="/live" className="text-ember-400 min-h-12 grid place-items-center">{t('home.seeAll')}</Link>
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
           {shelters === null && [0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20" />)}
           {open.map((x) => (
-            <div key={x.id} className="rounded-[14px] border border-white/8 bg-night-800/60 px-4 py-3 flex items-center justify-between gap-3">
+            <div key={x.id} className="rounded-md border border-white/8 bg-night-800/60 px-4 py-4 flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <p className="font-semibold truncate">{hi ? x.nameHi : x.nameEn}</p>
                 <p className="text-sm text-paper/60">{t(`category.${x.category ?? 'men'}`)}</p>
@@ -106,13 +106,13 @@ function CitizenHome() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <Link to="/sky" className="relative overflow-hidden rounded-[20px] border border-white/10 p-5 bg-[radial-gradient(80%_80%_at_80%_10%,#1e3a5f,transparent),#0A1222] min-h-40">
+        <Link to="/sky" className="relative overflow-hidden rounded-md border border-white/10 p-6 bg-[radial-gradient(80%_80%_at_80%_10%,#1e3a5f,transparent),#0A1222] min-h-40">
           <SkyDots n={Math.min(40, data?.trust?.verifiedTotal ?? 0)} />
           <p className="relative text-frost-300 font-semibold">{t('home.skyTitle')}</p>
           <p className="relative mt-1 text-3xl font-extrabold tabular-nums">{fmtNum(data?.trust?.warmthPoints ?? 0, L)} <span className="text-base font-semibold text-paper/70">{t('home.points')}</span></p>
           <p className="relative text-paper/70">{t('home.skyBody', { n: data?.trust?.verifiedTotal ?? 0 })}</p>
         </Link>
-        <div className="rounded-[20px] border border-white/10 p-5 bg-night-800/60">
+        <div className="rounded-md border border-white/10 p-6 bg-night-800/60">
           <p className="text-ember-400 font-semibold">{t('home.leagueTitle')}</p>
           {myMohalla ? (
             <p className="mt-1 text-paper/85">{rank ? t('home.leagueRank', { mohalla: myMohalla, rank, total: league!.rows.length }) : t('home.leagueNone', { mohalla: myMohalla })}</p>
@@ -128,10 +128,10 @@ function CitizenHome() {
       {(data?.recentReports ?? []).filter((r) => !['NEW', 'OFFERED', 'ASSIGNED', 'EN_ROUTE', 'ARRIVED', 'ESCALATED', 'PRECONFIRM'].includes(r.status)).length > 0 && (
         <section>
           <h2 className="text-xl font-bold">{t('home.history')}</h2>
-          <ul className="mt-3 divide-y divide-white/5">
+          <ul className="mt-4 divide-y divide-white/5">
             {data!.recentReports!.filter((r) => !['NEW', 'OFFERED', 'ASSIGNED', 'EN_ROUTE', 'ARRIVED', 'ESCALATED', 'PRECONFIRM'].includes(r.status)).map((r) => (
               <li key={r.id}>
-                <Link to={`/report/${r.id}`} className="flex justify-between gap-3 min-h-14 items-center">
+                <Link to={`/report/${r.id}`} className="flex justify-between gap-4 min-h-14 items-center">
                   <span className="truncate">{r.landmark}</span>
                   <span className="text-sm text-paper/60 shrink-0">{t(`status.${r.status}`)} · {relMinutes(r.createdAt, L)}</span>
                 </Link>

@@ -91,36 +91,36 @@ export function ReportFlow() {
   }
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-5 space-y-5">
-      <div className="rounded-[16px] bg-danger-600 text-white p-4 flex items-center gap-3">
+    <main className="mx-auto max-w-3xl px-4 py-6 space-y-6">
+      <div className="rounded-md bg-danger-600 text-white p-4 flex items-center gap-4">
         <p className="flex-1 font-semibold">{t('report.banner112')}</p>
         <a href="tel:112" className="btn bg-white text-danger-600 shrink-0">{t('home.call112')}</a>
       </div>
       <h1 className="text-[1.85rem] font-extrabold leading-tight">{t('report.title')}</h1>
 
       {phase === 'explain' && (
-        <section className="rounded-[20px] border border-frost-300/30 bg-night-800/70 p-6 space-y-4">
+        <section className="rounded-md border border-frost-300/30 bg-night-800/70 p-6 space-y-4">
           <svg viewBox="0 0 24 24" className="h-10 w-10 text-frost-300" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
           <h2 className="text-xl font-bold">{t('report.permTitle')}</h2>
           <p className="text-paper/80">{t('report.permBody')}</p>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-4">
             <button className="btn-primary" onClick={() => void useMyLocation()}>{t('report.useLocation')}</button>
             <button className="btn-ghost" onClick={() => { setPin({ ...DELHI_CENTER }); setLocNote(t('report.dropPinHint')); setPhase('form'); }}>{t('report.pickOnMap')}</button>
           </div>
         </section>
       )}
 
-      {phase === 'locating' && <div className="py-10 grid place-items-center"><Spinner label={t('report.locating')} /></div>}
+      {phase === 'locating' && <div className="py-12 grid place-items-center"><Spinner label={t('report.locating')} /></div>}
 
       {phase === 'form' && pin && (
         <>
-          <section className="space-y-3">
+          <section className="space-y-4">
             {locNote && <Notice tone="info">{locNote}</Notice>}
             <div className="relative">
               <label className="sr-only" htmlFor="place-search">{t('report.search')}</label>
               <input id="place-search" className="field" placeholder={t('report.search')} value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off" />
               {hits.length > 0 && (
-                <ul className="absolute z-20 mt-1 w-full rounded-xl bg-night-800 border border-white/15 overflow-hidden">
+                <ul className="absolute z-20 mt-1 w-full rounded-sm bg-night-800 border border-white/15 overflow-hidden">
                   {hits.map((h, i) => (
                     <li key={i}><button className="w-full text-left px-4 min-h-12" onClick={() => { setPin({ lat: h.lat, lng: h.lng }); setLandmark(h.title); setLandmarkTouched(true); setQuery(''); setHits([]); }}>{h.title}</button></li>
                   ))}
@@ -152,14 +152,14 @@ export function ReportFlow() {
           <section className="space-y-2">
             <label className="block">
               <span className="block mb-1 font-semibold">{t('report.note')}</span>
-              <textarea className="field min-h-24 py-3" value={note} onChange={(e) => setNote(e.target.value.slice(0, 280))} placeholder={t('report.notePh')} />
+              <textarea className="field min-h-24 py-4" value={note} onChange={(e) => setNote(e.target.value.slice(0, 280))} placeholder={t('report.notePh')} />
             </label>
             <div className="flex items-center justify-between gap-2">
               <MicButton onText={(x) => setNote(x.slice(0, 280))} />
               <span className="text-xs text-paper/50 tabular-nums">{note.length}/280</span>
             </div>
             {suggested.length > 0 && (
-              <div className="rounded-xl border border-frost-300/30 p-3">
+              <div className="rounded-sm border border-frost-300/30 p-4">
                 <p className="text-sm text-frost-100">{t('report.suggested')}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {suggested.map((n) => (

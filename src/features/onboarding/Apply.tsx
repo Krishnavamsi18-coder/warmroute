@@ -54,12 +54,12 @@ export function Apply() {
 
   if (done) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-8 space-y-5">
+      <main className="mx-auto max-w-2xl px-4 py-8 space-y-6">
         <PageTitle title={t('apply.doneTitle')} sub={t('apply.doneBody')} />
         {done.checklist && (
           <ul className="space-y-2">
             {done.checklist.map((c, i) => (
-              <li key={i} className="flex gap-3 rounded-xl bg-night-800/60 px-4 py-3">
+              <li key={i} className="flex gap-4 rounded-sm bg-night-800/60 px-4 py-4">
                 <span className={c.result === 'pass' ? 'text-ok-500' : c.result === 'fail' ? 'text-danger-500' : 'text-frost-300'}>{t(`apply.result.${c.result}`)}</span>
                 <span>{i18n.language === 'hi' ? c.labelHi : c.labelEn}</span>
               </li>
@@ -96,7 +96,7 @@ export function Apply() {
         {docs.map((d) => (
           <Field key={d} label={t(`apply.doc.${d}`)} hint={t(`apply.docHint.${d}`)}>
             <input type="file" accept="image/jpeg,image/png,image/webp" {...(d === 'selfie' ? { capture: 'user' as const } : {})}
-              className="block w-full text-paper file:mr-3 file:min-h-12 file:rounded-xl file:border-0 file:bg-night-600 file:px-4 file:text-paper"
+              className="block w-full text-paper file:mr-4 file:min-h-12 file:rounded-sm file:border-0 file:bg-night-600 file:px-4 file:text-paper"
               onChange={(e) => setFiles({ ...files, [d]: e.target.files?.[0] })} />
           </Field>
         ))}

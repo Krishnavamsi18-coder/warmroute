@@ -17,7 +17,7 @@ export function VerifyCertificate() {
   }, [certId, s.loading]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!r) return <div className="p-8 grid place-items-center"><Spinner /></div>;
   return (
-    <main className="mx-auto max-w-xl px-4 py-10 space-y-4">
+    <main className="mx-auto max-w-xl px-4 py-12 space-y-4">
       <h1 className="text-2xl font-bold">{t('cert.verifyTitle')}</h1>
       {r.valid ? (
         <Notice tone="ok">

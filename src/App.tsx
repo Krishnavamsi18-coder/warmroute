@@ -5,7 +5,7 @@ import { SessionProvider, useSession, type Role } from './app/session';
 import { Header, BottomNav } from './components/Header';
 import { SosButton } from './components/SosButton';
 import { ColdBanner } from './components/ColdBanner';
-import { Spinner } from './components/ui';
+import { Spinner, ToastProvider } from './components/ui';
 import { getStoredLang } from './lib/i18n';
 import { LanguagePicker } from './features/onboarding/LanguagePicker';
 import { Landing } from './features/onboarding/Landing';
@@ -75,7 +75,7 @@ function Shell() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
       <Header />
       <ColdBanner />
-      <div id="main" className={s.signedIn && s.profile ? 'pb-40' : ''}>
+      <div id="main" className={s.signedIn && s.profile ? 'pb-32' : ''}>
         <ErrorBoundary resetKey={loc.pathname}>
         <Suspense fallback={<Loading />}>
           <Routes>
@@ -117,12 +117,14 @@ function Shell() {
 export default function App() {
   return (
     <SessionProvider>
+      <ToastProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/language" element={<LanguagePicker />} />
           <Route path="*" element={<Shell />} />
         </Routes>
       </BrowserRouter>
+      </ToastProvider>
     </SessionProvider>
   );
 }

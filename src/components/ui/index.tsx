@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
-import { speak, listen, voiceInputSupported } from '../lib/speech';
-import { quoteOfTheNight } from '../content/quotes';
-import { fmtNum } from '../lib/format';
+import { speak, listen, voiceInputSupported } from '../../lib/speech';
+import { quoteOfTheNight } from '../../content/quotes';
+import { fmtNum } from '../../lib/format';
 
 export function PageTitle({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-full">
         <h1 className="text-[1.85rem] leading-tight font-extrabold tracking-tight text-paper break-words">{title}</h1>
         {sub && <p className="mt-1 text-paper/70 max-w-prose">{sub}</p>}
@@ -21,7 +21,7 @@ export function Stepper({ value, onChange, min = 0, max = 999, label, big = fals
   const { t, i18n } = useTranslation();
   const size = big ? 'h-20 w-20 text-4xl' : 'h-14 w-14 text-2xl';
   return (
-    <div className="flex items-center gap-3" role="group" aria-label={label}>
+    <div className="flex items-center gap-4" role="group" aria-label={label}>
       <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.max(min, value - 1))} aria-label={t('ui.decrease', { label })} disabled={value <= min}>−</button>
       <m.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-extrabold tabular-nums ${big ? 'text-5xl' : 'text-3xl'}`} aria-live="polite">
         {fmtNum(value, i18n.language)}
@@ -57,12 +57,12 @@ export function Toggle({ checked, onChange, label, hint }: { checked: boolean; o
 }
 
 export function Skeleton({ className = '' }: { className?: string }) {
-  return <div className={`animate-pulse rounded-xl bg-night-700/60 ${className}`} aria-hidden />;
+  return <div className={`skeleton rounded-sm ${className}`} aria-hidden />;
 }
 
 export function Empty({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-[16px] border border-dashed border-white/15 p-6 text-center">
+    <div className="rounded-md border border-dashed border-white/15 p-6 text-center">
       <p className="font-semibold text-paper">{title}</p>
       {body && <p className="mt-1 text-paper/65">{body}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}
@@ -77,7 +77,7 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
     error: 'border-danger-500/50 bg-danger-500/10 text-red-100',
     ok: 'border-ok-500/50 bg-ok-500/10 text-green-100',
   } as const;
-  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-[14px] border px-4 py-3 ${map[tone]}`}>{children}</div>;
+  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border px-4 py-4 ${map[tone]}`}>{children}</div>;
 }
 
 /** Circular countdown ring (offers, holds). */
@@ -89,7 +89,7 @@ export function Ring({ seconds, total, size = 120, children }: { seconds: number
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} stroke="rgba(255,255,255,.12)" strokeWidth="8" fill="none" />
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={frac > 0.3 ? '#F59E0B' : '#EF4444'} strokeWidth="8" fill="none" strokeLinecap="round"
+        <circle cx={size / 2} cy={size / 2} r={r} stroke={frac > 0.3 ? '#FF8A3D' : '#E5484D'} strokeWidth="8" fill="none" strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c * (1 - frac)} style={{ transition: 'stroke-dashoffset 1s linear' }} />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">{children}</div>
@@ -115,7 +115,7 @@ export function ReadAloud({ text, lang, label, className = '' }: { text: string;
   const [busy, setBusy] = useState(false);
   const l = lang ?? (i18n.language === 'hi' ? 'hi' : 'en');
   return (
-    <button type="button" className={`btn-ghost !min-h-12 !px-3 text-sm ${className}`} disabled={busy}
+    <button type="button" className={`btn-ghost !min-h-12 !px-4 text-sm ${className}`} disabled={busy}
       onClick={async () => { setBusy(true); await speak(text, l); setBusy(false); }} aria-label={label ?? t('ui.readAloud')}>
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
       <span>{label ?? t('ui.readAloud')}</span>
@@ -153,12 +153,12 @@ export function QuoteCard({ seed, tempC, compact = false }: { seed?: number | nu
   const q = quoteOfTheNight(seed);
   const hi = i18n.language === 'hi';
   return (
-    <figure className={`relative overflow-hidden rounded-[20px] border border-ember-500/25 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(249,115,22,.18),transparent_55%),linear-gradient(180deg,#121E36,#0E182D)] ${compact ? 'p-5' : 'p-6 sm:p-8'}`}>
+    <figure className={`relative overflow-hidden rounded-md border border-ember-500/25 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(249,115,22,.18),transparent_55%),linear-gradient(180deg,#0F1B33,#0E182D)] ${compact ? 'p-6' : 'p-6 sm:p-8'}`}>
       <p className="text-sm text-ember-400 font-semibold">{t('quote.title')}{tempC != null ? ` · ${fmtNum(tempC, i18n.language, 1)} °C` : ''}</p>
-      <blockquote className={`mt-3 font-quote text-paper ${compact ? 'text-xl' : 'text-2xl sm:text-[1.75rem]'} leading-snug`}>
+      <blockquote className={`mt-4 font-quote text-paper ${compact ? 'text-xl' : 'text-2xl sm:text-[1.75rem]'} leading-snug`}>
         “{hi ? q.hi : q.en}”
       </blockquote>
-      <figcaption className="mt-3 text-paper/60">{hi ? q.byHi : q.byEn}</figcaption>
+      <figcaption className="mt-4 text-paper/60">{hi ? q.byHi : q.byEn}</figcaption>
     </figure>
   );
 }
@@ -177,8 +177,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         <m.div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
           <m.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
             initial={reduce ? false : { y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
-            className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px] bg-night-800 border border-white/10 p-5">
-            <div className="flex items-start justify-between gap-3 mb-3">
+            className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-md sm:rounded-md bg-night-800 border border-white/10 p-6">
+            <div className="flex items-start justify-between gap-4 mb-4">
               <h2 className="text-xl font-bold">{title}</h2>
               <CloseButton onClick={onClose} />
             </div>
@@ -202,10 +202,10 @@ export function CloseButton({ onClick }: { onClick: () => void }) {
 export function Stat({ label, value, tone = 'paper', hint }: { label: string; value: ReactNode; tone?: 'paper' | 'ember' | 'frost' | 'ok' | 'danger'; hint?: string }) {
   const color = { paper: 'text-paper', ember: 'text-ember-400', frost: 'text-frost-300', ok: 'text-ok-500', danger: 'text-danger-500' }[tone];
   return (
-    <div className="rounded-[14px] bg-night-800/70 border border-white/8 px-4 py-3">
+    <div className="rounded-md bg-night-800/70 border border-white/8 px-4 py-4">
       <div className={`text-2xl font-extrabold tabular-nums ${color}`}>{value}</div>
       <div className="text-sm text-paper/70">{label}</div>
-      {hint && <div className="text-xs text-paper/50 mt-0.5">{hint}</div>}
+      {hint && <div className="text-xs text-paper/50 mt-1">{hint}</div>}
     </div>
   );
 }
@@ -219,3 +219,14 @@ export function Spinner({ label }: { label?: string }) {
     </span>
   );
 }
+
+export { Button, ButtonLink } from './Button';
+export { LinkArrow } from './LinkArrow';
+export { Section } from './Section';
+export { Badge } from './Badge';
+export { Grain } from './Grain';
+export { SplitText } from './SplitText';
+export { Counter } from './Counter';
+export { ToastProvider, useToast } from './Toast';
+/** Modal is the Sheet: bottom sheet on phones, centred dialog on larger screens. */
+export { Sheet as Modal };

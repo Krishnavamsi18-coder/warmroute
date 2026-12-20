@@ -12,7 +12,7 @@ import { freeBeds } from '../../../shared/shelter-match';
 
 type Shelter = Schema['Shelter']['type'];
 type SortKey = 'free' | 'blankets' | 'updated' | 'name';
-const colorFor = (s: Shelter) => (!s.openTonight ? '#64748B' : freeBeds(s) >= 5 ? '#22C55E' : freeBeds(s) >= 1 ? '#F59E0B' : '#EF4444');
+const colorFor = (s: Shelter) => (!s.openTonight ? '#64748B' : freeBeds(s) >= 5 ? '#23C98E' : freeBeds(s) >= 1 ? '#FF8A3D' : '#E5484D');
 
 function Counter({ value, label, tone }: { value: number | null | undefined; label: string; tone: string }) {
   const { i18n } = useTranslation();
@@ -81,8 +81,8 @@ export function LiveDashboard() {
   }));
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-5 space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <main className="mx-auto max-w-6xl px-4 py-6 space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-[1.9rem] font-extrabold leading-tight">{t('live.title')}</h1>
           <p className="text-paper/70">{t('live.sub')}</p>
@@ -90,24 +90,24 @@ export function LiveDashboard() {
         <span className="inline-flex items-center gap-2 text-sm text-ok-500"><span className="h-2 w-2 rounded-full bg-ok-500 animate-pulse" aria-hidden />{t('live.liveBadge')}</span>
       </div>
 
-      <section className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-[20px] border border-white/10 bg-night-800/60 p-5" aria-live="polite">
+      <section className="grid grid-cols-2 sm:grid-cols-4 gap-4 rounded-md border border-white/10 bg-night-800/60 p-6" aria-live="polite">
         <Counter value={shelters ? totals.free : null} label={t('live.bedsFree')} tone="text-ok-500" />
         <Counter value={shelters ? totals.blankets : null} label={t('live.blankets')} tone="text-ember-400" />
         <Counter value={stats?.officersOnDuty ?? null} label={t('live.officers')} tone="text-frost-300" />
         {openReports !== null ? <Counter value={openReports} label={t('live.openReports')} tone="text-paper" /> : <Counter value={shelters ? totals.open : null} label={t('live.sheltersOpen')} tone="text-paper" />}
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[1.3fr_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
         <div className="relative">
           <MapView className="h-[420px] lg:h-[620px]" ariaLabel={t('live.mapAria')} markers={markers} zoom={10.6} />
-          <ul className="absolute left-3 bottom-3 glass px-3 py-2 text-xs space-y-1" aria-label={t('live.legend')}>
-            {[['#22C55E', 'legend5'], ['#F59E0B', 'legend1'], ['#EF4444', 'legend0'], ['#64748B', 'legendClosed']].map(([c, k]) => (
+          <ul className="absolute left-3 bottom-3 glass px-4 py-2 text-xs space-y-1" aria-label={t('live.legend')}>
+            {[['#23C98E', 'legend5'], ['#FF8A3D', 'legend1'], ['#E5484D', 'legend0'], ['#64748B', 'legendClosed']].map(([c, k]) => (
               <li key={k} className="flex items-center gap-2"><span className="h-3 w-3 rounded-full" style={{ background: c }} aria-hidden />{t(`live.${k}`)}</li>
             ))}
           </ul>
         </div>
 
-        <section className="space-y-3">
+        <section className="space-y-4">
           <div className="flex items-center gap-2 overflow-x-auto" role="group" aria-label={t('live.sortBy')}>
             {(['free', 'blankets', 'updated', 'name'] as SortKey[]).map((k) => (
               <button key={k} aria-pressed={sort === k} onClick={() => setSort(k)} className={`min-h-12 px-4 rounded-full border shrink-0 ${sort === k ? 'border-ember-500 text-ember-400' : 'border-white/15 text-paper/80'}`}>{t(`live.sort.${k}`)}</button>
@@ -120,7 +120,7 @@ export function LiveDashboard() {
               const stale = x.lastUpdatedAt && Date.now() - new Date(x.lastUpdatedAt).getTime() > 2 * 3600_000;
               return (
                 <li key={x.id}>
-                  <m.button layout className="w-full text-left rounded-[14px] border border-white/8 bg-night-800/60 px-4 py-3 flex items-center gap-3 hover:border-white/20" onClick={() => setSelected(x)}>
+                  <m.button layout className="w-full text-left rounded-md border border-white/8 bg-night-800/60 px-4 py-4 flex items-center gap-4 hover:border-white/20" onClick={() => setSelected(x)}>
                     <span className="h-3 w-3 rounded-full shrink-0" style={{ background: colorFor(x) }} aria-hidden />
                     <span className="flex-1 min-w-0">
                       <span className="block font-semibold truncate">{hi ? x.nameHi : x.nameEn}</span>
@@ -143,18 +143,18 @@ export function LiveDashboard() {
 
       <Sheet open={!!selected} onClose={() => setSelected(null)} title={selected ? (hi ? selected.nameHi : selected.nameEn) : ''}>
         {selected && (
-          <div className="space-y-3">
+          <div className="space-y-4">
             <p className="text-paper/75">{selected.area} · {t(`category.${selected.category ?? 'men'}`)} · {selected.ngoName}</p>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-night-900 p-3"><div className="text-2xl font-extrabold text-ok-500">{freeBeds(selected)}</div><div className="text-xs text-paper/60">{t('live.free')}</div></div>
-              <div className="rounded-xl bg-night-900 p-3"><div className="text-2xl font-extrabold">{selected.bedsTotal}</div><div className="text-xs text-paper/60">{t('live.total')}</div></div>
-              <div className="rounded-xl bg-night-900 p-3"><div className="text-2xl font-extrabold text-ember-400">{selected.blanketsInStock}</div><div className="text-xs text-paper/60">{t('live.blanketsShort')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold text-ok-500">{freeBeds(selected)}</div><div className="text-xs text-paper/60">{t('live.free')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold">{selected.bedsTotal}</div><div className="text-xs text-paper/60">{t('live.total')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold text-ember-400">{selected.blanketsInStock}</div><div className="text-xs text-paper/60">{t('live.blanketsShort')}</div></div>
             </div>
             <ul className="flex flex-wrap gap-2 text-sm">
-              {selected.hasHotWater && <li className="rounded-full border border-white/15 px-3 py-1">{t('facility.hotWater')}</li>}
-              {selected.hasToilet && <li className="rounded-full border border-white/15 px-3 py-1">{t('facility.toilet')}</li>}
-              {selected.womenStaff && <li className="rounded-full border border-white/15 px-3 py-1">{t('facility.womenStaff')}</li>}
-              {selected.open24h && <li className="rounded-full border border-white/15 px-3 py-1">{t('facility.open24h')}</li>}
+              {selected.hasHotWater && <li className="rounded-full border border-white/15 px-4 py-1">{t('facility.hotWater')}</li>}
+              {selected.hasToilet && <li className="rounded-full border border-white/15 px-4 py-1">{t('facility.toilet')}</li>}
+              {selected.womenStaff && <li className="rounded-full border border-white/15 px-4 py-1">{t('facility.womenStaff')}</li>}
+              {selected.open24h && <li className="rounded-full border border-white/15 px-4 py-1">{t('facility.open24h')}</li>}
             </ul>
             <p className="text-sm text-paper/70">{t('live.quality', { q: fmtNum(selected.qualityScore, i18n.language, 1), n: selected.feedbackCount ?? 0 })}</p>
             <div className="grid grid-cols-2 gap-2">

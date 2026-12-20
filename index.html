@@ -6,19 +6,13 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0B1426" />
+    <meta name="theme-color" content="#070B18" />
     <meta name="description" content="WarmRoute — No one should spend a cold night alone. Connects people in the cold with NGO officers and night shelters in Delhi." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking first paint; system fonts show until they arrive (display=swap). -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" />
-    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" /></noscript>
     <style>
       /* Splash painted with the HTML, replaced when React mounts into #root. */
-      html, body { margin: 0; background: #0B1426; }
-      .wr-splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #F5EFE6; font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
-      .wr-splash-lantern { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FDE68A 0%, #F59E0B 45%, #F97316 100%); box-shadow: 0 0 48px 12px rgba(245, 158, 11, .35); animation: wr-glow 2.4s ease-in-out infinite; }
+      html, body { margin: 0; background: #070B18; }
+      .wr-splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #F4F6FB; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+      .wr-splash-lantern { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FFD9B8 0%, #FF8A3D 45%, #F06A1F 100%); box-shadow: 0 0 48px 12px rgba(245, 158, 11, .35); animation: wr-glow 2.4s ease-in-out infinite; }
       .wr-splash-name { font-size: 28px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
       .wr-splash-line { font-size: 16px; opacity: .75; margin: 0; max-width: 28ch; line-height: 1.5; }
       @keyframes wr-glow { 50% { box-shadow: 0 0 64px 20px rgba(249, 115, 22, .45); } }

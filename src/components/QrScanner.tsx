@@ -22,8 +22,8 @@ export function QrScanner({ onCode }: { onCode: (code: string) => void }) {
     return () => { void stop?.().catch(() => undefined); };
   }, [onCode]);
   return (
-    <div className="space-y-3">
-      <div id={id.current} className="overflow-hidden rounded-xl bg-black min-h-40" />
+    <div className="space-y-4">
+      <div id={id.current} className="overflow-hidden rounded-sm bg-black min-h-40" />
       {err && <p className="text-sm text-paper/70">{t('qr.noCamera')}</p>}
       <div className="flex gap-2">
         <input className="field" placeholder="WR-B-XXXXXXXX" value={manual} onChange={(e) => setManual(e.target.value.toUpperCase())} aria-label={t('qr.manual')} />

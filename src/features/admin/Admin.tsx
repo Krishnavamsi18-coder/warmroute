@@ -31,7 +31,7 @@ export function Admin() {
   }, [load]);
   const counts: Partial<Record<Tab, number>> = ov ? { verify: ov.applications.length, sos: ov.sos.length, appeals: ov.appeals.length, moderation: ov.pendingPosts.length, alerts: ov.alerts.length } : {};
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 space-y-5">
+    <main className="mx-auto max-w-6xl px-4 py-6 space-y-6">
       <PageTitle title={t('admin.title')} sub={t('admin.sub')} />
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist">
         {TABS.map((k) => (
@@ -72,8 +72,8 @@ function Demo({ ov }: { ov: Overview }) {
   try { step = JSON.parse(st?.demoStep ?? '{}').step ?? ''; } catch { step = ''; }
   const onDuty = ov.officers.filter((o) => o.dutyPartition === 'ON').length;
   return (
-    <section className="space-y-5">
-      <div className="rounded-[20px] border border-ember-500/50 p-5 space-y-4 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(249,115,22,.15),transparent)]">
+    <section className="space-y-6">
+      <div className="rounded-md border border-ember-500/50 p-6 space-y-4 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(249,115,22,.15),transparent)]">
         <h2 className="text-2xl font-extrabold">{t('admin.demo.title')}</h2>
         <p className="text-paper/75">{t('admin.demo.body')}</p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -91,7 +91,7 @@ function Demo({ ov }: { ov: Overview }) {
           <button className="btn-ghost" disabled={!!busy} onClick={() => void run('seedAsync')}>{t('admin.demo.reseed')}</button>
         </div>
         <p className="text-sm" aria-live="polite">{st?.demoRunning ? t('admin.demo.running', { step: t(`admin.demo.steps.${step}`, { defaultValue: step }) }) : t('admin.demo.idle')} · {t('admin.demo.onDuty', { n: onDuty })}</p>
-        {out && <pre className="max-h-48 overflow-auto rounded-xl bg-night-950 p-3 text-xs text-frost-100">{out}</pre>}
+        {out && <pre className="max-h-48 overflow-auto rounded-sm bg-night-950 p-4 text-xs text-frost-100">{out}</pre>}
       </div>
       <Notice tone="info">{t('admin.demo.tip')}</Notice>
     </section>
@@ -119,10 +119,10 @@ function Verify({ apps, reload }: { apps: App[]; reload: () => void }) {
     setBusy(false); setSel(null); reload();
   };
   return (
-    <section className="grid gap-5 lg:grid-cols-[18rem_1fr]">
+    <section className="grid gap-6 lg:grid-cols-[18rem_1fr]">
       <ul className="space-y-2">
         {apps.map((a) => (
-          <li key={a.id}><button aria-pressed={sel?.id === a.id} onClick={() => setSel(a)} className={`w-full text-left rounded-[14px] border px-4 py-3 ${sel?.id === a.id ? 'border-ember-500 bg-ember-500/10' : 'border-white/10'}`}>
+          <li key={a.id}><button aria-pressed={sel?.id === a.id} onClick={() => setSel(a)} className={`w-full text-left rounded-md border px-4 py-4 ${sel?.id === a.id ? 'border-ember-500 bg-ember-500/10' : 'border-white/10'}`}>
             <span className="block font-semibold">{a.displayName}</span>
             <span className="block text-sm text-paper/60">{t(`roles.${a.kind}`)} · {a.ngoName ?? a.shelterName} · {relMinutes(a.createdAt, i18n.language)}</span>
           </button></li>
@@ -130,16 +130,16 @@ function Verify({ apps, reload }: { apps: App[]; reload: () => void }) {
       </ul>
       {sel && (
         <div className="space-y-4">
-          <div className="rounded-[16px] border border-white/10 p-4">
+          <div className="rounded-md border border-white/10 p-4">
             <p className="text-xl font-bold">{sel.displayName}</p>
             <p className="text-paper/75">{sel.ngoName} · {sel.darpanId} · {sel.designation}{sel.shelterName ? ` · ${sel.shelterName}` : ''}</p>
             <p className="mt-1 text-sm">{t('admin.verify.face')}: <span className="font-bold">{sel.faceMatchScore != null ? `${sel.faceMatchScore}%` : t('admin.verify.faceNA')}</span></p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-3">
             {(['idCard', 'letter', 'selfie'] as const).map((k) => (
-              <figure key={k} className="rounded-[14px] border border-white/10 overflow-hidden bg-night-950">
+              <figure key={k} className="rounded-md border border-white/10 overflow-hidden bg-night-950">
                 {docs === null ? <div className="h-40 grid place-items-center"><Spinner /></div> : docs[k] ? <a href={docs[k]} target="_blank" rel="noreferrer"><img src={docs[k]} alt={t(`apply.doc.${k}`)} className="h-40 w-full object-contain bg-white/5" /></a> : <div className="h-40 grid place-items-center text-paper/50">{t('admin.verify.noDoc')}</div>}
-                <figcaption className="px-3 py-2 text-sm">{t(`apply.doc.${k}`)}</figcaption>
+                <figcaption className="px-4 py-2 text-sm">{t(`apply.doc.${k}`)}</figcaption>
               </figure>
             ))}
           </div>
@@ -148,7 +148,7 @@ function Verify({ apps, reload }: { apps: App[]; reload: () => void }) {
             {checklist.map((c) => {
               const r = manual[c.id] ?? c.result;
               return (
-                <li key={c.id} className="rounded-[12px] bg-night-800/60 px-4 py-3 flex flex-wrap items-center gap-3">
+                <li key={c.id} className="rounded-sm bg-night-800/60 px-4 py-4 flex flex-wrap items-center gap-4">
                   <span className={`font-bold w-20 ${r === 'pass' ? 'text-ok-500' : r === 'fail' ? 'text-danger-500' : 'text-frost-300'}`}>{t(`apply.result.${r}`)}</span>
                   <span className="flex-1 min-w-[12rem]">{i18n.language === 'hi' ? c.labelHi : c.labelEn}{c.detail ? <span className="block text-sm text-paper/60">{c.detail}</span> : null}</span>
                   <span className="flex gap-2">
@@ -160,9 +160,9 @@ function Verify({ apps, reload }: { apps: App[]; reload: () => void }) {
             })}
           </ul>
           <button className="btn-ghost" disabled={busy} onClick={async () => { setBusy(true); await call(client.mutations.verifyApplication({ applicationId: sel.id })).catch(() => null); setBusy(false); reload(); }}>{t('admin.verify.rerun')}</button>
-          <textarea className="field min-h-20 py-3" placeholder={t('admin.verify.note')} value={note} onChange={(e) => setNote(e.target.value)} />
+          <textarea className="field min-h-20 py-4" placeholder={t('admin.verify.note')} value={note} onChange={(e) => setNote(e.target.value)} />
           <Notice tone="info">{t('admin.verify.human')}</Notice>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-4">
             <button className="btn-danger" disabled={busy} onClick={() => void decide(false)}>{t('admin.verify.reject')}</button>
             <button className="btn bg-ok-500 text-night-950 font-bold" disabled={busy} onClick={() => void decide(true)}>{t('admin.verify.approve')}</button>
           </div>
@@ -176,9 +176,9 @@ function SosConsole({ events, reload }: { events: Schema['SosEvent']['type'][]; 
   const { t, i18n } = useTranslation();
   if (!events.length) return <Empty title={t('admin.sos.empty')} />;
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {events.map((e) => (
-        <li key={e.id} className={`rounded-[16px] border p-4 ${e.status === 'OPEN' ? 'border-danger-500 bg-danger-500/10' : 'border-white/10'}`}>
+        <li key={e.id} className={`rounded-md border p-4 ${e.status === 'OPEN' ? 'border-danger-500 bg-danger-500/10' : 'border-white/10'}`}>
           <p className="font-bold">{e.userName} · {t(`roles.${e.role ?? 'CITIZEN'}`)} · {t(`sosStatus.${e.status}`)}</p>
           <p className="text-sm text-paper/70">{fmtDateTime(e.at, i18n.language)} · {t('admin.sos.emails', { sent: e.emailsSent ?? 0, failed: e.emailsFailed ?? 0 })}</p>
           {e.jobSummary && <p className="text-sm mt-1">{e.jobSummary}</p>}
@@ -197,9 +197,9 @@ function Appeals({ list, reload }: { list: Overview['appeals']; reload: () => vo
   const { t } = useTranslation();
   if (!list.length) return <Empty title={t('admin.appeals.empty')} />;
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {list.map((a) => (
-        <li key={a.id} className="rounded-[16px] border border-white/10 p-4 space-y-2">
+        <li key={a.id} className="rounded-md border border-white/10 p-4 space-y-2">
           <p className="font-semibold">{a.landmark}</p>
           <p className="text-sm"><span className="text-paper/60">{t('admin.appeals.officer')}: </span>{a.falseReason}</p>
           <p className="text-sm"><span className="text-paper/60">{t('admin.appeals.reporter')}: </span>{a.reason}</p>
@@ -217,9 +217,9 @@ function Moderation({ posts, reload }: { posts: Schema['Post']['type'][]; reload
   const { t } = useTranslation();
   if (!posts.length) return <Empty title={t('admin.moderation.empty')} />;
   return (
-    <ul className="space-y-3">
+    <ul className="space-y-4">
       {posts.map((p) => (
-        <li key={p.id} className="rounded-[16px] border border-white/10 p-4 space-y-2">
+        <li key={p.id} className="rounded-md border border-white/10 p-4 space-y-2">
           <p className="text-sm text-paper/60">{p.authorName} · {p.moderationReason}</p>
           <p>{p.textOriginal}</p>
           <div className="flex gap-2">
@@ -240,9 +240,9 @@ function Shelters() {
   const url = (id: string) => `${window.location.origin}/feedback/${id}`;
   if (poster) {
     return (
-      <section className="space-y-3">
+      <section className="space-y-4">
         <div className="flex gap-2 print:hidden"><button className="btn-primary" onClick={() => window.print()}>{t('admin.shelters.print')}</button><button className="btn-ghost" onClick={() => setPoster(null)}>{t('common.back')}</button></div>
-        <div className="mx-auto max-w-[560px] rounded-[24px] bg-paper text-night-900 p-10 text-center space-y-4 print:shadow-none">
+        <div className="mx-auto max-w-[560px] rounded-md bg-paper text-night-900 p-12 text-center space-y-4 print:shadow-none">
           <p className="text-3xl font-extrabold">{poster.nameHi}</p>
           <p className="text-xl font-bold">{poster.nameEn}</p>
           <div className="grid place-items-center py-2"><QRCodeSVG value={url(poster.id)} size={260} level="M" /></div>
@@ -255,9 +255,9 @@ function Shelters() {
     );
   }
   return (
-    <ul className="divide-y divide-white/8 rounded-[16px] border border-white/10">
+    <ul className="divide-y divide-white/8 rounded-md border border-white/10">
       {list.map((s) => (
-        <li key={s.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+        <li key={s.id} className="flex flex-wrap items-center gap-4 px-4 py-4">
           <span className="flex-1 min-w-[12rem]"><span className="block font-semibold">{i18n.language === 'hi' ? s.nameHi : s.nameEn}</span><span className="text-sm text-paper/60">{s.area} · ★ {s.qualityScore?.toFixed(1)} · {s.managerUserId ? t('admin.shelters.managed') : t('admin.shelters.noManager')}</span></span>
           <button className="btn-ghost !min-h-12" onClick={() => setPoster(s)}>{t('admin.shelters.qr')}</button>
         </li>
@@ -274,13 +274,13 @@ function AiStatus() {
   useEffect(() => { void probe(); }, []);
   return (
     <section className="space-y-4">
-      <div className="rounded-[20px] border border-white/10 p-5 space-y-2">
+      <div className="rounded-md border border-white/10 p-6 space-y-2">
         <h2 className="text-xl font-bold">{t('admin.ai.title')}</h2>
         {busy || !r ? <Spinner /> : (
           <>
             <p>{t('admin.ai.flag')}: <span className={`font-bold ${r.aiEnabled ? 'text-ok-500' : 'text-ember-400'}`}>{r.aiEnabled ? 'AI_ENABLED=true' : 'AI_ENABLED=false'}</span></p>
             <p>{t('admin.ai.bedrock')}: <span className={`font-bold ${r.reachable ? 'text-ok-500' : 'text-danger-500'}`}>{r.reachable ? t('admin.ai.reachable', { ms: r.latencyMs }) : t('admin.ai.unreachable')}</span> · {r.model}</p>
-            {r.error && <pre className="rounded-xl bg-night-950 p-3 text-xs text-red-200 whitespace-pre-wrap">{r.error}</pre>}
+            {r.error && <pre className="rounded-sm bg-night-950 p-4 text-xs text-red-200 whitespace-pre-wrap">{r.error}</pre>}
             <Notice tone={r.reachable && !r.aiEnabled ? 'ok' : 'info'}>{r.reachable && !r.aiEnabled ? t('admin.ai.canEnable') : t('admin.ai.fallbacks')}</Notice>
           </>
         )}
@@ -297,7 +297,7 @@ function Alerts({ list }: { list: Schema['AdminAlert']['type'][] }) {
   return (
     <ul className="space-y-2">
       {list.map((a) => (
-        <li key={a.id} className="rounded-[14px] border border-white/10 px-4 py-3">
+        <li key={a.id} className="rounded-md border border-white/10 px-4 py-4">
           <p className="font-semibold">{hi ? a.titleHi : a.titleEn}</p>
           <p className="text-sm text-paper/75">{hi ? a.bodyHi : a.bodyEn}</p>
           <p className="text-xs text-paper/50">{relMinutes(a.createdAt, i18n.language)}</p>

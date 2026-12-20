@@ -49,7 +49,7 @@ function Composer() {
   const [result, setResult] = useState<string | null>(null);
   useEffect(() => { if (type === 'review' && !shelters.length) client.models.Shelter.list({ limit: 200 }).then((r) => setShelters(r.data.map((x) => ({ id: x.id, nameEn: x.nameEn, nameHi: x.nameHi })))); }, [type, shelters.length]);
   return (
-    <section className="rounded-[20px] border border-white/10 bg-night-800/60 p-4 space-y-3">
+    <section className="rounded-md border border-white/10 bg-night-800/60 p-4 space-y-4">
       <div className="flex gap-2 overflow-x-auto">
         {TYPES.map((k) => <button key={k} aria-pressed={type === k} onClick={() => setType(k)} className={`min-h-12 px-4 rounded-full border shrink-0 ${type === k ? 'border-ember-500 bg-ember-500/15' : 'border-white/15'}`}>{t(`community.types.${k}`)}</button>)}
       </div>
@@ -59,10 +59,10 @@ function Composer() {
           {shelters.map((x) => <option key={x.id} value={x.id}>{i18n.language === 'hi' ? x.nameHi : x.nameEn}</option>)}
         </select>
       )}
-      <textarea className="field min-h-24 py-3" value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} placeholder={t('community.placeholder')} aria-label={t('community.placeholder')} />
+      <textarea className="field min-h-24 py-4" value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} placeholder={t('community.placeholder')} aria-label={t('community.placeholder')} />
       <label className="block text-sm">
         <span className="block mb-1 text-paper/80">{t('community.photo')}</span>
-        <input type="file" accept="image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full file:mr-3 file:min-h-12 file:rounded-xl file:border-0 file:bg-night-600 file:px-4 file:text-paper" />
+        <input type="file" accept="image/jpeg,image/png" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="block w-full file:mr-4 file:min-h-12 file:rounded-sm file:border-0 file:bg-night-600 file:px-4 file:text-paper" />
       </label>
       <p className="text-sm text-ember-400">{t('community.dignity')}</p>
       {result && <Notice tone={result === 'APPROVED' ? 'ok' : result === 'PENDING' ? 'info' : 'warn'}>{t(`community.result.${result}`)}</Notice>}
@@ -99,15 +99,15 @@ function PostCard({ post }: { post: Post }) {
     if (r?.ok) (kind === 'like' ? setLikes : setCheers)(r.count);
   };
   return (
-    <article className="rounded-[20px] border border-white/10 bg-night-800/50 p-5 space-y-3">
-      <header className="flex items-center justify-between gap-3">
+    <article className="rounded-md border border-white/10 bg-night-800/50 p-6 space-y-4">
+      <header className="flex items-center justify-between gap-4">
         <p className="font-semibold">{post.authorName} {post.authorTier === 'honor' && <span className="ml-1 rounded-full border border-ember-400 px-2 text-xs text-ember-400">{t('tier.honor')}</span>}</p>
         <p className="text-sm text-paper/60">{t(`community.types.${post.type ?? 'story'}`)} · {relMinutes(post.createdAt, i18n.language)}</p>
       </header>
       <p className="text-lg leading-relaxed whitespace-pre-line" lang={post.language ?? undefined}>{translated ?? post.textOriginal}</p>
-      {post.imageKey && <StorageImage path={post.imageKey} alt={t('community.imageAlt')} className="rounded-xl max-h-80 w-full object-cover" />}
+      {post.imageKey && <StorageImage path={post.imageKey} alt={t('community.imageAlt')} className="rounded-sm max-h-80 w-full object-cover" />}
       {needsTranslate && (
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <button className="text-ember-400 underline min-h-12" onClick={async () => {
             if (translated) { setTranslated(null); return; }
             const r = await call<{ text: string; translated: boolean; sourceLanguage: string }>(client.mutations.translateText({ text: post.textOriginal, target, postId: post.id })).catch(() => null);
@@ -123,7 +123,7 @@ function PostCard({ post }: { post: Post }) {
         <button className="ml-auto text-sm text-paper/60 underline min-h-12" disabled={flagged} onClick={async () => { await call(client.mutations.flagPost({ postId: post.id })).catch(() => null); setFlagged(true); }}>{flagged ? t('community.reported') : t('community.report')}</button>
       </footer>
       {comments && (
-        <div className="space-y-2 border-t border-white/8 pt-3">
+        <div className="space-y-2 border-t border-white/8 pt-4">
           {comments.map((c) => <p key={c.id}><span className="font-semibold">{c.authorName}:</span> {c.text}</p>)}
           {s.signedIn && (
             <form className="flex gap-2" onSubmit={async (e) => {
