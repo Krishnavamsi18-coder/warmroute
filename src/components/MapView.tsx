@@ -42,17 +42,21 @@ const ICONS: Record<string, string> = {
 };
 
 function markerEl(m: MapMarker) {
-  const el = document.createElement(m.onClick ? 'button' : 'div');
   const size = m.size ?? (m.kind === 'dot' ? 18 : 34);
+  // Clickable markers get a transparent hit area of at least 32 px around the visible dot (WCAG target size).
+  const el = document.createElement(m.onClick ? 'button' : 'div');
   el.className = 'wr-marker';
   el.setAttribute('aria-label', m.label ?? '');
   if (m.label) el.title = m.label;
-  Object.assign(el.style, {
+  const hit = m.onClick ? Math.max(size, 32) : size;
+  Object.assign(el.style, { width: `${hit}px`, height: `${hit}px`, display: 'grid', placeItems: 'center', cursor: m.onClick ? 'pointer' : 'default', background: 'transparent', border: '0', padding: '0' } as CSSStyleDeclaration);
+  const dot = document.createElement('span');
+  Object.assign(dot.style, {
     width: `${size}px`, height: `${size}px`, borderRadius: '9999px', background: m.color ?? '#FF8A3D', border: '2px solid rgba(255,255,255,.85)',
-    display: 'grid', placeItems: 'center', cursor: m.onClick ? 'pointer' : 'default', boxShadow: `0 0 ${m.pulse ? 22 : 10}px ${m.color ?? '#FF8A3D'}`,
-    transition: 'transform .3s',
+    display: 'grid', placeItems: 'center', boxShadow: `0 0 ${m.pulse ? 22 : 10}px ${m.color ?? '#FF8A3D'}`, transition: 'transform .3s', boxSizing: 'border-box',
   } as CSSStyleDeclaration);
-  if (m.kind && ICONS[m.kind]) el.innerHTML = ICONS[m.kind];
+  if (m.kind && ICONS[m.kind]) dot.innerHTML = ICONS[m.kind];
+  el.appendChild(dot);
   if (m.onClick) el.addEventListener('click', (e) => { e.stopPropagation(); m.onClick!(); });
   return el;
 }
@@ -100,8 +104,9 @@ export function MapView({ center, zoom = 11, markers = [], line, heat, pin, onPi
       if (existing) {
         existing.setLngLat([mk.lng, mk.lat]);
         const el = existing.getElement();
-        el.style.background = mk.color ?? '#FF8A3D';
-        el.style.boxShadow = `0 0 ${mk.pulse ? 22 : 10}px ${mk.color ?? '#FF8A3D'}`;
+        const dot = (el.firstElementChild as HTMLElement | null) ?? el;
+        dot.style.background = mk.color ?? '#FF8A3D';
+        dot.style.boxShadow = `0 0 ${mk.pulse ? 22 : 10}px ${mk.color ?? '#FF8A3D'}`;
         if (mk.label) { el.title = mk.label; el.setAttribute('aria-label', mk.label); }
       } else {
         live.current.set(mk.id, new maplibregl.Marker({ element: markerEl(mk) }).setLngLat([mk.lng, mk.lat]).addTo(m));

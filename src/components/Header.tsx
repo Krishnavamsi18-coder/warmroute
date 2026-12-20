@@ -147,7 +147,7 @@ export function Header() {
             <Suspense fallback={null}><HelperChat inHeader /></Suspense>
             {s.signedIn && <Bell />}
             <Link to="/report" className="btn-primary !min-h-12 !rounded-full !px-4 text-sm sm:!px-6">{t('nav.report')}</Link>
-            <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'xl:hidden'}`} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(true)}>
+            <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'xl:hidden'}`} aria-expanded={menu} aria-controls="site-menu" aria-label={t('nav.menu')} onClick={() => setMenu(true)}>
               <MenuIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden /> <span className="hidden sm:inline">{t('nav.menu')}</span>
             </button>
           </div>
