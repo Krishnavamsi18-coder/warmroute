@@ -1,11 +1,11 @@
-# Design guardrails: avoiding the "vibe coded" look
+# Design guardrails: avoiding the templated look
 
 Binding rules for every WarmRoute screen. Where the product brief asks for motion, it is a
 deliberate signature moment; everywhere else these rules apply: subtle, consistent, purposeful.
 
 Source: a review of 500+ quickly built websites (Reddit, Hacker News, Indie Hackers, Product Hunt,
 personal sites). Patterns repeat, mistakes repeat, aesthetic habits repeat. This is a list of the
-markers that signal a site was shipped fast and guided by vibes rather than intention.
+markers that signal a site was shipped fast and assembled from defaults rather than intention.
 
 ## 1. Visual red flags
 
@@ -51,7 +51,7 @@ markers that signal a site was shipped fast and guided by vibes rather than inte
 
 ## 5. Pre-ship checklist
 
-Five or more hits means the site reads as vibe coded. WarmRoute's target is zero.
+Five or more hits means the site reads as templated. WarmRoute's target is zero.
 
 - **Brand and visuals:** purple gradient · sparkle emoji · hover animations everywhere · emojis
   in headings · fake testimonials · massive icons · generic font combos · semi-transparent header ·

@@ -41,3 +41,8 @@ qa/
 .playwright-mcp/
 test-results/
 playwright-report/
+
+# local editor/assistant tooling
+.claude/
+skills-lock.json
+.playwright-mcp/

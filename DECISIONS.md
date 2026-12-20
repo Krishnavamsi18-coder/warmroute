@@ -12,7 +12,7 @@
 
 ## Spec amendments — AWS Free plan (2026-12-19)
 
-These override the original build prompt wherever they conflict.
+These override the original brief wherever they conflict.
 
 | # | Change | Replaces |
 |---|---|---|
