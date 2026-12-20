@@ -16,7 +16,10 @@
     "hiHint": "हिन्दी में आगे बढ़ें",
     "switchTo": "हिन्दी"
   },
-  "langName": { "en": "English", "hi": "Hindi" },
+  "langName": {
+    "en": "English",
+    "hi": "Hindi"
+  },
   "landing": {
     "tonight": "Tonight in Delhi: {{temp}} °C · {{beds}} shelter beds free · {{officers}} officers on duty",
     "tonightLoading": "Tonight in Delhi",
@@ -52,7 +55,9 @@
     "or": "or use email",
     "welcomeBack": "Welcome to WarmRoute",
     "privacyNote": "We never share your phone or email with officers. Location is used only on the screens that need it.",
-    "demoHint": "Judges: demo accounts for every role are listed in the README (password WarmRoute@2026)."
+    "demoHint": "Judges: demo accounts for every role are listed in the README (password WarmRoute@2026).",
+    "signingIn": "Signing you in…",
+    "startOver": "Sign out and try again"
   },
   "onboarding": {
     "title": "How would you like to help?",
@@ -66,11 +71,26 @@
     "mohallaPlaceholder": "e.g. Lajpat Nagar",
     "selfContact": "Me",
     "roles": {
-      "CITIZEN": { "title": "Citizen", "body": "Report someone in the cold and follow help as it arrives." },
-      "OFFICER": { "title": "NGO officer", "body": "Go on duty, accept nearby requests, hand over blankets, guide people to shelters. Needs verification." },
-      "SHELTER_MANAGER": { "title": "Shelter manager", "body": "Keep your rain basera's free beds and blankets up to date. Needs approval." },
-      "DONOR": { "title": "Donor or drive organiser", "body": "See where blankets are really needed and follow every blanket you give." },
-      "AUTHORITY": { "title": "Government authority", "body": "Weekly reports, live occupancy and data exports. Invite only." }
+      "CITIZEN": {
+        "title": "Citizen",
+        "body": "Report someone in the cold and follow help as it arrives."
+      },
+      "OFFICER": {
+        "title": "NGO officer",
+        "body": "Go on duty, accept nearby requests, hand over blankets, guide people to shelters. Needs verification."
+      },
+      "SHELTER_MANAGER": {
+        "title": "Shelter manager",
+        "body": "Keep your rain basera's free beds and blankets up to date. Needs approval."
+      },
+      "DONOR": {
+        "title": "Donor or drive organiser",
+        "body": "See where blankets are really needed and follow every blanket you give."
+      },
+      "AUTHORITY": {
+        "title": "Government authority",
+        "body": "Weekly reports, live occupancy and data exports. Invite only."
+      }
     },
     "pending": "Thanks! Your {{role}} application is recorded. You can use WarmRoute as a citizen while we verify you.",
     "invalidInvite": "That invite code didn't work. Check it with the WarmRoute team, or continue as a citizen.",
@@ -88,7 +108,11 @@
     "designation": "Your role in the NGO",
     "shelter": "Your shelter",
     "pickShelter": "Choose your shelter",
-    "doc": { "idCard": "NGO ID card (photo)", "letter": "Authorization letter (photo)", "selfie": "A selfie" },
+    "doc": {
+      "idCard": "NGO ID card (photo)",
+      "letter": "Authorization letter (photo)",
+      "selfie": "A selfie"
+    },
     "docHint": {
       "idCard": "A clear photo of the front of your ID card.",
       "letter": "Take a photo of the signed letter. PDFs: please upload a photo or screenshot of the page.",
@@ -104,7 +128,11 @@
     "doneBody": "Here is the automatic checklist an admin will see. They make the final decision.",
     "humanReview": "A person reviews every application. AI never approves anyone.",
     "continueCitizen": "Continue as a citizen",
-    "result": { "pass": "Pass", "fail": "Check", "manual": "Manual" }
+    "result": {
+      "pass": "Pass",
+      "fail": "Check",
+      "manual": "Manual"
+    }
   },
   "nav": {
     "home": "Home",
@@ -117,8 +145,19 @@
     "language": "Language",
     "main": "Main",
     "tabs": {
-      "home": "Home", "report": "Report", "live": "Shelters", "sky": "Night sky", "me": "Me", "duty": "Duty", "survey": "Survey",
-      "shelter": "Shelter", "community": "Community", "donate": "Donate", "reports": "Reports", "insights": "Insights", "admin": "Admin"
+      "home": "Home",
+      "report": "Report",
+      "live": "Shelters",
+      "sky": "Night sky",
+      "me": "Me",
+      "duty": "Duty",
+      "survey": "Survey",
+      "shelter": "Shelter",
+      "community": "Community",
+      "donate": "Donate",
+      "reports": "Reports",
+      "insights": "Insights",
+      "admin": "Admin"
     }
   },
   "roles": {
@@ -129,8 +168,13 @@
     "AUTHORITY": "Authority",
     "ADMIN": "Admin"
   },
-  "guard": { "title": "This page is for another role", "body": "Switch role from the top bar if you have it, or apply from your profile." },
-  "cold": { "banner": "Cold night tonight: {{temp}} °C. Every report matters more tonight." },
+  "guard": {
+    "title": "This page is for another role",
+    "body": "Switch role from the top bar if you have it, or apply from your profile."
+  },
+  "cold": {
+    "banner": "Cold night tonight: {{temp}} °C. Every report matters more tonight."
+  },
   "home": {
     "greeting": "Namaste, {{name}}",
     "greetingShort": "Namaste",
@@ -155,10 +199,22 @@
     "lowTierLink": "How to restore trust",
     "comingNext": "This part of WarmRoute is being switched on. Check back shortly."
   },
-  "quote": { "title": "Quote of the night" },
+  "quote": {
+    "title": "Quote of the night"
+  },
   "status": {
-    "NEW": "Sent", "PRECONFIRM": "Being checked", "OFFERED": "Finding an officer", "ASSIGNED": "Officer assigned", "EN_ROUTE": "On the way", "ARRIVED": "Arrived",
-    "HANDED_OVER": "Verified", "RESOLVED": "Helped", "NOT_FOUND": "Not found", "FALSE_REPORT": "Marked not genuine", "ESCALATED": "Alerting all NGOs", "CANCELLED": "Cancelled",
+    "NEW": "Sent",
+    "PRECONFIRM": "Being checked",
+    "OFFERED": "Finding an officer",
+    "ASSIGNED": "Officer assigned",
+    "EN_ROUTE": "On the way",
+    "ARRIVED": "Arrived",
+    "HANDED_OVER": "Verified",
+    "RESOLVED": "Helped",
+    "NOT_FOUND": "Not found",
+    "FALSE_REPORT": "Marked not genuine",
+    "ESCALATED": "Alerting all NGOs",
+    "CANCELLED": "Cancelled",
     "gone": "This report has expired. Exact locations are deleted after 72 hours.",
     "progress": "Progress",
     "minAway": "min away",
@@ -180,9 +236,18 @@
     "cancel": "Cancel this report"
   },
   "statusHeadline": {
-    "NEW": "Report sent", "PRECONFIRM": "An officer is checking your report", "OFFERED": "Finding the nearest officer…", "ASSIGNED": "An officer is coming",
-    "EN_ROUTE": "Help is on the way", "ARRIVED": "The officer has arrived", "HANDED_OVER": "They're in good hands", "RESOLVED": "Help reached them",
-    "NOT_FOUND": "The officer couldn't find anyone", "FALSE_REPORT": "Report marked as not genuine", "ESCALATED": "No officer free right now", "CANCELLED": "Report cancelled"
+    "NEW": "Report sent",
+    "PRECONFIRM": "An officer is checking your report",
+    "OFFERED": "Finding the nearest officer…",
+    "ASSIGNED": "An officer is coming",
+    "EN_ROUTE": "Help is on the way",
+    "ARRIVED": "The officer has arrived",
+    "HANDED_OVER": "They're in good hands",
+    "RESOLVED": "Help reached them",
+    "NOT_FOUND": "The officer couldn't find anyone",
+    "FALSE_REPORT": "Report marked as not genuine",
+    "ESCALATED": "No officer free right now",
+    "CANCELLED": "Report cancelled"
   },
   "statusBody": {
     "NEW": "We're matching your report with officers on duty.",
@@ -244,11 +309,32 @@
     }
   },
   "needs": {
-    "woman": "Woman", "child": "Child", "elderly": "Elderly", "disability": "Disability", "unwell": "Unwell", "no_blanket": "No blanket", "not_responding": "Not responding"
+    "woman": "Woman",
+    "child": "Child",
+    "elderly": "Elderly",
+    "disability": "Disability",
+    "unwell": "Unwell",
+    "no_blanket": "No blanket",
+    "not_responding": "Not responding"
   },
-  "vehicle": { "walk": "On foot", "two_wheeler": "Two-wheeler", "car": "Car", "van": "Van" },
-  "category": { "men": "Men", "women": "Women", "family": "Family", "special": "Special care" },
-  "facility": { "hotWater": "Hot water", "toilet": "Toilets", "womenStaff": "Women staff", "open24h": "Open 24 hours" },
+  "vehicle": {
+    "walk": "On foot",
+    "two_wheeler": "Two-wheeler",
+    "car": "Car",
+    "van": "Van"
+  },
+  "category": {
+    "men": "Men",
+    "women": "Women",
+    "family": "Family",
+    "special": "Special care"
+  },
+  "facility": {
+    "hotWater": "Hot water",
+    "toilet": "Toilets",
+    "womenStaff": "Women staff",
+    "open24h": "Open 24 hours"
+  },
   "officer": {
     "notVerifiedTitle": "You're not verified as an officer yet",
     "notVerifiedBody": "Apply with your NGO details. An admin reviews every application.",
@@ -358,8 +444,12 @@
     "acceptedAt": "Last update {{time}}"
   },
   "jobStatus": {
-    "ASSIGNED": "Heading there", "ARRIVED": "On the spot", "HANDED_OVER": "Verified — ask what they'd like", "GUIDING": "Guiding to a shelter",
-    "AT_SHELTER": "Arrived at the shelter", "RESOLVED": "Done"
+    "ASSIGNED": "Heading there",
+    "ARRIVED": "On the spot",
+    "HANDED_OVER": "Verified — ask what they'd like",
+    "GUIDING": "Guiding to a shelter",
+    "AT_SHELTER": "Arrived at the shelter",
+    "RESOLVED": "Done"
   },
   "wishes": {
     "title": "What would they like?",
@@ -372,7 +462,13 @@
     "medical": "Medical help",
     "left_alone": "Leave me here",
     "declined": "Declined help",
-    "hiLabel": { "blanket": "कंबल", "shelter": "रैन बसेरा", "food": "खाना-चाय", "medical": "डॉक्टर", "left_alone": "मुझे यहीं रहने दें" },
+    "hiLabel": {
+      "blanket": "कंबल",
+      "shelter": "रैन बसेरा",
+      "food": "खाना-चाय",
+      "medical": "डॉक्टर",
+      "left_alone": "मुझे यहीं रहने दें"
+    },
     "speakHi": {
       "blanket": "कंबल चाहिए?",
       "shelter": "रैन बसेरे में बिस्तर चाहिए?",
@@ -383,7 +479,12 @@
     "leftAloneNote": "Respect their wish. You can still offer a blanket before you leave.",
     "noMedicalAdvice": "WarmRoute gives no medical advice. Call 112, or help them reach a government hospital:"
   },
-  "titles": { "pehla_kadam": "Pehla Kadam", "raat_ka_saathi": "Raat ka Saathi", "thand_ka_prahari": "Thand ka Prahari", "dilli_ki_dhoop": "Dilli ki Dhoop" },
+  "titles": {
+    "pehla_kadam": "Pehla Kadam",
+    "raat_ka_saathi": "Raat ka Saathi",
+    "thand_ka_prahari": "Thand ka Prahari",
+    "dilli_ki_dhoop": "Dilli ki Dhoop"
+  },
   "manager": {
     "noShelter": "Your account isn't linked to a shelter yet. Apply as a shelter manager from your profile.",
     "pickShelter": "Shelter",
@@ -439,7 +540,12 @@
     "legend0": "Full",
     "legendClosed": "Closed",
     "sortBy": "Sort by",
-    "sort": { "free": "Free beds", "blankets": "Blankets", "updated": "Recently updated", "name": "Name" },
+    "sort": {
+      "free": "Free beds",
+      "blankets": "Blankets",
+      "updated": "Recently updated",
+      "name": "Name"
+    },
     "free": "free",
     "total": "total",
     "blanketsShort": "blankets",
@@ -464,7 +570,14 @@
     "notFound": "This shelter wasn't found. The QR code may be old.",
     "privacy": "We don't ask for your name or phone number."
   },
-  "rating": { "cleanliness": "Cleanliness", "sanitation": "Toilets and sanitation", "safety": "Safety", "warmth": "Warmth", "staffBehaviour": "Staff behaviour", "food": "Food" },
+  "rating": {
+    "cleanliness": "Cleanliness",
+    "sanitation": "Toilets and sanitation",
+    "safety": "Safety",
+    "warmth": "Warmth",
+    "staffBehaviour": "Staff behaviour",
+    "food": "Food"
+  },
   "survey": {
     "sub": "Read each question aloud and let them answer by tapping a face or speaking.",
     "consent": "Ask if they're happy to answer. They can skip any question or stop at any time.",
@@ -491,14 +604,33 @@
     "contactsSandbox": "({{n}} couldn't be emailed in this demo — email sandbox)",
     "officers": "{{n}} on-duty officer(s) within 3 km alerted",
     "safeNow": "I'm safe now",
-    "dial": { "emergency": "Emergency", "ambulance": "Ambulance", "childline": "Childline", "women": "Women helpline" }
+    "dial": {
+      "emergency": "Emergency",
+      "ambulance": "Ambulance",
+      "childline": "Childline",
+      "women": "Women helpline"
+    }
   },
-  "sosStatus": { "OPEN": "Open", "ACKNOWLEDGED": "Acknowledged", "CLOSED": "Closed" },
-  "notifications": { "title": "Notifications", "open": "Notifications, {{n}} unread", "empty": "Nothing new.", "markAll": "Mark all as read" },
+  "sosStatus": {
+    "OPEN": "Open",
+    "ACKNOWLEDGED": "Acknowledged",
+    "CLOSED": "Closed"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "open": "Notifications, {{n}} unread",
+    "empty": "Nothing new.",
+    "markAll": "Mark all as read"
+  },
   "trust": {
     "title": "How trust works",
     "sub": "Trust keeps help flowing to real emergencies. The rules are the same for everyone, and they're written in code, not decided by AI.",
-    "rows": { "start": "Everyone starts with", "verified": "Verified report", "notFound": "Officer couldn't find anyone", "false": "Report marked false (with a reason)" },
+    "rows": {
+      "start": "Everyone starts with",
+      "verified": "Verified report",
+      "notFound": "Officer couldn't find anyone",
+      "false": "Report marked false (with a reason)"
+    },
     "lowTitle": "When reports need a check",
     "lowBody": "After the {{n}}th false report in {{days}} days, new reports get lower priority, an officer confirms each one before help is sent, and only one can be open at a time.",
     "recoverTitle": "Getting back to normal",
@@ -511,8 +643,14 @@
     "fair3": "Officers who mark many reports false are flagged for review.",
     "fair4": "Warmth Points are frozen while reports need a check."
   },
-  "tier": { "normal": "Normal", "low": "Needs check", "honor": "Honor" },
-  "badges": { "honor_restored": "Honor Restored" },
+  "tier": {
+    "normal": "Normal",
+    "low": "Needs check",
+    "honor": "Honor"
+  },
+  "badges": {
+    "honor_restored": "Honor Restored"
+  },
   "me": {
     "title": "Your profile",
     "trust": "trust score",
@@ -569,7 +707,13 @@
     "title": "Community",
     "sub": "Stories, drives, shelter reviews and thank-yous from across Delhi.",
     "filter": "Filter posts",
-    "types": { "all": "All", "story": "Story", "drive": "Drive", "review": "Review", "thanks": "Thanks" },
+    "types": {
+      "all": "All",
+      "story": "Story",
+      "drive": "Drive",
+      "review": "Review",
+      "thanks": "Thanks"
+    },
     "pickShelter": "Which shelter?",
     "placeholder": "Share something that helps others help",
     "photo": "Photo (optional)",
@@ -637,7 +781,11 @@
     "join": "Volunteer",
     "leave": "Leave"
   },
-  "driveStatus": { "PLANNED": "Planned", "LIVE": "Live", "DONE": "Done" },
+  "driveStatus": {
+    "PLANNED": "Planned",
+    "LIVE": "Live",
+    "DONE": "Done"
+  },
   "insights": {
     "title": "Insights",
     "sub": "What happened, where, and how fast — anonymised.",
@@ -648,18 +796,44 @@
     "showTable": "Show as table",
     "heat": "Unmet demand",
     "cards": {
-      "reportsToday": "reports today", "reportsWeek": "reports this week", "peopleHelped": "people helped", "blankets": "blankets distributed",
-      "bedsFilled": "beds filled via WarmRoute", "dispatch": "median time to dispatch", "arrival": "median time to arrival", "onDuty": "officers on duty", "openSos": "{{n}} open SOS"
+      "reportsToday": "reports today",
+      "reportsWeek": "reports this week",
+      "peopleHelped": "people helped",
+      "blankets": "blankets distributed",
+      "bedsFilled": "beds filled via WarmRoute",
+      "dispatch": "median time to dispatch",
+      "arrival": "median time to arrival",
+      "onDuty": "officers on duty",
+      "openSos": "{{n}} open SOS"
     },
     "charts": {
-      "byHour": "Reports by hour of night", "outcomes": "Outcomes", "occupancy": "Occupancy % (busiest shelters)", "dispatch": "Time to dispatch (minutes)",
-      "temp": "People helped vs night minimum temperature", "traffic": "Reports and active helpers per day"
+      "byHour": "Reports by hour of night",
+      "outcomes": "Outcomes",
+      "occupancy": "Occupancy % (busiest shelters)",
+      "dispatch": "Time to dispatch (minutes)",
+      "temp": "People helped vs night minimum temperature",
+      "traffic": "Reports and active helpers per day"
     },
-    "col": { "hour": "Hour", "reports": "Reports", "outcome": "Outcome", "count": "Count", "minutes": "Minutes", "helped": "People helped", "reportsDay": "Reports", "activeHelpers": "Active helpers" }
+    "col": {
+      "hour": "Hour",
+      "reports": "Reports",
+      "outcome": "Outcome",
+      "count": "Count",
+      "minutes": "Minutes",
+      "helped": "People helped",
+      "reportsDay": "Reports",
+      "activeHelpers": "Active helpers"
+    }
   },
   "outcomeType": {
-    "blanket_given": "Blanket given", "guided_to_shelter": "Guided to shelter", "transported_to_shelter": "Taken to shelter", "referred_112": "Referred to 112",
-    "none": "Their choice / no action", "not_found": "Not found", "false_report": "False report", "cancelled": "Cancelled"
+    "blanket_given": "Blanket given",
+    "guided_to_shelter": "Guided to shelter",
+    "transported_to_shelter": "Taken to shelter",
+    "referred_112": "Referred to 112",
+    "none": "Their choice / no action",
+    "not_found": "Not found",
+    "false_report": "False report",
+    "cancelled": "Cancelled"
   },
   "authority": {
     "title": "Weekly reports",
@@ -667,7 +841,11 @@
     "generate": "Generate now",
     "generating": "Generating…",
     "generated": "Report generated. Email: {{status}}.",
-    "email": { "sent": "sent", "failed": "couldn't be sent (SES sandbox)", "skipped": "skipped" },
+    "email": {
+      "sent": "sent",
+      "failed": "couldn't be sent (SES sandbox)",
+      "skipped": "skipped"
+    },
     "failed": "Couldn't generate the report. Try again.",
     "insights": "Open insights",
     "none": "No reports yet",
@@ -680,7 +858,16 @@
   "admin": {
     "title": "Admin console",
     "sub": "Approvals, emergencies, appeals and the demo night.",
-    "tabs": { "demo": "Demo night", "verify": "Verification", "sos": "SOS", "appeals": "Appeals", "moderation": "Moderation", "shelters": "Shelters & QR", "ai": "AI status", "alerts": "Alerts" },
+    "tabs": {
+      "demo": "Demo night",
+      "verify": "Verification",
+      "sos": "SOS",
+      "appeals": "Appeals",
+      "moderation": "Moderation",
+      "shelters": "Shelters & QR",
+      "ai": "AI status",
+      "alerts": "Alerts"
+    },
     "demo": {
       "title": "Simulate a cold night",
       "body": "Spawns scripted reports at real landmarks. Simulated officers accept after a delay, move every 3 seconds, verify with the handover code, offer blankets, hold shelter beds and finish — including one decline and one false-report example.",
@@ -701,10 +888,20 @@
       "onDuty": "{{n}} officers on duty",
       "tip": "Tip for the video: open the citizen view (citizen1) and the officer view (officer1) side by side, then press Start.",
       "steps": {
-        "started": "reports created", "officer_accepted": "an officer accepted", "officer_declined_next_offered": "an officer declined, next one asked",
-        "officer_moving": "officers moving", "officer_arrived": "an officer arrived", "handover_verified": "handover verified", "blanket_given": "blanket given",
-        "bed_held": "shelter bed held", "arrived_at_shelter": "arrived at shelter", "job_completed": "job completed", "false_report_marked": "false report marked",
-        "finished": "finished", "stopped": "stopped", "autopilot": "autopilot for simulated officers"
+        "started": "reports created",
+        "officer_accepted": "an officer accepted",
+        "officer_declined_next_offered": "an officer declined, next one asked",
+        "officer_moving": "officers moving",
+        "officer_arrived": "an officer arrived",
+        "handover_verified": "handover verified",
+        "blanket_given": "blanket given",
+        "bed_held": "shelter bed held",
+        "arrived_at_shelter": "arrived at shelter",
+        "job_completed": "job completed",
+        "false_report_marked": "false report marked",
+        "finished": "finished",
+        "stopped": "stopped",
+        "autopilot": "autopilot for simulated officers"
       }
     },
     "verify": {
@@ -721,10 +918,32 @@
       "approve": "Approve",
       "reject": "Reject"
     },
-    "sos": { "empty": "No open SOS.", "emails": "{{sent}} emails sent, {{failed}} failed", "map": "Open map", "ack": "Acknowledge", "close": "Close" },
-    "appeals": { "empty": "No appeals waiting.", "officer": "Officer said", "reporter": "Reporter says", "uphold": "Uphold appeal", "reject": "Keep the mark" },
-    "moderation": { "empty": "Nothing waiting for review.", "approve": "Approve", "block": "Block" },
-    "shelters": { "qr": "QR poster", "print": "Print poster", "managed": "has a manager", "noManager": "no manager yet", "posterNote": "No login needed. We never ask for your name." },
+    "sos": {
+      "empty": "No open SOS.",
+      "emails": "{{sent}} emails sent, {{failed}} failed",
+      "map": "Open map",
+      "ack": "Acknowledge",
+      "close": "Close"
+    },
+    "appeals": {
+      "empty": "No appeals waiting.",
+      "officer": "Officer said",
+      "reporter": "Reporter says",
+      "uphold": "Uphold appeal",
+      "reject": "Keep the mark"
+    },
+    "moderation": {
+      "empty": "Nothing waiting for review.",
+      "approve": "Approve",
+      "block": "Block"
+    },
+    "shelters": {
+      "qr": "QR poster",
+      "print": "Print poster",
+      "managed": "has a manager",
+      "noManager": "no manager yet",
+      "posterNote": "No login needed. We never ask for your name."
+    },
     "ai": {
       "title": "Amazon Bedrock status",
       "flag": "Feature flag",
@@ -735,7 +954,9 @@
       "fallbacks": "Deterministic fallbacks are active for every AI feature: parsers, triage rules, templated reports, rule-based drive plans and word-list moderation.",
       "retry": "Check again"
     },
-    "alerts": { "empty": "No alerts." }
+    "alerts": {
+      "empty": "No alerts."
+    }
   },
   "about": {
     "title": "About WarmRoute",
@@ -746,33 +967,99 @@
     "awsTitle": "Built on AWS",
     "hackathon": "All data shown is simulated. A real pilot needs NGO onboarding and municipal shelter board partnership.",
     "svc": {
-      "amplify": { "name": "AWS Amplify Gen 2", "use": "Backend as code and fullstack hosting from GitHub." },
-      "cognito": { "name": "Amazon Cognito", "use": "Google and email sign-in; groups hold roles." },
-      "appsync": { "name": "AWS AppSync", "use": "GraphQL API and live subscriptions: shelter beds, offers, officer position." },
-      "dynamodb": { "name": "Amazon DynamoDB", "use": "All app data; exact report locations expire after 72 hours (TTL)." },
-      "lambda": { "name": "AWS Lambda", "use": "Dispatch engine, trust rules, verification, reports, sweeps, demo autopilot." },
-      "s3": { "name": "Amazon S3", "use": "Verification documents (auto-deleted at 30 days), post images, weekly PDFs." },
-      "location": { "name": "Amazon Location Service", "use": "Maps, landmark search, reverse geocoding, route-matrix ETAs to rank officers, navigation routes." },
-      "bedrock": { "name": "Amazon Bedrock (Nova)", "use": "Agents for parsing, triage, document reading, reports and drive planning — behind a feature flag." },
-      "rekognition": { "name": "Amazon Rekognition", "use": "Selfie-to-ID face match; blocks photos with faces and unsafe images." },
-      "polly": { "name": "Amazon Polly", "use": "Hindi read-aloud (Kajal) for surveys, the person's options and officer alerts." },
-      "eventbridge": { "name": "Amazon EventBridge", "use": "Weekly report, daily cold-night check and minute-by-minute sweeps." },
-      "ses": { "name": "Amazon SES", "use": "Weekly report emails, verification results, SOS emails." },
-      "sns": { "name": "Amazon SNS", "use": "SOS fan-out to the NGO control room; ops alarms." },
-      "cloudwatch": { "name": "Amazon CloudWatch", "use": "Logs, ops dashboard and an alarm on Lambda error rate." }
+      "amplify": {
+        "name": "AWS Amplify Gen 2",
+        "use": "Backend as code and fullstack hosting from GitHub."
+      },
+      "cognito": {
+        "name": "Amazon Cognito",
+        "use": "Google and email sign-in; groups hold roles."
+      },
+      "appsync": {
+        "name": "AWS AppSync",
+        "use": "GraphQL API and live subscriptions: shelter beds, offers, officer position."
+      },
+      "dynamodb": {
+        "name": "Amazon DynamoDB",
+        "use": "All app data; exact report locations expire after 72 hours (TTL)."
+      },
+      "lambda": {
+        "name": "AWS Lambda",
+        "use": "Dispatch engine, trust rules, verification, reports, sweeps, demo autopilot."
+      },
+      "s3": {
+        "name": "Amazon S3",
+        "use": "Verification documents (auto-deleted at 30 days), post images, weekly PDFs."
+      },
+      "location": {
+        "name": "Amazon Location Service",
+        "use": "Maps, landmark search, reverse geocoding, route-matrix ETAs to rank officers, navigation routes."
+      },
+      "bedrock": {
+        "name": "Amazon Bedrock (Nova)",
+        "use": "Agents for parsing, triage, document reading, reports and drive planning — behind a feature flag."
+      },
+      "rekognition": {
+        "name": "Amazon Rekognition",
+        "use": "Selfie-to-ID face match; blocks photos with faces and unsafe images."
+      },
+      "polly": {
+        "name": "Amazon Polly",
+        "use": "Hindi read-aloud (Kajal) for surveys, the person's options and officer alerts."
+      },
+      "eventbridge": {
+        "name": "Amazon EventBridge",
+        "use": "Weekly report, daily cold-night check and minute-by-minute sweeps."
+      },
+      "ses": {
+        "name": "Amazon SES",
+        "use": "Weekly report emails, verification results, SOS emails."
+      },
+      "sns": {
+        "name": "Amazon SNS",
+        "use": "SOS fan-out to the NGO control room; ops alarms."
+      },
+      "cloudwatch": {
+        "name": "Amazon CloudWatch",
+        "use": "Logs, ops dashboard and an alarm on Lambda error rate."
+      }
     }
   },
   "promises": {
     "title": "Our promises",
     "sub": "WarmRoute serves people at their most vulnerable. These rules are built into the app.",
-    "photos": { "title": "No photos of homeless people", "body": "The report screen has no camera. Community images with faces are blocked automatically by Rekognition." },
-    "expire": { "title": "Exact locations disappear", "body": "Report coordinates are deleted after 72 hours. Permanent records keep only an anonymised zone and outcome." },
-    "location": { "title": "Location only in the foreground", "body": "We ask for location only when you report or go On Duty, and never track anyone in the background." },
-    "officerLocation": { "title": "Officers are visible only during a job", "body": "An officer's position is shared with a reporter only while that officer is on their job." },
-    "docs": { "title": "Documents are deleted", "body": "Officer and manager verification documents are private and deleted automatically after 30 days." },
-    "contact": { "title": "No phone numbers exchanged", "body": "Reporters and officers never see each other's phone or email. Everything happens in the app." },
-    "ai": { "title": "AI never decides", "body": "Dispatch, bed holds, trust penalties and approvals are made by fixed rules or by people, never by AI." },
-    "emergency": { "title": "We don't replace 112", "body": "WarmRoute is not an emergency service. 112 is always one tap away." }
+    "photos": {
+      "title": "No photos of homeless people",
+      "body": "The report screen has no camera. Community images with faces are blocked automatically by Rekognition."
+    },
+    "expire": {
+      "title": "Exact locations disappear",
+      "body": "Report coordinates are deleted after 72 hours. Permanent records keep only an anonymised zone and outcome."
+    },
+    "location": {
+      "title": "Location only in the foreground",
+      "body": "We ask for location only when you report or go On Duty, and never track anyone in the background."
+    },
+    "officerLocation": {
+      "title": "Officers are visible only during a job",
+      "body": "An officer's position is shared with a reporter only while that officer is on their job."
+    },
+    "docs": {
+      "title": "Documents are deleted",
+      "body": "Officer and manager verification documents are private and deleted automatically after 30 days."
+    },
+    "contact": {
+      "title": "No phone numbers exchanged",
+      "body": "Reporters and officers never see each other's phone or email. Everything happens in the app."
+    },
+    "ai": {
+      "title": "AI never decides",
+      "body": "Dispatch, bed holds, trust penalties and approvals are made by fixed rules or by people, never by AI."
+    },
+    "emergency": {
+      "title": "We don't replace 112",
+      "body": "WarmRoute is not an emergency service. 112 is always one tap away."
+    }
   },
   "helper": {
     "open": "Open WarmRoute Helper",
@@ -790,8 +1077,15 @@
     "error": "I couldn't answer just now. In an emergency, call 112.",
     "disclaimer": "No medical advice. In an emergency, call 112."
   },
-  "map": { "pin": "Report location pin", "fallback": "Backup map (OpenStreetMap)" },
-  "qr": { "noCamera": "Camera not available — type the code from the sticker.", "manual": "Batch code", "use": "Use code" },
+  "map": {
+    "pin": "Report location pin",
+    "fallback": "Backup map (OpenStreetMap)"
+  },
+  "qr": {
+    "noCamera": "Camera not available — type the code from the sticker.",
+    "manual": "Batch code",
+    "use": "Use code"
+  },
   "ui": {
     "increase": "Increase {{label}}",
     "decrease": "Decrease {{label}}",

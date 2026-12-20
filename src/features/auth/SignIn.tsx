@@ -1,7 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Authenticator } from '@aws-amplify/ui-react';
+import { fetchAuthSession, signOut } from 'aws-amplify/auth';
+import { Spinner } from '../../components/ui';
 import '@aws-amplify/ui-react/styles.css';
 import { useSession } from '../../app/session';
 import { backendConfigured } from '../../lib/amplify';
@@ -9,14 +11,37 @@ import { custom } from '../../lib/outputs';
 
 function AfterSignIn() {
   const s = useSession();
+  const { t } = useTranslation();
   const nav = useNavigate();
   const [params] = useSearchParams();
   const next = params.get('next');
-  useEffect(() => { void s.refresh(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    // The Authenticator trusts tokens in storage. Confirm them; if they are expired or revoked,
+    // clear them so the form comes back instead of an empty screen.
+    let alive = true;
+    (async () => {
+      try {
+        const ses = await fetchAuthSession();
+        if (!ses.tokens) throw new Error('no tokens');
+        await s.refresh();
+      } catch {
+        if (alive) await signOut();
+      }
+    })();
+    const id = setTimeout(() => alive && setStuck(true), 10_000);
+    return () => { alive = false; clearTimeout(id); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (s.signedIn) nav(s.profile ? next || '/home' : `/onboarding${next ? `?next=${encodeURIComponent(next)}` : ''}`, { replace: true });
   }, [s.signedIn, s.profile, nav, next]);
-  return null;
+  return (
+    <div role="status" aria-live="polite" className="flex items-center gap-3 py-8 text-paper/80">
+      <Spinner />
+      <span>{t('auth.signingIn')}</span>
+      {stuck && <button type="button" className="btn-ghost ml-auto" onClick={() => void signOut()}>{t('auth.startOver')}</button>}
+    </div>
+  );
 }
 
 export function SignIn() {

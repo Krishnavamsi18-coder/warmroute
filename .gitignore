@@ -39,3 +39,5 @@ seed-result.json
 .sandbox-deploy.log
 qa/
 .playwright-mcp/
+test-results/
+playwright-report/

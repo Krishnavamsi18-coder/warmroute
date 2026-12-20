@@ -5,6 +5,7 @@ import './index.css';
 import './lib/i18n';
 import './lib/amplify';
 import App from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 // The animation engine loads after first paint; `m` components render statically until then.
 const motionFeatures = () => import('./lib/motion-features').then((r) => r.default);
@@ -12,7 +13,7 @@ const motionFeatures = () => import('./lib/motion-features').then((r) => r.defau
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LazyMotion features={motionFeatures} strict>
-      <App />
+      <ErrorBoundary><App /></ErrorBoundary>
     </LazyMotion>
   </StrictMode>,
 );

@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { SessionProvider, useSession, type Role } from './app/session';
@@ -9,30 +9,32 @@ import { Spinner } from './components/ui';
 import { getStoredLang } from './lib/i18n';
 import { LanguagePicker } from './features/onboarding/LanguagePicker';
 import { Landing } from './features/onboarding/Landing';
+import { lazyPage } from './lib/lazy';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
-const SignIn = lazy(() => import('./features/auth/SignIn').then((m) => ({ default: m.SignIn })));
-const Onboarding = lazy(() => import('./features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
-const Home = lazy(() => import('./features/onboarding/Home').then((m) => ({ default: m.Home })));
-const Apply = lazy(() => import('./features/onboarding/Apply').then((m) => ({ default: m.Apply })));
-const ReportFlow = lazy(() => import('./features/report/ReportFlow').then((m) => ({ default: m.ReportFlow })));
-const ReportStatus = lazy(() => import('./features/report/ReportStatus').then((m) => ({ default: m.ReportStatus })));
-const OfficerConsole = lazy(() => import('./features/officer/OfficerConsole').then((m) => ({ default: m.OfficerConsole })));
-const ManagerConsole = lazy(() => import('./features/manager/ManagerConsole').then((m) => ({ default: m.ManagerConsole })));
-const LiveDashboard = lazy(() => import('./features/live/LiveDashboard').then((m) => ({ default: m.LiveDashboard })));
-const FeedbackPage = lazy(() => import('./features/feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })));
-const SurveyRunner = lazy(() => import('./features/survey/SurveyRunner').then((m) => ({ default: m.SurveyRunner })));
-const Community = lazy(() => import('./features/community/Community').then((m) => ({ default: m.Community })));
-const NightSky = lazy(() => import('./features/rewards/NightSky').then((m) => ({ default: m.NightSky })));
-const VerifyCertificate = lazy(() => import('./features/rewards/VerifyCertificate').then((m) => ({ default: m.VerifyCertificate })));
-const Donate = lazy(() => import('./features/donate/Donate').then((m) => ({ default: m.Donate })));
-const Insights = lazy(() => import('./features/insights/Insights').then((m) => ({ default: m.Insights })));
-const Authority = lazy(() => import('./features/insights/Authority').then((m) => ({ default: m.Authority })));
-const Admin = lazy(() => import('./features/admin/Admin').then((m) => ({ default: m.Admin })));
-const Me = lazy(() => import('./features/pages/Me').then((m) => ({ default: m.Me })));
-const TrustPage = lazy(() => import('./features/pages/Trust').then((m) => ({ default: m.TrustPage })));
-const Promises = lazy(() => import('./features/pages/Promises').then((m) => ({ default: m.Promises })));
-const About = lazy(() => import('./features/pages/About').then((m) => ({ default: m.About })));
-const HelperChat = lazy(() => import('./features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
+const SignIn = lazyPage(() => import('./features/auth/SignIn').then((m) => ({ default: m.SignIn })));
+const Onboarding = lazyPage(() => import('./features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
+const Home = lazyPage(() => import('./features/onboarding/Home').then((m) => ({ default: m.Home })));
+const Apply = lazyPage(() => import('./features/onboarding/Apply').then((m) => ({ default: m.Apply })));
+const ReportFlow = lazyPage(() => import('./features/report/ReportFlow').then((m) => ({ default: m.ReportFlow })));
+const ReportStatus = lazyPage(() => import('./features/report/ReportStatus').then((m) => ({ default: m.ReportStatus })));
+const OfficerConsole = lazyPage(() => import('./features/officer/OfficerConsole').then((m) => ({ default: m.OfficerConsole })));
+const ManagerConsole = lazyPage(() => import('./features/manager/ManagerConsole').then((m) => ({ default: m.ManagerConsole })));
+const LiveDashboard = lazyPage(() => import('./features/live/LiveDashboard').then((m) => ({ default: m.LiveDashboard })));
+const FeedbackPage = lazyPage(() => import('./features/feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })));
+const SurveyRunner = lazyPage(() => import('./features/survey/SurveyRunner').then((m) => ({ default: m.SurveyRunner })));
+const Community = lazyPage(() => import('./features/community/Community').then((m) => ({ default: m.Community })));
+const NightSky = lazyPage(() => import('./features/rewards/NightSky').then((m) => ({ default: m.NightSky })));
+const VerifyCertificate = lazyPage(() => import('./features/rewards/VerifyCertificate').then((m) => ({ default: m.VerifyCertificate })));
+const Donate = lazyPage(() => import('./features/donate/Donate').then((m) => ({ default: m.Donate })));
+const Insights = lazyPage(() => import('./features/insights/Insights').then((m) => ({ default: m.Insights })));
+const Authority = lazyPage(() => import('./features/insights/Authority').then((m) => ({ default: m.Authority })));
+const Admin = lazyPage(() => import('./features/admin/Admin').then((m) => ({ default: m.Admin })));
+const Me = lazyPage(() => import('./features/pages/Me').then((m) => ({ default: m.Me })));
+const TrustPage = lazyPage(() => import('./features/pages/Trust').then((m) => ({ default: m.TrustPage })));
+const Promises = lazyPage(() => import('./features/pages/Promises').then((m) => ({ default: m.Promises })));
+const About = lazyPage(() => import('./features/pages/About').then((m) => ({ default: m.About })));
+const HelperChat = lazyPage(() => import('./features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
 
 function Root() {
   const s = useSession();
@@ -67,12 +69,14 @@ function Guard({ roles, children }: { roles?: Role[]; children: ReactNode }) {
 
 function Shell() {
   const s = useSession();
+  const loc = useLocation();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
       <Header />
       <ColdBanner />
       <div id="main" className={s.signedIn && s.profile ? 'pb-40' : ''}>
+        <ErrorBoundary resetKey={loc.pathname}>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Root />} />
@@ -101,6 +105,7 @@ function Shell() {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </div>
       {s.signedIn && s.profile && <SosButton />}
       {!(s.signedIn && s.profile) && <Suspense fallback={null}><HelperChat /></Suspense>}
