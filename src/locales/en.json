@@ -148,7 +148,7 @@
       "home": "Home",
       "report": "Report",
       "live": "Shelters",
-      "sky": "Night sky",
+      "sky": "Quest",
       "me": "Me",
       "duty": "Duty",
       "survey": "Survey",
@@ -1256,5 +1256,124 @@
     "radar": "Saathis on duty across Delhi",
     "warming": "Welcome. Lighting your diya…",
     "demo": "Demo accounts are in the README. Password: WarmRoute@2026"
+  },
+  "quest": {
+    "title": "Warmth Quest",
+    "sub": "Every verified night of help moves you from a spark towards the sun.",
+    "level": "Level {{n}}",
+    "points": "warmth points",
+    "toNext": "{{n}} points to {{rank}}",
+    "maxRank": "You've reached the highest rank.",
+    "rank": {
+      "chingari": "Chingari",
+      "diya": "Diya",
+      "mashaal": "Mashaal",
+      "alaav": "Alaav",
+      "suraj": "Suraj"
+    },
+    "rankSub": {
+      "chingari": "The spark",
+      "diya": "A small lamp in the dark",
+      "mashaal": "A torch others can follow",
+      "alaav": "A fire people gather around",
+      "suraj": "The sun over Delhi's nights"
+    },
+    "coldNight": "Cold night ×{{x}}",
+    "coldNightSub": "Verified help earns {{x}}× points tonight ({{t}} °C).",
+    "board": "Quest board",
+    "tonight": "Tonight",
+    "thisWeek": "This week",
+    "q": {
+      "report_tonight": "Get 1 verified report tonight",
+      "reports_week": "3 verified reports this week",
+      "zones_week": "Help in 2 different neighbourhoods",
+      "jobs_tonight": "Complete 3 jobs tonight",
+      "feedback_week": "Collect 3 shelter feedbacks",
+      "blankets_week": "Deliver 5 blankets this week"
+    },
+    "openChest": "Open Kambal Chest",
+    "chestOpened": "Chest opened",
+    "chestLocked": "Finish to unlock a chest",
+    "youFound": "You found a badge",
+    "collection": "Badge collection",
+    "collected": "{{n}} of {{total}} collected",
+    "locked": "Locked",
+    "rarity": {
+      "common": "Common",
+      "rare": "Rare",
+      "epic": "Epic",
+      "legendary": "Legendary"
+    },
+    "badge": {
+      "first_light": {
+        "name": "First Light",
+        "how": "Your first verified help"
+      },
+      "pehla_kadam": {
+        "name": "Pehla Kadam",
+        "how": "An officer's first completed job"
+      },
+      "cold_hands": {
+        "name": "Cold Hands, Warm Heart",
+        "how": "Help on a night at 5 °C or colder"
+      },
+      "night_owl": {
+        "name": "Night Owl",
+        "how": "Help between midnight and 5 am"
+      },
+      "raat_ka_saathi": {
+        "name": "Raat ka Saathi",
+        "how": "10 completed officer jobs"
+      },
+      "mohalla_hero": {
+        "name": "Mohalla Hero",
+        "how": "Help in 3 different neighbourhoods"
+      },
+      "thand_ka_prahari": {
+        "name": "Thand ka Prahari",
+        "how": "25 jobs on cold nights"
+      },
+      "week_of_warmth": {
+        "name": "A Week of Warmth",
+        "how": "Help 7 nights in a row"
+      },
+      "dilli_ki_dhoop": {
+        "name": "Dilli ki Dhoop",
+        "how": "50 completed officer jobs"
+      },
+      "suraj": {
+        "name": "Suraj",
+        "how": "Reach 1,000 warmth points"
+      }
+    },
+    "streak": "Streak",
+    "streakNights": "{{count}} night in a row",
+    "streakNights_other": "{{count}} nights in a row",
+    "streakBest": "Best: {{n}}",
+    "freeze": "Freeze tokens: {{n}}",
+    "freezeHow": "You earn one for each full week of help (up to two). A token covers one missed night.",
+    "helpedTonight": "You helped tonight",
+    "levelUp": "New rank",
+    "continue": "Continue",
+    "sky": "Your Night Sky",
+    "skySub": "Each star is a night someone was not alone. Tap a star for the story.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "patrol": "Night Patrol",
+    "patrolSub": "Jobs on cold nights build your combo.",
+    "combo": "Combo ×{{n}}",
+    "jobs": "jobs completed",
+    "coldJobs": "on cold nights",
+    "titles": "Your titles",
+    "noTitles": "Complete your first job to earn a title.",
+    "league": "Mohalla league",
+    "leagueSub": "Neighbourhoods ranked by help per active member this week. There are no individual rankings, and never anyone being helped.",
+    "crown": "Top this week",
+    "sound": "Chest sound",
+    "integrity": "Points only come from verified help. If an account's trust is low, its points are paused.",
+    "frozen": "Your points are paused while your trust recovers.",
+    "emptyQuests": "No quests for this role yet.",
+    "loadError": "Couldn't load your quest. Check your connection and try again."
   }
 }

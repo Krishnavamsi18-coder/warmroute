@@ -106,7 +106,7 @@ function CitizenHome() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <Link to="/sky" className="relative overflow-hidden rounded-md border border-white/10 p-6 bg-[radial-gradient(80%_80%_at_80%_10%,#1e3a5f,transparent),#0A1222] min-h-40">
+        <Link to="/quest" className="relative overflow-hidden rounded-md border border-white/10 p-6 bg-[radial-gradient(80%_80%_at_80%_10%,#1e3a5f,transparent),#0A1222] min-h-40">
           <SkyDots n={Math.min(40, data?.trust?.verifiedTotal ?? 0)} />
           <p className="relative text-frost-300 font-semibold">{t('home.skyTitle')}</p>
           <p className="relative mt-1 text-3xl font-extrabold tabular-nums">{fmtNum(data?.trust?.warmthPoints ?? 0, L)} <span className="text-base font-semibold text-paper/70">{t('home.points')}</span></p>

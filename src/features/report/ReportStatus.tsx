@@ -112,7 +112,7 @@ export function ReportStatus() {
           <Notice tone="ok">
             <p className="font-semibold">{t('status.resolvedThanks')}</p>
             {report.wishes?.length ? <p className="mt-1">{t('status.outcome')}: {report.wishes.filter(Boolean).map((w: string | null) => t(`wishes.${w}`)).join(', ')}</p> : null}
-            {report.verified && <p className="mt-1">{t('status.starLit')} <Link to="/sky" className="underline">{t('status.seeSky')}</Link></p>}
+            {report.verified && <p className="mt-1">{t('status.starLit')} <Link to="/quest" className="underline">{t('status.seeSky')}</Link></p>}
           </Notice>
           {report.gratitude && report.gratitude !== 'demo_false' && <blockquote className="font-quote text-xl text-paper/90 border-l-2 border-ember-500 pl-4">“{report.gratitude}”<span className="block mt-1 text-sm font-sans text-paper/60">{t('status.gratitudeBy')}</span></blockquote>}
           <QuoteCard compact />

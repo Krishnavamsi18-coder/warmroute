@@ -30,7 +30,7 @@ const LiveDashboard = lazyPage(() => import('./features/live/LiveDashboard').the
 const FeedbackPage = lazyPage(() => import('./features/feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })));
 const SurveyRunner = lazyPage(() => import('./features/survey/SurveyRunner').then((m) => ({ default: m.SurveyRunner })));
 const Community = lazyPage(() => import('./features/community/Community').then((m) => ({ default: m.Community })));
-const NightSky = lazyPage(() => import('./features/rewards/NightSky').then((m) => ({ default: m.NightSky })));
+const Quest = lazyPage(() => import('./features/quest/Quest').then((m) => ({ default: m.Quest })));
 const VerifyCertificate = lazyPage(() => import('./features/rewards/VerifyCertificate').then((m) => ({ default: m.VerifyCertificate })));
 const Donate = lazyPage(() => import('./features/donate/Donate').then((m) => ({ default: m.Donate })));
 const Insights = lazyPage(() => import('./features/insights/Insights').then((m) => ({ default: m.Insights })));
@@ -112,8 +112,8 @@ function Shell() {
             <Route path="/manager" element={<Guard roles={['SHELTER_MANAGER', 'ADMIN']}><ManagerConsole /></Guard>} />
             <Route path="/saath" element={<Guard><Community /></Guard>} />
             <Route path="/community" element={<Navigate to="/saath" replace />} />
-            <Route path="/quest" element={<Guard><NightSky /></Guard>} />
-            <Route path="/sky" element={<Guard><NightSky /></Guard>} />
+            <Route path="/quest" element={<Guard><Quest /></Guard>} />
+            <Route path="/sky" element={<Navigate to="/quest" replace />} />
             <Route path="/donate" element={<Guard><Donate /></Guard>} />
             <Route path="/insights" element={<Guard roles={['AUTHORITY', 'ADMIN']}><Insights /></Guard>} />
             <Route path="/authority" element={<Guard roles={['AUTHORITY', 'ADMIN']}><Authority /></Guard>} />
