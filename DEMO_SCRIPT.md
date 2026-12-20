@@ -15,4 +15,4 @@
 | 2:40–2:55 | **Insights** (right, as `authority@warmroute.demo` or admin). | "For the government: anonymised demand by hour and zone, and a weekly EN/HI report with a PDF." |
 | 2:55–3:00 | Home footer. | "Aaj raat, kisi ke saath raho. Tonight, be with someone." |
 
-**Tips:** switch to Hindi once with the हिं toggle to show the whole app is bilingual. If something is slow on camera, the story film on the home page shows the full flow in 40 seconds.
+**Tips:** switch to Hindi once with the हिं toggle to show the whole app is bilingual. If something is slow on camera, the story film on the home page plays the full flow by itself in under a minute.

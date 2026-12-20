@@ -91,8 +91,8 @@ flowchart LR
 
 - `src/styles/tokens.css`: the design system as a Tailwind v4 `@theme` (colours, type ramp, radii, shadow, glow, motion).
 - `src/components/ui/*`: shared primitives (Button with loading state, LinkArrow, Section, Badge, Grain, SplitText, Counter, Toast, Skeleton, Modal/Sheet, Stepper, Notice, Empty).
-- `src/components/shell/*`: collapsing header, full-screen menu, first-visit loader, fog-wipe route transition; `src/components/ErrorBoundary.tsx` keeps a bilingual card on screen instead of a blank page; `src/lib/lazy.ts` reloads once when a chunk from an older deploy is gone.
+- `src/components/shell/*`: collapsing header, full-screen menu, first-visit loader, night-curtain route transition; `src/lib/smoothScroll.ts` runs Lenis (off on map screens and for reduced motion); `src/components/ErrorBoundary.tsx` keeps a bilingual card on screen instead of a blank page; `src/lib/lazy.ts` reloads once when a chunk from an older deploy is gone.
 - `src/features/home/*`: hero plus the lazily loaded story (`story/StoryArt.tsx` SVG world, `story/buildStoryTimeline.ts` GSAP timeline with scene labels, `story/StoryStage.tsx` scroll/film/still modes) and post-story sections.
 - `src/features/auth/*`: the three doorways sharing `AuthPanel` (Amplify Authenticator plus stale-session recovery).
 - `src/features/quest/*` and `src/features/saath/*`: Warmth Quest and the community feed.
-- `tests/e2e/smoke.e2e.ts`: Playwright route smoke test; `scripts/record-clips.mjs`: home tile clips via the DevTools screencast and ffmpeg.
+- `tests/e2e/smoke.e2e.ts`: Playwright route smoke test; `scripts/record-clips.mjs`: home tile clips via the DevTools screencast and ffmpeg, saved as animated WebP.
