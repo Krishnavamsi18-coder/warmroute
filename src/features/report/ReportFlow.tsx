@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { client, call } from '../../lib/api';
 import { getPosition } from '../../lib/geolocation';
 import { reverseGeocode, searchPlaces, type PlaceHit } from '../../lib/geo';
@@ -183,12 +183,12 @@ export function ReportFlow() {
 
       <AnimatePresence>
         {show112 && (
-          <motion.div className="fixed inset-0 z-50 bg-danger-600 text-white p-6 flex flex-col justify-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="alertdialog" aria-modal="true" aria-labelledby="t112">
+          <m.div className="fixed inset-0 z-50 bg-danger-600 text-white p-6 flex flex-col justify-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="alertdialog" aria-modal="true" aria-labelledby="t112">
             <h2 id="t112" className="text-3xl font-extrabold leading-tight">{t('report.call112Title')}</h2>
             <p className="text-lg">{t('report.call112Body')}</p>
             <a href="tel:112" className="btn bg-white text-danger-600 text-2xl !min-h-20">{t('home.call112')}</a>
             <button className="btn border-2 border-white text-white" onClick={() => { setShow112(false); if (!needs.includes('not_responding')) setNeeds([...needs, 'not_responding']); }}>{t('report.called112Continue')}</button>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </main>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { client, call, type Schema } from '../../lib/api';
 import { MapView, type MapMarker } from '../../components/MapView';
 import { Notice, QuoteCard, Sheet, Spinner } from '../../components/ui';
@@ -46,11 +46,11 @@ export function ReportStatus() {
 
   const markers = useMemo<MapMarker[]>(() => {
     if (!report) return [];
-    const m: MapMarker[] = [{ id: 'person', lat: report.lat, lng: report.lng, kind: 'person', color: '#F97316', label: report.landmark ?? '' }];
+    const list: MapMarker[] = [{ id: 'person', lat: report.lat, lng: report.lng, kind: 'person', color: '#F97316', label: report.landmark ?? '' }];
     if (report.officerLat != null && report.officerLng != null && ['ASSIGNED', 'EN_ROUTE', 'ARRIVED'].includes(report.status ?? '')) {
-      m.push({ id: 'officer', lat: report.officerLat, lng: report.officerLng, kind: 'officer', color: '#22C55E', pulse: true, label: report.officerName ?? '' });
+      list.push({ id: 'officer', lat: report.officerLat, lng: report.officerLng, kind: 'officer', color: '#22C55E', pulse: true, label: report.officerName ?? '' });
     }
-    return m;
+    return list;
   }, [report]);
 
   if (report === undefined) return <div className="p-8 grid place-items-center"><Spinner /></div>;
@@ -65,7 +65,7 @@ export function ReportStatus() {
     <main className="mx-auto max-w-3xl px-4 py-5 space-y-5">
       <div>
         <p className="text-paper/60 text-sm">{report.landmark} · {fmtTime(report.createdAt, L)}</p>
-        <motion.h1 key={st} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[1.9rem] font-extrabold leading-tight">{t(`statusHeadline.${st}`)}</motion.h1>
+        <m.h1 key={st} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="text-[1.9rem] font-extrabold leading-tight">{t(`statusHeadline.${st}`)}</m.h1>
         <p className="mt-1 text-paper/75">{t(`statusBody.${st}`)}</p>
       </div>
 

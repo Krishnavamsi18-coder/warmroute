@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { speak, listen, voiceInputSupported } from '../lib/speech';
 import { quoteOfTheNight } from '../content/quotes';
 import { fmtNum } from '../lib/format';
@@ -23,9 +23,9 @@ export function Stepper({ value, onChange, min = 0, max = 999, label, big = fals
   return (
     <div className="flex items-center gap-3" role="group" aria-label={label}>
       <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.max(min, value - 1))} aria-label={t('ui.decrease', { label })} disabled={value <= min}>−</button>
-      <motion.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-extrabold tabular-nums ${big ? 'text-5xl' : 'text-3xl'}`} aria-live="polite">
+      <m.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-extrabold tabular-nums ${big ? 'text-5xl' : 'text-3xl'}`} aria-live="polite">
         {fmtNum(value, i18n.language)}
-      </motion.output>
+      </m.output>
       <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.min(max, value + 1))} aria-label={t('ui.increase', { label })} disabled={value >= max}>+</button>
     </div>
   );
@@ -174,8 +174,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-          <motion.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
+        <m.div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
+          <m.div role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}
             initial={reduce ? false : { y: 40 }} animate={{ y: 0 }} exit={{ y: 40 }}
             className="w-full sm:max-w-lg max-h-[92dvh] overflow-y-auto rounded-t-[24px] sm:rounded-[24px] bg-night-800 border border-white/10 p-5">
             <div className="flex items-start justify-between gap-3 mb-3">
@@ -183,8 +183,8 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
               <CloseButton onClick={onClose} />
             </div>
             {children}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { client, call, type Schema } from '../../lib/api';
 import { useSession } from '../../app/session';
 import { MapView, type MapMarker } from '../../components/MapView';
@@ -19,9 +19,9 @@ function Counter({ value, label, tone }: { value: number | null | undefined; lab
   return (
     <div className="min-w-0">
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div key={value ?? 'x'} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} className={`text-3xl sm:text-4xl font-extrabold tabular-nums ${tone}`}>
+        <m.div key={value ?? 'x'} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} className={`text-3xl sm:text-4xl font-extrabold tabular-nums ${tone}`}>
           {fmtNum(value ?? null, i18n.language)}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
       <div className="text-sm text-paper/70">{label}</div>
     </div>
@@ -120,7 +120,7 @@ export function LiveDashboard() {
               const stale = x.lastUpdatedAt && Date.now() - new Date(x.lastUpdatedAt).getTime() > 2 * 3600_000;
               return (
                 <li key={x.id}>
-                  <motion.button layout className="w-full text-left rounded-[14px] border border-white/8 bg-night-800/60 px-4 py-3 flex items-center gap-3 hover:border-white/20" onClick={() => setSelected(x)}>
+                  <m.button layout className="w-full text-left rounded-[14px] border border-white/8 bg-night-800/60 px-4 py-3 flex items-center gap-3 hover:border-white/20" onClick={() => setSelected(x)}>
                     <span className="h-3 w-3 rounded-full shrink-0" style={{ background: colorFor(x) }} aria-hidden />
                     <span className="flex-1 min-w-0">
                       <span className="block font-semibold truncate">{hi ? x.nameHi : x.nameEn}</span>
@@ -129,10 +129,10 @@ export function LiveDashboard() {
                       </span>
                     </span>
                     <span className="text-right shrink-0">
-                      <motion.span key={fb} initial={{ scale: 1.25 }} animate={{ scale: 1 }} className={`block text-2xl font-extrabold tabular-nums ${fb === 0 ? 'text-danger-500' : fb < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{fmtNum(fb, i18n.language)}</motion.span>
+                      <m.span key={fb} initial={{ scale: 1.25 }} animate={{ scale: 1 }} className={`block text-2xl font-extrabold tabular-nums ${fb === 0 ? 'text-danger-500' : fb < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{fmtNum(fb, i18n.language)}</m.span>
                       <span className="block text-xs text-paper/60">{t('live.free')} · {fmtNum(x.blanketsInStock, i18n.language)} {t('live.blanketsShort')}</span>
                     </span>
-                  </motion.button>
+                  </m.button>
                 </li>
               );
             })}

@@ -57,3 +57,4 @@ These override the original build prompt wherever they conflict.
 | 36 | Authorization letters are uploaded as photos (JPEG/PNG/WebP) | Keeps one path for Rekognition / Nova image blocks; the form tells users to photograph PDFs. |
 | 37 | `amplify.yml` falls back to `npm install` if `npm ci` fails | Lockfile written by npm 11 locally drifted from the build image's npm. |
 | 38 | Weekly report email attaches the PDF (SES raw email) instead of a 7-day pre-signed link | Pre-signed URLs from Lambda role credentials expire with the session (hours), so a 7-day link would break. The portal serves fresh links on demand. |
+| 39 | Fonts load non-blocking, HTML carries a static splash, framer-motion runs through `LazyMotion` (`m` + lazily imported `domMax`) | Lighthouse mobile: render-blocking Google Fonts CSS and 95 KB of eager animation code delayed first paint. Initial `ui` chunk went from 95 KB to 49 KB gzipped. |

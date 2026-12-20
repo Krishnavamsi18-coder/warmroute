@@ -1,13 +1,19 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { LazyMotion } from 'framer-motion';
 import './index.css';
 import './lib/i18n';
 import './lib/amplify';
 import App from './App';
 
+// The animation engine loads after first paint; `m` components render statically until then.
+const motionFeatures = () => import('./lib/motion-features').then((r) => r.default);
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <LazyMotion features={motionFeatures} strict>
+      <App />
+    </LazyMotion>
   </StrictMode>,
 );
 

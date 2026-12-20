@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { client, call, type Schema } from '../../lib/api';
 import { useSession } from '../../app/session';
 import { useOverview } from '../../app/useOverview';
@@ -247,7 +247,7 @@ function OfferCard({ offer }: { offer: Offer }) {
     setBusy(false);
   };
   return (
-    <motion.div className="fixed inset-0 z-50 bg-night-950/97 backdrop-blur flex flex-col p-6 overflow-y-auto" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} role="alertdialog" aria-modal="true" aria-labelledby="offer-title">
+    <m.div className="fixed inset-0 z-50 bg-night-950/97 backdrop-blur flex flex-col p-6 overflow-y-auto" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} role="alertdialog" aria-modal="true" aria-labelledby="offer-title">
       <div className="mx-auto w-full max-w-lg flex-1 flex flex-col gap-5 justify-center">
         {offer.kind === 'PRECONFIRM' && <Notice tone="warn">{t('officer.preconfirm')}</Notice>}
         <div className="flex items-center gap-5">
@@ -270,7 +270,7 @@ function OfferCard({ offer }: { offer: Offer }) {
           <button className="btn !min-h-16 text-lg bg-ok-500 text-night-950 font-extrabold" disabled={busy || left <= 0} onClick={() => void respond(true)}>{offer.kind === 'PRECONFIRM' ? t('officer.go') : t('officer.accept')}</button>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -308,10 +308,10 @@ function ActiveJob({ job, me, vehicle, blanketsInHand, onDone }: { job: Offer; m
   }, [me?.lat, me?.lng, target.lat, target.lng]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const markers = useMemo<MapMarker[]>(() => {
-    const m: MapMarker[] = [{ id: 'person', lat: job.lat!, lng: job.lng!, kind: 'person', color: '#F97316', label: job.landmark ?? '' }];
-    if (me) m.push({ id: 'me', lat: me.lat, lng: me.lng, kind: 'officer', color: '#22C55E', pulse: true, label: t('officer.you') });
-    if (job.holdShelterLat != null) m.push({ id: 'shelter', lat: job.holdShelterLat, lng: job.holdShelterLng!, kind: 'shelter', color: '#93C5FD', label: job.holdShelterName ?? '' });
-    return m;
+    const list: MapMarker[] = [{ id: 'person', lat: job.lat!, lng: job.lng!, kind: 'person', color: '#F97316', label: job.landmark ?? '' }];
+    if (me) list.push({ id: 'me', lat: me.lat, lng: me.lng, kind: 'officer', color: '#22C55E', pulse: true, label: t('officer.you') });
+    if (job.holdShelterLat != null) list.push({ id: 'shelter', lat: job.holdShelterLat, lng: job.holdShelterLng!, kind: 'shelter', color: '#93C5FD', label: job.holdShelterName ?? '' });
+    return list;
   }, [job, me, t]);
 
   const act = async (action: string, extra: Record<string, unknown> = {}) => {

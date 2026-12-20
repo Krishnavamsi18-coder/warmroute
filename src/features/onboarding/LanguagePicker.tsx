@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { setLang, type Lang } from '../../lib/i18n';
 import { Logo } from '../../components/Logo';
 
@@ -15,7 +15,7 @@ export function LanguagePicker() {
       <h1 className="text-2xl font-extrabold text-center">{t('lang.bilingualTitle')}</h1>
       <div className="mt-8 grid w-full max-w-md gap-4">
         {(['en', 'hi'] as const).map((l, i) => (
-          <motion.button
+          <m.button
             key={l}
             initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
             onClick={() => choose(l)}
@@ -23,7 +23,7 @@ export function LanguagePicker() {
           >
             <span className={`block text-3xl font-bold ${l === 'hi' ? 'font-[Noto_Sans_Devanagari]' : ''}`}>{t(`lang.${l}`)}</span>
             <span className="block mt-1 text-slate-300">{t(`lang.${l}Hint`)}</span>
-          </motion.button>
+          </m.button>
         ))}
       </div>
     </main>

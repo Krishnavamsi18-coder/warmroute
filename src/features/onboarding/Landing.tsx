@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { client, call } from '../../lib/api';
 import { backendConfigured } from '../../lib/amplify';
 import { fmtNum } from '../../lib/format';
@@ -18,7 +18,7 @@ function Snow() {
       {Array.from({ length: 34 }, (_, i) => {
         const ember = i % 5 === 0;
         return (
-          <motion.span key={i}
+          <m.span key={i}
             className={`absolute block rounded-full ${ember ? 'bg-ember-500/80 h-1.5 w-1.5 blur-[0.5px]' : 'bg-frost-300/60 h-1 w-1'}`}
             style={{ left: `${(i * 29) % 100}%`, top: ember ? '96%' : '-3%' }}
             animate={{ y: ember ? ['0vh', '-70vh'] : ['0vh', '100vh'], x: ember ? [0, (i % 2 ? 1 : -1) * 20] : [0, (i % 3) * 8], opacity: [0, 1, 0] }}

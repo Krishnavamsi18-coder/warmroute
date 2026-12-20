@@ -10,11 +10,30 @@
     <meta name="description" content="WarmRoute — No one should spend a cold night alone. Connects people in the cold with NGO officers and night shelters in Delhi." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking first paint; system fonts show until they arrive (display=swap). -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" />
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,500;1,500&family=Noto+Serif+Devanagari:wght@500&display=swap" /></noscript>
+    <style>
+      /* Splash painted with the HTML, replaced when React mounts into #root. */
+      html, body { margin: 0; background: #0B1426; }
+      .wr-splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: #F5EFE6; font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+      .wr-splash-lantern { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FDE68A 0%, #F59E0B 45%, #F97316 100%); box-shadow: 0 0 48px 12px rgba(245, 158, 11, .35); animation: wr-glow 2.4s ease-in-out infinite; }
+      .wr-splash-name { font-size: 28px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+      .wr-splash-line { font-size: 16px; opacity: .75; margin: 0; max-width: 28ch; line-height: 1.5; }
+      @keyframes wr-glow { 50% { box-shadow: 0 0 64px 20px rgba(249, 115, 22, .45); } }
+      @media (prefers-reduced-motion: reduce) { .wr-splash-lantern { animation: none; } }
+    </style>
     <title>WarmRoute</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="wr-splash" role="status">
+        <div class="wr-splash-lantern" aria-hidden="true"></div>
+        <p class="wr-splash-name">WarmRoute</p>
+        <p class="wr-splash-line">No one should spend a cold night alone.</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

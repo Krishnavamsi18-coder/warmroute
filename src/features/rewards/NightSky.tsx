@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { client, call } from '../../lib/api';
 import { fmtDate, fmtNum } from '../../lib/format';
 import { Empty, PageTitle, Sheet, Spinner } from '../../components/ui';
@@ -100,7 +100,7 @@ export function NightSky() {
           {placed.map((s, i) => (
             <g key={s.id} role="button" tabIndex={0} aria-label={`${s.placeName}, ${fmtDate(s.date, i18n.language)}`} onClick={() => setSel(s)} onKeyDown={(e) => e.key === 'Enter' && setSel(s)} className="cursor-pointer">
               <circle cx={s.x} cy={s.y} r="22" fill="transparent" />
-              <motion.circle cx={s.x} cy={s.y} r={5 + Math.min(5, s.points / 8)} fill="#FDE68A"
+              <m.circle cx={s.x} cy={s.y} r={5 + Math.min(5, s.points / 8)} fill="#FDE68A"
                 initial={reduce ? false : { opacity: 0, scale: 0 }} animate={reduce ? undefined : { opacity: [0.6, 1, 0.6], scale: 1 }}
                 transition={{ delay: i * 0.04, opacity: { repeat: Infinity, duration: 3 + (i % 4) } }} style={{ filter: 'drop-shadow(0 0 8px #F59E0B)' }} />
             </g>
