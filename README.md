@@ -1,19 +1,27 @@
-# WarmRoute — *Koi bhi raat thand mein akela na guzaare.*
+# WarmRoute
 
-**No one should spend a cold night alone.** WarmRoute is a bilingual (English + हिन्दी) web app for Delhi that connects people sleeping in the cold with verified NGO officers, night shelters (rain baseras) with free beds, and donors — built on AWS for the WeMakeDevs × AWS Builder Center **Winter Hacks**.
+**No one should spend a cold night alone.** *Koi bhi raat thand mein akela na guzaare.*
 
-**Live:** https://main.d28335p1jb14yv.amplifyapp.com  ·  Architecture: [ARCHITECTURE.md](ARCHITECTURE.md)  ·  Decisions: [DECISIONS.md](DECISIONS.md)  ·  Demo script: [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
+WarmRoute is a bilingual (English and हिन्दी) web app for Delhi winters. When you see someone sleeping out in the cold, you report them in under a minute; WarmRoute sends the nearest verified NGO officer, finds a shelter bed that is actually free, and shows you help arriving. The officer asks first, and the person chooses. Built on AWS for the WeMakeDevs × AWS Builder Center **Winter Hacks 2026**.
+
+**Live:** https://main.d28335p1jb14yv.amplifyapp.com
+**Docs:** [ARCHITECTURE.md](ARCHITECTURE.md), [DECISIONS.md](DECISIONS.md), [DEMO_SCRIPT.md](DEMO_SCRIPT.md), [docs/design-guardrails.md](docs/design-guardrails.md)
 
 > All data in this deployment is **simulated**. Shelters are fictional, placed at real Delhi neighbourhoods.
 
-## What it does — "Uber for warmth"
+| Report in under a minute | Live dispatch | Shelter beds, live |
+|---|---|---|
+| ![Report flow](public/media/tiles/report.webp) | ![Dispatch map in the story](public/media/tiles/dispatch.webp) | ![Live shelter board](public/media/tiles/live.webp) |
+| **Warmth Quest** | **Saath community** | **Donor need map** |
+| ![Warmth Quest](public/media/tiles/quest.webp) | ![Saath feed](public/media/tiles/saath.webp) | ![Donor need map](public/media/tiles/donor.webp) |
 
-1. A **citizen** taps the glowing *Report someone in the cold* button, drops a pin (foreground location only), and says how many people and what they noticed. "Not responding" triggers a full-screen *Call 112 first*.
-2. The **dispatch engine** ranks on-duty verified NGO officers by real route ETA (Amazon Location route matrix), blankets in hand and rating, and sends the best one a **60-second offer** with a Hindi/English **voice alert (Amazon Polly)**. Declines/timeouts move to the next officer; if nobody can go, every NGO within 15 km is alerted and the reporter is told honestly.
-3. The reporter watches the officer **move on the map** and shares a **4-digit handover code** on arrival (like a ride OTP).
-4. The officer asks **"What would they like? Ask first. Their choice is final."** — blanket, shelter bed, food or tea, medical help, or to be left alone — with every option read aloud in Hindi.
-5. A shelter choice **holds a bed for 45 minutes**; the **shelter manager** sees the incoming card live and confirms arrival. The **live dashboard** updates in under two seconds via AppSync subscriptions.
-6. Outcomes feed a **trust score**, cold-weighted **Warmth Points**, a personal **Night Sky** of stars, **mohalla leagues**, donor **Blanket Journeys**, and a **weekly report to government** (PDF + EN/HI HTML, emailed via SES).
+## The experience
+
+- **Home: "Ek Raat, Ek Kambal".** A seven-scene illustrated story, pinned and scrubbed with GSAP ScrollTrigger, from a 3 °C midnight to dawn over the Delhi skyline: the passer-by who stops, the real report UI inside her phone, the dispatch map, the officer who asks first, the blanket and the lit rain basera. Autoplay, skip, seven progress dots, tap and swipe on phones, seven still frames with reduced motion. The page itself warms from midnight navy to dawn as you scroll.
+- **Three doorways to sign in.** *Raahgir* (citizen) lights a diya when you sign in; *Saathi Ops* (NGO officer) is an ops console with a live radar and a clearance-scan tracker for officers awaiting approval; *Partner* (shelter, donor, government) is a paper ledger with a live split-flap board of free beds.
+- **Report → dispatch → handover → shelter.** Four-step report, ride-app style tracking with a handover code, the person's choices read aloud, bed holds.
+- **Warmth Quest.** Ranks from Chingari to Suraj, a thermometer XP bar, nightly and weekly quests with Kambal Chests, rarity-framed badges, streaks with freeze tokens, an interactive Night Sky and a mohalla league. Everything comes from verified help only, and nobody being helped is ever ranked.
+- **Saath.** Drives rail with RSVP and live progress, a feed with Send warmth (press and hold), Garmi, Shukriya and Kambal reactions, automatic Blanket Journey posts, and a dignity rule against posting faces.
 
 ## Demo accounts (simulated data)
 
@@ -21,7 +29,7 @@ Password for every account: **`WarmRoute@2026`**
 
 | Role | Email | Try |
 |---|---|---|
-| Citizen | `citizen1@warmroute.demo` | Report someone, watch the officer arrive, Night Sky |
+| Citizen | `citizen1@warmroute.demo` | Report someone, watch the officer arrive, Warmth Quest, Saath |
 | Citizen (low trust) | `citizen14@warmroute.demo` | Reports need an officer's check; recovery rules |
 | Citizen (Honor) | `citizen2@warmroute.demo` | Gold ring, higher priority |
 | NGO officer | `officer1@warmroute.demo` | Go On Duty, accept offers, handover, wishes, bed hold |
@@ -31,6 +39,20 @@ Password for every account: **`WarmRoute@2026`**
 | Admin | `admin@warmroute.demo` | **Demo night**, verification queue, SOS console, appeals, moderation, QR posters, AI status |
 
 Officers 2–10 are **simulated**: while `DEMO_MODE=true` they stay on duty and an autopilot accepts, moves, verifies and completes jobs — so any report you file gets a full end-to-end response. **Admin → Demo night → Start the cold night** plays a scripted night (including one decline and one false report).
+
+## Design
+
+One design system, written down: [src/styles/tokens.css](src/styles/tokens.css) (8-point spacing, radii 8/16/full, one shadow and one ember glow, Bricolage Grotesque and Inter with Tiro and Noto Devanagari, self-hosted) and the binding checklist in [docs/design-guardrails.md](docs/design-guardrails.md): no purple, no emojis in the UI, no fake testimonials, hover effects of 2 px at most, loading, empty and error states everywhere, and `prefers-reduced-motion` respected. Motion is reserved for signature moments: the story, the doorways, the chest and Send warmth.
+
+## Quality and tests
+
+```bash
+npm test            # 46 unit tests: dispatch ranking, trust, points, parsers, quest model, EN/HI key parity
+npm run typecheck   # strict TypeScript
+npm run lint        # oxlint (ESLint rules)
+npm run smoke       # Playwright: every route signed out and as each demo role; fails on errors or a blank page
+npm run clips       # re-record the home page feature tiles from the seeded demo
+```
 
 ## AWS services and exactly where each is used
 
@@ -89,7 +111,7 @@ npx ampx sandbox secret set AUTHORITY_INVITE_CODE   # any value; government invi
 npx ampx sandbox --once                             # deploys your personal cloud sandbox, writes amplify_outputs.json
 npm run seed                                        # simulated shelters, officers, accounts and 4 weeks of history
 npm run dev                                         # http://localhost:5173
-npm test                                            # dispatch ranking, trust rules, points, parsers, i18n parity
+npm test                                            # unit tests (see Quality and tests)
 ```
 
 Google sign-in: set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` as secrets and deploy with `GOOGLE_AUTH=on`.
@@ -105,6 +127,7 @@ Amplify Hosting is connected to `main` (fullstack: `npx ampx pipeline-deploy`). 
 - No SMS: Indian SMS requires DLT registration. Notifications are in-app, browser notifications and email.
 - Bedrock was blocked on the new AWS account during the hackathon (see above).
 - Voice input uses the browser's Web Speech API; on unsupported browsers a typed field is shown.
+- Warmth Quest chests and revealed badges are remembered per device (localStorage); points and badges themselves come from the server's verified history.
 
 ## Next steps
 
