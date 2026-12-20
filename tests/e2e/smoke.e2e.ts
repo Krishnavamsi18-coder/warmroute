@@ -5,7 +5,7 @@ import { test, expect, type Page } from '@playwright/test';
  * a console error from our own code, or an empty #root (the "blank page" failure).
  */
 const PASSWORD = 'WarmRoute@2026';
-const PUBLIC = ['/', '/language', '/signin', '/live', '/promises', '/about', '/trust'];
+const PUBLIC = ['/', '/language', '/signin', '/signin/citizen', '/signin/officer', '/signin/partner', '/live', '/promises', '/about', '/trust'];
 const ROLES: Record<string, string[]> = {
   'citizen1@warmroute.demo': ['/home', '/report', '/community', '/sky', '/me'],
   'officer1@warmroute.demo': ['/officer', '/survey'],
@@ -43,7 +43,7 @@ test('public routes render signed out', async ({ page }) => {
   const problems = watch(page);
   for (const path of PUBLIC) await expectRendered(page, path);
   await expect(page.locator('#root')).toBeVisible();
-  await page.goto('/signin');
+  await page.goto('/signin/citizen');
   await expect(page.getByRole('textbox', { name: 'Email' }).first()).toBeVisible({ timeout: 20_000 });
   expect(problems).toEqual([]);
 });
@@ -51,7 +51,7 @@ test('public routes render signed out', async ({ page }) => {
 for (const [email, paths] of Object.entries(ROLES)) {
   test(`routes render for ${email}`, async ({ page }) => {
     const problems = watch(page);
-    await page.goto('/signin');
+    await page.goto('/signin/citizen');
     await page.getByRole('textbox', { name: 'Email' }).first().fill(email);
     await page.getByRole('textbox', { name: 'Password' }).first().fill(PASSWORD);
     await page.getByRole('button', { name: 'Sign in', exact: true }).last().click();

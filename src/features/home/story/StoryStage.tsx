@@ -10,7 +10,7 @@ import { Thermometer, MapPin, Loader2, Play, Pause, ChevronLeft, ChevronRight, B
 import { StoryArt } from './StoryArt';
 import { StoryMist } from './StoryMist';
 import { buildStoryTimeline, buildAmbientLoops, SCENES } from './buildStoryTimeline';
-import { DOORWAYS } from '../../auth/doorways';
+import { DOORWAYS } from '../../auth/door-data';
 import { usePublicStats } from '../../../app/usePublicStats';
 import { fmtNum } from '../../../lib/format';
 import { BlanketIcon } from '../../../components/icons';

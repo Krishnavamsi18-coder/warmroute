@@ -15,7 +15,10 @@ import { Loader } from './components/shell/Loader';
 import { FogWipe } from './components/shell/FogWipe';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
-const SignIn = lazyPage(() => import('./features/auth/SignIn').then((m) => ({ default: m.SignIn })));
+const Doorways = lazyPage(() => import('./features/auth/Doorways').then((m) => ({ default: m.Doorways })));
+const CitizenDoor = lazyPage(() => import('./features/auth/Doors').then((m) => ({ default: m.CitizenDoor })));
+const OfficerDoor = lazyPage(() => import('./features/auth/Doors').then((m) => ({ default: m.OfficerDoor })));
+const PartnerDoor = lazyPage(() => import('./features/auth/Doors').then((m) => ({ default: m.PartnerDoor })));
 const Onboarding = lazyPage(() => import('./features/onboarding/Onboarding').then((m) => ({ default: m.Onboarding })));
 const Home = lazyPage(() => import('./features/onboarding/Home').then((m) => ({ default: m.Home })));
 const Apply = lazyPage(() => import('./features/onboarding/Apply').then((m) => ({ default: m.Apply })));
@@ -89,7 +92,10 @@ function Shell() {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Root />} />
-            <Route path="/signin" element={<SignIn />} />
+            <Route path="/signin" element={<Doorways />} />
+            <Route path="/signin/citizen" element={<CitizenDoor />} />
+            <Route path="/signin/officer" element={<OfficerDoor />} />
+            <Route path="/signin/partner" element={<PartnerDoor />} />
             <Route path="/onboarding" element={<Onboarding />} />
             <Route path="/live" element={<LiveDashboard />} />
             <Route path="/feedback/:shelterId" element={<FeedbackPage />} />
