@@ -8,7 +8,7 @@ import { useOverview } from '../../app/useOverview';
 import { setLang } from '../../lib/i18n';
 import { fmtNum } from '../../lib/format';
 import { Notice, PageTitle, Spinner } from '../../components/ui';
-import { downloadCertificate } from '../rewards/certificate';
+import { downloadCertificate, openCertificateTab } from '../rewards/certificate';
 
 export function Me() {
   const { t, i18n } = useTranslation();
@@ -83,7 +83,7 @@ export function Me() {
       <section className="space-y-2">
         <h2 className="text-xl font-bold">{t('me.certificate')}</h2>
         <p className="text-paper/70">{t('me.certificateBody')}</p>
-        <button className="btn-ghost" disabled={certBusy} onClick={async () => { setCertBusy(true); await downloadCertificate(t, i18n.language).catch(() => null); setCertBusy(false); }}>{certBusy ? t('common.loading') : t('me.downloadCert')}</button>
+        <button className="btn-ghost" disabled={certBusy} onClick={async () => { const tab = openCertificateTab(); setCertBusy(true); const ok = await downloadCertificate(t, i18n.language, tab).catch(() => null); if (!ok) tab?.close(); setCertBusy(false); }}>{certBusy ? t('common.loading') : t('me.downloadCert')}</button>
       </section>
 
       {!s.groups.includes('OFFICER') && !s.groups.includes('SHELTER_MANAGER') && !data.applications?.some((a) => a.status === 'PENDING') && (

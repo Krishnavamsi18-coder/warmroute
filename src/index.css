@@ -271,6 +271,22 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
   --amplify-components-divider-label-color: rgb(11 16 32 / 0.7);
 }
 .auth-ledger [data-amplify-authenticator] input::placeholder { color: rgb(11 16 32 / 0.45); }
+/* Typed text: Amplify's stylesheet loads after ours and resets inputs to near-black, which vanished on
+   the dark doorways. Set it directly (doubled attribute beats Amplify's single one), autofill included. */
+[data-amplify-authenticator][data-amplify-authenticator] input:not([type=checkbox]):not([type=radio]),
+[data-amplify-authenticator][data-amplify-authenticator] select {
+  color: #F4F6FB; -webkit-text-fill-color: #F4F6FB; caret-color: var(--color-ember-500); background-color: rgb(4 7 15 / 0.55);
+}
+[data-amplify-authenticator][data-amplify-authenticator] input:-webkit-autofill {
+  -webkit-text-fill-color: #F4F6FB; box-shadow: 0 0 0 1000px #0A1222 inset; transition: background-color 9999s;
+}
+.auth-ledger [data-amplify-authenticator][data-amplify-authenticator] input:not([type=checkbox]):not([type=radio]),
+.auth-ledger [data-amplify-authenticator][data-amplify-authenticator] select {
+  color: var(--color-ink); -webkit-text-fill-color: var(--color-ink); caret-color: var(--color-ember-600); background-color: #fff;
+}
+.auth-ledger [data-amplify-authenticator][data-amplify-authenticator] input:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-ink); box-shadow: 0 0 0 1000px #fff inset;
+}
 [data-amplify-authenticator] [data-amplify-container] { width: 100%; }
 .sky-star { animation: twinkle 3.6s var(--ease-move) infinite alternate; }
 @keyframes twinkle { from { opacity: 0.65; } to { opacity: 1; } }

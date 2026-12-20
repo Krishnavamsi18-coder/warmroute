@@ -1,8 +1,22 @@
 import type { TFunction } from 'i18next';
 import { client, call } from '../../lib/api';
 
-/** One-click PDF certificate of verified help (English PDF; Devanagari shaping in PDFs is unreliable) with a verify QR. */
-export async function downloadCertificate(t: TFunction, lang: string) {
+/** Open a tab synchronously inside the click, so the browser does not block it after the async work. */
+export function openCertificateTab(): Window | null {
+  const w = window.open('', '_blank');
+  if (w) {
+    w.document.title = 'WarmRoute certificate';
+    w.document.body.style.cssText = 'margin:0;display:grid;place-items:center;height:100vh;background:#070B18;color:#F4F6FB;font:18px system-ui,sans-serif';
+    w.document.body.textContent = 'Preparing your certificate...';
+  }
+  return w;
+}
+
+/**
+ * PDF certificate of verified help (English PDF; Devanagari shaping in PDFs is unreliable) with a verify QR.
+ * Opens it in `tab` (from openCertificateTab) and also saves a copy to Downloads.
+ */
+export async function downloadCertificate(t: TFunction, lang: string, tab: Window | null = null) {
   const [{ PDFDocument, StandardFonts, rgb }, QR] = await Promise.all([import('pdf-lib'), import('qrcode')]);
   const c = await call<{ ok: boolean; certId: string; name: string; jobs: number; verified: number; blankets: number; surveys: number; hours: number; points: number; issuedAt: string }>(client.mutations.issueCertificate());
   if (!c.ok) throw new Error('cert');
@@ -34,10 +48,18 @@ export async function downloadCertificate(t: TFunction, lang: string) {
   page.drawText('Scan to verify', { x: 665, y: 75, size: 10, font, color: rgb(0.8, 0.82, 0.86) });
   const bytes = await doc.save();
   const blob = new Blob([bytes as BlobPart], { type: 'application/pdf' });
+  const href = URL.createObjectURL(blob);
+  // Show it: the browser's PDF viewer in the tab opened during the click.
+  if (tab && !tab.closed) tab.location.href = href;
+  // And keep a copy in Downloads.
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = href;
   a.download = `warmroute-certificate-${c.certId.slice(0, 8)}.pdf`;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  // Keep the URL alive long enough for the viewer tab and the download to read it.
+  window.setTimeout(() => URL.revokeObjectURL(href), 5 * 60_000);
   void t; void lang;
   return c;
 }
