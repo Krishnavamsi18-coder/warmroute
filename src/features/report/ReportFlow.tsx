@@ -32,7 +32,7 @@ export function ReportFlow() {
   const [hits, setHits] = useState<PlaceHit[]>([]);
   const geoSeq = useRef(0);
 
-  const useMyLocation = async () => {
+  const locateMe = async () => {
     setPhase('locating');
     const r = await getPosition();
     if (r.ok) {
@@ -122,7 +122,7 @@ export function ReportFlow() {
           <h2 className="text-2xl">{t('report.permTitle')}</h2>
           <p className="text-paper/80">{t('report.permBody')}</p>
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="btn-primary" onClick={() => void useMyLocation()}>{t('report.useLocation')}</button>
+            <button className="btn-primary" onClick={() => void locateMe()}>{t('report.useLocation')}</button>
             <button className="btn-ghost" onClick={() => { setPin({ ...DELHI_CENTER }); setLocNote(t('report.dropPinHint')); setPhase('form'); }}>{t('report.pickOnMap')}</button>
           </div>
         </section>

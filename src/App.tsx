@@ -12,6 +12,7 @@ import { HomeHero } from './features/home/HomeHero';
 import { lazyPage } from './lib/lazy';
 const HomeRest = lazyPage(() => import('./features/home/HomeRest'));
 import { Loader } from './components/shell/Loader';
+import { useRouteMeta } from './app/useRouteMeta';
 import { FogWipe } from './components/shell/FogWipe';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
@@ -81,6 +82,7 @@ function Guard({ roles, children }: { roles?: Role[]; children: ReactNode }) {
 function Shell() {
   const s = useSession();
   const loc = useLocation();
+  useRouteMeta();
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>

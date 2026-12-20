@@ -285,11 +285,8 @@ function Impact() {
   );
 }
 
-function Marquee() {
-  const { t } = useTranslation();
-  const en = [1, 2, 3, 4, 5].map((n) => t(`home.slogan${n}`, { lng: 'en' }));
-  const hi = [1, 2, 3, 4, 5].map((n) => t(`home.slogan${n}`, { lng: 'hi' }));
-  const Row = ({ items, reverse, lang }: { items: string[]; reverse?: boolean; lang: string }) => (
+function MarqueeRow({ items, reverse, lang }: { items: string[]; reverse?: boolean; lang: string }) {
+  return (
     <div className="marquee-row flex overflow-hidden" lang={lang}>
       {[0, 1].map((copy) => (
         <ul key={copy} className={`marquee-track flex shrink-0 items-center gap-12 pr-12 ${reverse ? 'is-reverse' : ''}`} aria-hidden={copy === 1 || undefined}>
@@ -298,10 +295,16 @@ function Marquee() {
       ))}
     </div>
   );
+}
+
+function Marquee() {
+  const { t } = useTranslation();
+  const en = [1, 2, 3, 4, 5].map((n) => t(`home.slogan${n}`, { lng: 'en' }));
+  const hi = [1, 2, 3, 4, 5].map((n) => t(`home.slogan${n}`, { lng: 'hi' }));
   return (
     <section className="marquee my-12 space-y-6 border-y border-white/10 bg-night-900 py-12 text-snow" aria-label={t('home.slogan1')}>
-      <Row items={en} lang="en" />
-      <Row items={hi} lang="hi" reverse />
+      <MarqueeRow items={en} lang="en" />
+      <MarqueeRow items={hi} lang="hi" reverse />
     </section>
   );
 }

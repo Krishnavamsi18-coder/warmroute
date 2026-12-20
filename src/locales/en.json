@@ -1416,5 +1416,30 @@
     "refreshed": "Feed refreshed",
     "reactFail": "Couldn't send that. Try again.",
     "journey": "Blanket Journey"
+  },
+  "meta": {
+    "home": "WarmRoute: help someone sleeping in the cold in Delhi",
+    "homeDesc": "Report someone sleeping in the cold. WarmRoute sends the nearest verified NGO officer, finds a free shelter bed and tells you when help arrives.",
+    "signin": "Sign in",
+    "report": "Report someone in the cold",
+    "reportStatus": "Help is on the way",
+    "live": "Shelter beds, live",
+    "liveDesc": "Free beds and blankets at every rain basera on WarmRoute, updating live.",
+    "quest": "Warmth Quest",
+    "saath": "Saath",
+    "donate": "Donate where it's needed",
+    "officer": "Duty",
+    "manager": "Shelter console",
+    "insights": "Insights",
+    "authority": "Weekly reports",
+    "admin": "Admin console",
+    "promises": "Our promises",
+    "promisesDesc": "WarmRoute's privacy and dignity promises: no photos of people, exact locations deleted after 72 hours, AI never decides who gets help.",
+    "trust": "How trust works",
+    "about": "About",
+    "me": "Your profile",
+    "home2": "Home",
+    "feedback": "Shelter feedback",
+    "language": "Choose your language"
   }
 }
