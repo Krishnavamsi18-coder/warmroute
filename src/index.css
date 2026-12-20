@@ -134,3 +134,37 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
   .split-word { opacity: 1; transform: none; }
   .skeleton { animation: none; }
 }
+
+/* Full-screen menu: 600 ms clip-path reveal from the top; items rise in after it */
+.menu-reveal { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-3) var(--ease-move); }
+.menu-reveal[data-open] { clip-path: inset(0 0 0 0); }
+.menu-item { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-3) var(--ease-enter), transform var(--dur-3) var(--ease-enter); }
+.menu-reveal[data-open] .menu-item { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-reveal { transition: none; }
+  .menu-item { opacity: 1; transform: none; transition: none; }
+}
+
+/* Header: full nav at the top, collapses after 80 px to logo · Report · Menu (no blur, no jitter) */
+.header-nav, .header-extra { transition: opacity var(--dur-2) var(--ease-move), visibility var(--dur-2); }
+.header-nav.is-collapsed, .header-extra.is-collapsed { opacity: 0; visibility: hidden; pointer-events: none; }
+.header-nav.is-collapsed { position: absolute; }
+.live-dot.is-pulsing { animation: live-pulse 1.2s var(--ease-move) 2; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgb(35 201 142 / 0.6); } 100% { box-shadow: 0 0 0 10px rgb(35 201 142 / 0); } }
+@media (prefers-reduced-motion: reduce) { .live-dot.is-pulsing { animation: none; } }
+
+/* Loader: outline draws, flame catches, overlay lifts */
+.loader { animation: loader-out var(--dur-2) var(--ease-move) 850ms forwards; }
+.loader-house { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 700ms var(--ease-move) 50ms forwards; }
+.loader-flame { opacity: 0; transform-origin: 32px 47px; transform: scale(0.6); animation: catch var(--dur-2) var(--ease-enter) 600ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes catch { to { opacity: 1; transform: none; } }
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+
+/* Fog wipe between routes: a soft night band sweeps across */
+.fog-wipe {
+  background: linear-gradient(90deg, transparent 0%, rgb(7 11 24 / 0.92) 30%, rgb(15 27 51 / 0.92) 70%, transparent 100%);
+  transform: translateX(-100%);
+  animation: fog-sweep 400ms var(--ease-move) forwards;
+}
+@keyframes fog-sweep { to { transform: translateX(100%); } }

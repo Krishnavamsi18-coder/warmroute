@@ -10,6 +10,8 @@ import { getStoredLang } from './lib/i18n';
 import { LanguagePicker } from './features/onboarding/LanguagePicker';
 import { Landing } from './features/onboarding/Landing';
 import { lazyPage } from './lib/lazy';
+import { Loader } from './components/shell/Loader';
+import { FogWipe } from './components/shell/FogWipe';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
 const SignIn = lazyPage(() => import('./features/auth/SignIn').then((m) => ({ default: m.SignIn })));
@@ -74,6 +76,7 @@ function Shell() {
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn-primary">Skip</a>
       <Header />
+      <FogWipe />
       <ColdBanner />
       <div id="main" className={s.signedIn && s.profile ? 'pb-32' : ''}>
         <ErrorBoundary resetKey={loc.pathname}>
@@ -95,7 +98,9 @@ function Shell() {
             <Route path="/officer" element={<Guard roles={['OFFICER', 'ADMIN']}><OfficerConsole /></Guard>} />
             <Route path="/survey" element={<Guard roles={['OFFICER', 'ADMIN']}><SurveyRunner /></Guard>} />
             <Route path="/manager" element={<Guard roles={['SHELTER_MANAGER', 'ADMIN']}><ManagerConsole /></Guard>} />
-            <Route path="/community" element={<Guard><Community /></Guard>} />
+            <Route path="/saath" element={<Guard><Community /></Guard>} />
+            <Route path="/community" element={<Navigate to="/saath" replace />} />
+            <Route path="/quest" element={<Guard><NightSky /></Guard>} />
             <Route path="/sky" element={<Guard><NightSky /></Guard>} />
             <Route path="/donate" element={<Guard><Donate /></Guard>} />
             <Route path="/insights" element={<Guard roles={['AUTHORITY', 'ADMIN']}><Insights /></Guard>} />
@@ -119,6 +124,7 @@ export default function App() {
     <SessionProvider>
       <ToastProvider>
       <BrowserRouter>
+        <Loader />
         <Routes>
           <Route path="/language" element={<LanguagePicker />} />
           <Route path="*" element={<Shell />} />

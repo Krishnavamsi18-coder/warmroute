@@ -44,7 +44,7 @@ export function SosButton() {
     const step = () => {
       const p = Math.min(1, (performance.now() - start.current) / HOLD_MS);
       setProgress(p);
-      if (p >= 1) { end(); void fire(); return; }
+      if (p >= 1) { end(); navigator.vibrate?.([80, 60, 80]); void fire(); return; }
       timer.current = requestAnimationFrame(step);
     };
     timer.current = requestAnimationFrame(step);
@@ -61,7 +61,7 @@ export function SosButton() {
     <>
       <button
         type="button"
-        className="fixed z-40 right-3 bottom-[5.5rem] sm:bottom-6 h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-danger-600 text-white font-extrabold shadow-[0_0_30px_rgba(239,68,68,.5)] select-none touch-none"
+        className="fixed z-40 right-4 bottom-24 sm:bottom-6 h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-full bg-danger-500 text-white font-semibold shadow-1 select-none touch-none"
         aria-label={t('sos.button')}
         onPointerDown={begin} onPointerUp={end} onPointerLeave={end} onPointerCancel={end}
         onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !timer.current) begin(); }}

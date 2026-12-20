@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { Bell as BellIcon, Menu as MenuIcon, Home as HomeIcon, Flame, MapPin, Star, User, ShieldCheck, ClipboardList, Building2, MessagesSquare, HeartHandshake, FileText, BarChart3, type LucideIcon } from 'lucide-react';
 const HelperChat = lazy(() => import('../features/pages/HelperChat').then((m) => ({ default: m.HelperChat })));
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { setLang } from '../lib/i18n';
 import { client } from '../lib/amplify';
@@ -8,6 +9,8 @@ import { useSession, type Role } from '../app/session';
 import { Logo } from './Logo';
 import { Sheet } from './ui';
 import { relMinutes } from '../lib/format';
+import { usePublicStats } from '../app/usePublicStats';
+import { FullMenu } from './shell/FullMenu';
 
 type Note = { id: string; titleEn?: string | null; titleHi?: string | null; bodyEn?: string | null; bodyHi?: string | null; link?: string | null; read?: boolean | null; createdAt?: string | null };
 
@@ -42,8 +45,8 @@ function Bell() {
         setOpen(true);
         if ('Notification' in window && Notification.permission === 'default') void Notification.requestPermission();
       }}>
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0" /></svg>
-        {unread > 0 && <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-ember-500 text-night-950 text-xs font-bold grid place-items-center">{unread}</span>}
+        <BellIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+        {unread > 0 && <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-ember-500 text-ink text-xs font-semibold grid place-items-center">{unread}</span>}
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={t('notifications.title')}>
         {notes.length === 0 && <p className="text-paper/70">{t('notifications.empty')}</p>}
@@ -73,80 +76,127 @@ function Bell() {
   );
 }
 
+const TOP_NAV = [
+  { to: '/report', key: 'nav.report' },
+  { to: '/live', key: 'nav.live', live: true },
+  { to: '/quest', key: 'nav.quest' },
+  { to: '/saath', key: 'nav.saath' },
+  { to: '/donate', key: 'nav.donate' },
+];
+
+/** Pulses once when a live number really changes (not on first load). */
+function useLivePulse() {
+  const { version } = usePublicStats();
+  const [pulse, setPulse] = useState(false);
+  const first = useRef(true);
+  useEffect(() => {
+    if (!version) return;
+    if (first.current) { first.current = false; return; }
+    setPulse(true);
+    const id = setTimeout(() => setPulse(false), 2400);
+    return () => clearTimeout(id);
+  }, [version]);
+  return pulse;
+}
+
 export function Header() {
   const { t, i18n } = useTranslation();
   const s = useSession();
-  const roles = s.groups;
+  const [collapsed, setCollapsed] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const pulse = useLivePulse();
+  const loc = useLocation();
+  const closeMenu = useCallback(() => setMenu(false), []);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setCollapsed(window.scrollY > 80)); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); };
+  }, []);
+  useEffect(() => setMenu(false), [loc.pathname]);
+  const L = i18n.language;
   return (
-    <header className="sticky top-0 z-30 bg-night-900/85 backdrop-blur border-b border-white/5">
-      <div className="mx-auto max-w-6xl flex items-center gap-2 px-4 sm:px-4 h-16">
-        <Link to={s.signedIn ? '/home' : '/'} className="flex items-center gap-2 min-h-12 mr-auto" aria-label={t('nav.homeAria')}>
-          <Logo className="h-9 w-9" />
-          <span className="font-extrabold tracking-tight text-lg hidden xs:inline sm:inline">{t('app.name')}</span>
-        </Link>
-        <nav className="hidden md:flex items-center gap-1 mr-2" aria-label={t('nav.main')}>
-          <NavLink to="/live" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.live')}</NavLink>
-          {s.signedIn && <NavLink to="/community" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.community')}</NavLink>}
-          <NavLink to="/promises" className={({ isActive }) => `px-4 min-h-12 grid place-items-center rounded-sm ${isActive ? 'text-ember-400' : 'text-paper/80 hover:text-paper'}`}>{t('nav.promises')}</NavLink>
-        </nav>
-        {s.signedIn && roles.length > 1 && (
-          <label className="flex items-center">
-            <span className="sr-only">{t('nav.role')}</span>
-            <select className="min-h-12 max-w-[9.5rem] rounded-sm bg-night-800 border border-white/15 px-2 text-paper text-sm" value={s.activeRole} onChange={(e) => s.setActiveRole(e.target.value as Role)}>
-              {roles.map((r) => <option key={r} value={r}>{t(`roles.${r}`)}</option>)}
-            </select>
-          </label>
-        )}
-        {s.signedIn && s.profile && <Suspense fallback={null}><HelperChat inHeader /></Suspense>}
-        {s.signedIn && <Bell />}
-        <button className="btn-ghost !px-4 !min-h-12 text-sm" onClick={() => setLang(i18n.language === 'hi' ? 'en' : 'hi')} aria-label={t('nav.language')} lang={i18n.language === 'hi' ? 'en' : 'hi'}>
-          {t('lang.switchTo')}
-        </button>
-        {!s.signedIn && <Link to="/signin" className="btn-primary !min-h-12 text-sm">{t('auth.signIn')}</Link>}
-      </div>
-    </header>
+    <>
+      <header className="sticky top-0 z-40 border-b border-white/6 bg-night-900">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
+          <Link to={s.signedIn ? '/home' : '/'} className="mr-auto flex min-h-12 items-center gap-2" aria-label={t('nav.homeAria')}>
+            <Logo className="h-8 w-8" />
+            <span className="font-display text-lg">{t('app.name')}</span>
+          </Link>
+          <nav className={`header-nav hidden items-center gap-1 lg:flex ${collapsed ? 'is-collapsed' : ''}`} aria-label={t('nav.main')} aria-hidden={collapsed || undefined}>
+            {TOP_NAV.map((it) => (
+              <NavLink key={it.to} to={it.to} tabIndex={collapsed ? -1 : undefined}
+                className={({ isActive }) => `group relative grid min-h-12 place-items-center px-4 ${isActive ? 'text-ember-400' : 'text-snow/80 hover:text-snow'}`}>
+                <span className="roll relative inline-block overflow-hidden">
+                  <span className="roll-a block">{t(it.key)}</span>
+                  <span className="roll-b absolute inset-0 block" aria-hidden>{t(it.key)}</span>
+                </span>
+                {it.live && <span className={`live-dot absolute right-1 top-3 h-2 w-2 rounded-full bg-jade-500 ${pulse ? 'is-pulsing' : ''}`} aria-hidden />}
+              </NavLink>
+            ))}
+          </nav>
+          <span className="sr-only" aria-live="polite">{pulse ? t('nav.liveUpdated') : ''}</span>
+          <div className="ml-auto flex items-center gap-2">
+            <div className={`header-extra hidden items-center gap-2 sm:flex ${collapsed ? 'is-collapsed' : ''}`} aria-hidden={collapsed || undefined}>
+              <button type="button" tabIndex={collapsed ? -1 : undefined} className="btn-ghost !min-h-12 !rounded-full !px-4 text-sm" onClick={() => setLang(L === 'hi' ? 'en' : 'hi')} aria-label={t('nav.language')} lang={L === 'hi' ? 'en' : 'hi'}>
+                {t('nav.langShort')}
+              </button>
+              {!s.signedIn && <Link to="/signin" tabIndex={collapsed ? -1 : undefined} className="grid min-h-12 place-items-center px-2 font-semibold text-snow/85 hover:text-snow">{t('auth.signIn')}</Link>}
+            </div>
+            {s.signedIn && s.profile && <Suspense fallback={null}><HelperChat inHeader /></Suspense>}
+            {s.signedIn && <Bell />}
+            <Link to="/report" className="btn-primary !min-h-12 !rounded-full !px-6 text-sm">{t('nav.report')}</Link>
+            <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'lg:hidden'}`} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(true)}>
+              <MenuIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden /> <span className="hidden sm:inline">{t('nav.menu')}</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <FullMenu open={menu} onClose={closeMenu} />
+    </>
   );
 }
 
-const NAV: Record<Role, { to: string; key: string; icon: string }[]> = {
+const NAV: Record<Role, { to: string; key: string; icon: LucideIcon }[]> = {
   CITIZEN: [
-    { to: '/home', key: 'home', icon: 'M3 11 12 4l9 7v9h-6v-6H9v6H3z' },
-    { to: '/report', key: 'report', icon: 'M12 3c-1 3-5 5-5 10a5 5 0 0 0 10 0c0-5-4-7-5-10z' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/sky', key: 'sky', icon: 'M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/home', key: 'home', icon: HomeIcon },
+    { to: '/report', key: 'report', icon: Flame },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/quest', key: 'sky', icon: Star },
+    { to: '/me', key: 'me', icon: User },
   ],
   OFFICER: [
-    { to: '/officer', key: 'duty', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
-    { to: '/survey', key: 'survey', icon: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/sky', key: 'sky', icon: 'M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/officer', key: 'duty', icon: ShieldCheck },
+    { to: '/survey', key: 'survey', icon: ClipboardList },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/quest', key: 'sky', icon: Star },
+    { to: '/me', key: 'me', icon: User },
   ],
   SHELTER_MANAGER: [
-    { to: '/manager', key: 'shelter', icon: 'M3 11 12 4l9 7v9h-6v-6H9v6H3z' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/community', key: 'community', icon: 'M4 5h16v10H8l-4 4z' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/manager', key: 'shelter', icon: Building2 },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/saath', key: 'community', icon: MessagesSquare },
+    { to: '/me', key: 'me', icon: User },
   ],
   DONOR: [
-    { to: '/donate', key: 'donate', icon: 'M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/community', key: 'community', icon: 'M4 5h16v10H8l-4 4z' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/donate', key: 'donate', icon: HeartHandshake },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/saath', key: 'community', icon: MessagesSquare },
+    { to: '/me', key: 'me', icon: User },
   ],
   AUTHORITY: [
-    { to: '/authority', key: 'reports', icon: 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4' },
-    { to: '/insights', key: 'insights', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/authority', key: 'reports', icon: FileText },
+    { to: '/insights', key: 'insights', icon: BarChart3 },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/me', key: 'me', icon: User },
   ],
   ADMIN: [
-    { to: '/admin', key: 'admin', icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z' },
-    { to: '/insights', key: 'insights', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
-    { to: '/authority', key: 'reports', icon: 'M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4' },
-    { to: '/live', key: 'live', icon: 'M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4' },
-    { to: '/me', key: 'me', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { to: '/admin', key: 'admin', icon: ShieldCheck },
+    { to: '/insights', key: 'insights', icon: BarChart3 },
+    { to: '/authority', key: 'reports', icon: FileText },
+    { to: '/live', key: 'live', icon: MapPin },
+    { to: '/me', key: 'me', icon: User },
   ],
 };
 
@@ -156,12 +206,12 @@ export function BottomNav() {
   if (!s.signedIn || !s.profile) return null;
   const items = NAV[s.activeRole] ?? NAV.CITIZEN;
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-30 bg-night-950/95 backdrop-blur border-t border-white/8 pb-[env(safe-area-inset-bottom)]" aria-label={t('nav.main')}>
+    <nav className="fixed bottom-0 inset-x-0 z-30 bg-night-900 border-t border-white/8 pb-[env(safe-area-inset-bottom)]" aria-label={t('nav.main')}>
       <ul className="mx-auto max-w-xl flex">
         {items.map((it) => (
           <li key={it.to} className="flex-1">
             <NavLink to={it.to} className={({ isActive }) => `flex flex-col items-center justify-center gap-1 min-h-16 text-xs ${isActive ? 'text-ember-400' : 'text-paper/70'}`}>
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden><path d={it.icon} /></svg>
+              <it.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
               <span>{t(`nav.tabs.${it.key}`)}</span>
             </NavLink>
           </li>

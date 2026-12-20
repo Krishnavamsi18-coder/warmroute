@@ -158,7 +158,15 @@
       "reports": "Reports",
       "insights": "Insights",
       "admin": "Admin"
-    }
+    },
+    "report": "Report",
+    "quest": "Warmth Quest",
+    "saath": "Saath",
+    "donate": "Donate",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "langShort": "हिं",
+    "liveUpdated": "Live numbers just changed"
   },
   "roles": {
     "CITIZEN": "Citizen",
@@ -1103,5 +1111,21 @@
     "close": "Close",
     "sending": "Sending…",
     "notConfigured": "The WarmRoute backend is not connected yet."
+  },
+  "menu": {
+    "title": "Site menu",
+    "tonight": "Tonight in Delhi",
+    "bedsFree": "beds free right now",
+    "officers": "Saathis on duty",
+    "helpedTonight": "people helped tonight",
+    "temp": "tonight's low",
+    "playStory": "Play the story",
+    "reportSomeone": "Report someone",
+    "signedInAs": "Signed in as {{name}}",
+    "role": "Viewing as",
+    "simulated": "Simulated city data for this demo"
+  },
+  "loader": {
+    "label": "Loading WarmRoute"
   }
 }

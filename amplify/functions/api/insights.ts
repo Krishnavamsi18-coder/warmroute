@@ -1,4 +1,4 @@
-import { db, must, listAll, nowIso } from '../_lib/data';
+import { db, must, listAll, nowIso, nightOf } from '../_lib/data';
 import { presign } from '../_lib/aws';
 import { systemState, trustOf, onDutyOfficers, allShelters, isOpen } from '../_lib/core';
 import { geohashCenter } from '../../../shared/geo';
@@ -23,12 +23,15 @@ export async function publicStats() {
   const [shelters, officers, outcomes, state] = await Promise.all([allShelters(), onDutyOfficers(), loadOutcomes(), systemState()]);
   const weekAgo = Date.now() - 7 * 86_400_000;
   const week = outcomes.filter((o) => new Date(o.createdAt ?? 0).getTime() >= weekAgo && o.status === 'RESOLVED');
+  const tonight = nightOf(nowIso());
+  const helpedTonight = week.filter((o) => nightOf(o.createdAt ?? nowIso()) === tonight);
   return {
     bedsFree: shelters.filter((s) => s.openTonight).reduce((a, s) => a + freeBeds(s), 0),
     blanketsInStock: shelters.reduce((a, s) => a + s.blanketsInStock, 0),
     sheltersOpen: shelters.filter((s) => s.openTonight).length,
     officersOnDuty: officers.filter((o) => o.verificationStatus === 'APPROVED' && o.lastSeenAt && Date.now() - new Date(o.lastSeenAt).getTime() < 30 * 60_000).length,
     peopleHelpedWeek: week.reduce((a, o) => a + (o.peopleCount ?? 1), 0),
+    peopleHelpedTonight: helpedTonight.reduce((a, o) => a + (o.peopleCount ?? 1), 0),
     blanketsWeek: week.reduce((a, o) => a + (o.blanketsGiven ?? 0), 0),
     medianArrivalMinutes: median(week.map((o) => o.minutesToArrival ?? NaN)),
     coldNightMode: state.coldNightMode,
