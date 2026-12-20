@@ -74,7 +74,7 @@ function Demo({ ov }: { ov: Overview }) {
   return (
     <section className="space-y-6">
       <div className="rounded-md border border-ember-500/50 p-6 space-y-4 bg-[radial-gradient(60%_80%_at_0%_0%,rgba(249,115,22,.15),transparent)]">
-        <h2 className="text-2xl font-extrabold">{t('admin.demo.title')}</h2>
+        <h2 className="text-2xl font-semibold">{t('admin.demo.title')}</h2>
         <p className="text-paper/75">{t('admin.demo.body')}</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block"><span className="block mb-1 font-semibold">{t('admin.demo.delay', { s: delay })}</span><input type="range" min={3} max={45} value={delay} onChange={(e) => setDelay(Number(e.target.value))} className="w-full accent-ember-500 min-h-12" /></label>
@@ -243,7 +243,7 @@ function Shelters() {
       <section className="space-y-4">
         <div className="flex gap-2 print:hidden"><button className="btn-primary" onClick={() => window.print()}>{t('admin.shelters.print')}</button><button className="btn-ghost" onClick={() => setPoster(null)}>{t('common.back')}</button></div>
         <div className="mx-auto max-w-[560px] rounded-md bg-paper text-night-900 p-12 text-center space-y-4 print:shadow-none">
-          <p className="text-3xl font-extrabold">{poster.nameHi}</p>
+          <p className="text-3xl font-semibold">{poster.nameHi}</p>
           <p className="text-xl font-bold">{poster.nameEn}</p>
           <div className="grid place-items-center py-2"><QRCodeSVG value={url(poster.id)} size={260} level="M" /></div>
           <p className="text-2xl font-bold" lang="hi">अपनी राय दें — स्कैन करें</p>

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Angry, Frown, Meh, Smile, Laugh } from 'lucide-react';
+import { FoldedHandsIcon } from '../../components/icons';
 import { useTranslation } from 'react-i18next';
 import { client, call, type Schema } from '../../lib/api';
 import { getPosition } from '../../lib/geolocation';
@@ -6,7 +8,7 @@ import { speak } from '../../lib/speech';
 import { MicButton, Notice, PageTitle, ReadAloud, Spinner } from '../../components/ui';
 
 type Survey = Schema['Survey']['type'];
-const FACES = ['😞', '🙁', '😐', '🙂', '😄'];
+const FACES = [Angry, Frown, Meh, Smile, Laugh];
 
 export function SurveyRunner() {
   const { t, i18n } = useTranslation();
@@ -29,7 +31,7 @@ export function SurveyRunner() {
   if (done !== null) {
     return (
       <main className="mx-auto max-w-xl px-4 py-12 space-y-4 text-center">
-        <p className="text-5xl" aria-hidden>🙏</p>
+        <FoldedHandsIcon className="h-16 w-16 text-ember-500" />
         <h1 className="text-2xl font-bold">{t('survey.thanks')}</h1>
         {done > 0 && <p className="text-ember-400 font-semibold">+{done} {t('sky.points')}</p>}
         <button className="btn-primary" onClick={() => { setDone(null); setStep(0); setAnswers({}); }}>{t('survey.another')}</button>
@@ -51,7 +53,7 @@ export function SurveyRunner() {
         {q.type === 'rating' && (
           <div className="grid grid-cols-5 gap-2">
             {FACES.map((f, i) => (
-              <button key={i} aria-pressed={answers[q.id] === i + 1} aria-label={`${i + 1}/5`} className={`min-h-20 rounded-md text-4xl border-2 ${answers[q.id] === i + 1 ? 'border-ember-500 bg-ember-500/15' : 'border-white/10'}`} onClick={() => set(i + 1)}>{f}</button>
+              <button key={i} aria-pressed={answers[q.id] === i + 1} aria-label={`${i + 1}/5`} className={`grid min-h-20 place-items-center rounded-md border-2 ${answers[q.id] === i + 1 ? 'border-ember-500 bg-ember-500/15 text-ember-400' : 'border-white/10 text-snow/80'}`} onClick={() => set(i + 1)}>{(() => { const F = f; return <F className="h-10 w-10" strokeWidth={1.5} aria-hidden />; })()}</button>
             ))}
           </div>
         )}

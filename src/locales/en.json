@@ -153,7 +153,7 @@
       "duty": "Duty",
       "survey": "Survey",
       "shelter": "Shelter",
-      "community": "Community",
+      "community": "Saath",
       "donate": "Donate",
       "reports": "Reports",
       "insights": "Insights",
@@ -373,7 +373,12 @@
       "bad_location": "Please set the location on the map.",
       "network": "No connection. Check your internet and try again.",
       "server_error": "Something went wrong. Please try again."
-    }
+    },
+    "steps": "Report progress",
+    "stepLocation": "Location",
+    "stepWho": "Who",
+    "stepNeeds": "Needs",
+    "stepSend": "Send"
   },
   "needs": {
     "woman": "Woman",

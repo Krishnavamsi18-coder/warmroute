@@ -19,7 +19,7 @@ function Counter({ value, label, tone }: { value: number | null | undefined; lab
   return (
     <div className="min-w-0">
       <AnimatePresence mode="popLayout" initial={false}>
-        <m.div key={value ?? 'x'} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} className={`text-3xl sm:text-4xl font-extrabold tabular-nums ${tone}`}>
+        <m.div key={value ?? 'x'} initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 10, opacity: 0 }} className={`text-3xl sm:text-4xl font-semibold tabular-nums ${tone}`}>
           {fmtNum(value ?? null, i18n.language)}
         </m.div>
       </AnimatePresence>
@@ -84,7 +84,7 @@ export function LiveDashboard() {
     <main className="mx-auto max-w-6xl px-4 py-6 space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[1.9rem] font-extrabold leading-tight">{t('live.title')}</h1>
+          <h1 className="text-[1.9rem] font-semibold leading-tight">{t('live.title')}</h1>
           <p className="text-paper/70">{t('live.sub')}</p>
         </div>
         <span className="inline-flex items-center gap-2 text-sm text-ok-500"><span className="h-2 w-2 rounded-full bg-ok-500 animate-pulse" aria-hidden />{t('live.liveBadge')}</span>
@@ -129,7 +129,7 @@ export function LiveDashboard() {
                       </span>
                     </span>
                     <span className="text-right shrink-0">
-                      <m.span key={fb} initial={{ scale: 1.25 }} animate={{ scale: 1 }} className={`block text-2xl font-extrabold tabular-nums ${fb === 0 ? 'text-danger-500' : fb < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{fmtNum(fb, i18n.language)}</m.span>
+                      <m.span key={fb} initial={{ scale: 1.25 }} animate={{ scale: 1 }} className={`block text-2xl font-semibold tabular-nums ${fb === 0 ? 'text-danger-500' : fb < 5 ? 'text-ember-400' : 'text-ok-500'}`}>{fmtNum(fb, i18n.language)}</m.span>
                       <span className="block text-xs text-paper/60">{t('live.free')} · {fmtNum(x.blanketsInStock, i18n.language)} {t('live.blanketsShort')}</span>
                     </span>
                   </m.button>
@@ -146,9 +146,9 @@ export function LiveDashboard() {
           <div className="space-y-4">
             <p className="text-paper/75">{selected.area} · {t(`category.${selected.category ?? 'men'}`)} · {selected.ngoName}</p>
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold text-ok-500">{freeBeds(selected)}</div><div className="text-xs text-paper/60">{t('live.free')}</div></div>
-              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold">{selected.bedsTotal}</div><div className="text-xs text-paper/60">{t('live.total')}</div></div>
-              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-extrabold text-ember-400">{selected.blanketsInStock}</div><div className="text-xs text-paper/60">{t('live.blanketsShort')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-semibold text-ok-500">{freeBeds(selected)}</div><div className="text-xs text-paper/60">{t('live.free')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-semibold">{selected.bedsTotal}</div><div className="text-xs text-paper/60">{t('live.total')}</div></div>
+              <div className="rounded-sm bg-night-900 p-4"><div className="text-2xl font-semibold text-ember-400">{selected.blanketsInStock}</div><div className="text-xs text-paper/60">{t('live.blanketsShort')}</div></div>
             </div>
             <ul className="flex flex-wrap gap-2 text-sm">
               {selected.hasHotWater && <li className="rounded-full border border-white/15 px-4 py-1">{t('facility.hotWater')}</li>}

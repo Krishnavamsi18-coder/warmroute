@@ -19,7 +19,7 @@ export function TrustPage() {
         {rows.map(([k, v, c]) => (
           <div key={k} className="flex items-center justify-between gap-4 px-6 py-4">
             <dt>{t(`trust.rows.${k}`)}</dt>
-            <dd className={`text-2xl font-extrabold tabular-nums ${tone[c]}`}>{v}</dd>
+            <dd className={`text-2xl font-semibold tabular-nums ${tone[c]}`}>{v}</dd>
           </div>
         ))}
       </dl>

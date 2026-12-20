@@ -60,7 +60,7 @@ function CitizenHome() {
         <p className="text-frost-300 font-semibold">
           {data?.state?.nightMinTempC != null ? t('home.tonight', { temp: fmtNum(data.state.nightMinTempC, L, 1) }) : t('home.greetingShort')}
         </p>
-        <h1 className="text-3xl font-extrabold tracking-tight">{t('home.greeting', { name: s.name ?? '' })}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">{t('home.greeting', { name: s.name ?? '' })}</h1>
       </div>
 
       {pendingApp && <Notice tone="info">{t('home.appPending', { role: t(`roles.${pendingApp.kind}`) })}</Notice>}
@@ -68,7 +68,7 @@ function CitizenHome() {
 
       <section className="grid gap-8 md:grid-cols-[auto_1fr] items-center">
         <Link to="/report" className="lantern mx-auto grid place-items-center text-center h-60 w-60 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FDE68A_0%,#FF8A3D_38%,#F06A1F_70%,#9A3412_100%)] text-night-950">
-          <span className="px-8 text-[1.45rem] font-extrabold leading-tight">{t('home.reportCta')}</span>
+          <span className="px-8 text-[1.45rem] font-semibold leading-tight">{t('home.reportCta')}</span>
         </Link>
         <div className="space-y-4">
           <EmergencyBar />
@@ -99,7 +99,7 @@ function CitizenHome() {
                 <p className="font-semibold truncate">{hi ? x.nameHi : x.nameEn}</p>
                 <p className="text-sm text-paper/60">{t(`category.${x.category ?? 'men'}`)}</p>
               </div>
-              <p className="text-right shrink-0"><span className="text-2xl font-extrabold text-ok-500 tabular-nums">{fmtNum(freeBeds(x), L)}</span><span className="block text-xs text-paper/60">{t('home.freeBeds')}</span></p>
+              <p className="text-right shrink-0"><span className="text-2xl font-semibold text-ok-500 tabular-nums">{fmtNum(freeBeds(x), L)}</span><span className="block text-xs text-paper/60">{t('home.freeBeds')}</span></p>
             </div>
           ))}
         </div>
@@ -109,7 +109,7 @@ function CitizenHome() {
         <Link to="/quest" className="relative overflow-hidden rounded-md border border-white/10 p-6 bg-[radial-gradient(80%_80%_at_80%_10%,#1e3a5f,transparent),#0A1222] min-h-40">
           <SkyDots n={Math.min(40, data?.trust?.verifiedTotal ?? 0)} />
           <p className="relative text-frost-300 font-semibold">{t('home.skyTitle')}</p>
-          <p className="relative mt-1 text-3xl font-extrabold tabular-nums">{fmtNum(data?.trust?.warmthPoints ?? 0, L)} <span className="text-base font-semibold text-paper/70">{t('home.points')}</span></p>
+          <p className="relative mt-1 text-3xl font-semibold tabular-nums">{fmtNum(data?.trust?.warmthPoints ?? 0, L)} <span className="text-base font-semibold text-paper/70">{t('home.points')}</span></p>
           <p className="relative text-paper/70">{t('home.skyBody', { n: data?.trust?.verifiedTotal ?? 0 })}</p>
         </Link>
         <div className="rounded-md border border-white/10 p-6 bg-night-800/60">

@@ -49,7 +49,7 @@ export function Landing() {
                 ? t('landing.tonight', { temp: fmtNum(stats.nightMinTempC, L, 1), beds: fmtNum(stats.bedsFree, L), officers: fmtNum(stats.officersOnDuty, L) })
                 : t('landing.tonightLoading')}
             </p>
-            <h1 className="mt-4 text-[2.6rem] sm:text-6xl font-extrabold leading-[1.02] tracking-tight">{t('landing.headline')}</h1>
+            <h1 className="mt-4 text-[2.6rem] sm:text-6xl font-semibold leading-[1.02] tracking-tight">{t('landing.headline')}</h1>
             <p className="mt-6 text-lg text-paper/80 max-w-xl">{t('landing.body')}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/live" className="btn-ghost">{t('landing.liveShelters')}</Link>
@@ -59,7 +59,7 @@ export function Landing() {
           <div className="grid place-items-center">
             <Link to="/signin?next=%2Freport" className="lantern relative grid place-items-center text-center h-64 w-64 sm:h-72 sm:w-72 rounded-full bg-[radial-gradient(circle_at_50%_40%,#FDE68A_0%,#FF8A3D_38%,#F06A1F_70%,#9A3412_100%)] text-night-950 focus-visible:outline-frost-300">
               <span className="px-8">
-                <span className="block text-2xl sm:text-[1.7rem] font-extrabold leading-tight">{t('landing.lanternCta')}</span>
+                <span className="block text-2xl sm:text-[1.7rem] font-semibold leading-tight">{t('landing.lanternCta')}</span>
                 <span className="block mt-2 text-sm font-semibold opacity-80">{t('landing.lanternSub')}</span>
               </span>
             </Link>
@@ -72,7 +72,7 @@ export function Landing() {
         <ol className="mt-6 grid gap-6 sm:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <li key={n} className="border-l-2 border-ember-500/60 pl-4">
-              <span className="text-ember-400 font-extrabold text-xl tabular-nums">{n}</span>
+              <span className="text-ember-400 font-semibold text-xl tabular-nums">{n}</span>
               <h3 className="mt-1 font-bold text-lg">{t(`landing.how${n}Title`)}</h3>
               <p className="mt-1 text-paper/75">{t(`landing.how${n}Body`)}</p>
             </li>
@@ -92,7 +92,7 @@ export function Landing() {
             ].map(([v, label], i) => (
               <div key={i}>
                 <dt className="text-paper/65 text-sm">{label}</dt>
-                <dd className="text-3xl font-extrabold tabular-nums text-paper">{fmtNum(v as number | null, L, 0)}</dd>
+                <dd className="text-3xl font-semibold tabular-nums text-paper">{fmtNum(v as number | null, L, 0)}</dd>
               </div>
             ))}
           </dl>

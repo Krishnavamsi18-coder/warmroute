@@ -66,7 +66,7 @@ export function Authority() {
               </div>
               <p className="text-sm text-night-900/70">{t('authority.sentTo', { to: (sel.sentTo ?? []).filter(Boolean).join(', ') || '—', status: sel.emailStatus ?? '—' })}</p>
               {/* HTML is generated server-side from computed stats with every value escaped. */}
-              <div className="report-html space-y-4 [&_h1]:text-2xl [&_h1]:font-extrabold [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-1" lang={lang}
+              <div className="report-html space-y-4 [&_h1]:text-2xl [&_h1]:font-semibold [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:my-1" lang={lang}
                 dangerouslySetInnerHTML={{ __html: (lang === 'hi' ? sel.htmlHi : sel.htmlEn) ?? '' }} />
             </article>
           )}

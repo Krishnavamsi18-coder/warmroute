@@ -8,8 +8,10 @@ import { fmtNum } from '../../lib/format';
 import { MapView } from '../../components/MapView';
 import { PageTitle, Spinner, Stat } from '../../components/ui';
 
-/** Validated dark-mode categorical order (dataviz validator: CVD ΔE ≥ 11, contrast ≥ 3:1 on #0E182D). Never cycled. */
-export const SERIES = ['#e76624', '#338ced', '#00a888', '#d28e05', '#e24d8b', '#9887ef'];
+/** Validated dark-mode categorical order (dataviz validator: CVD ΔE ≥ 11, contrast ≥ 3:1 on #0F1B33). Never cycled. */
+// Validated dark categorical palette (dataviz validator, surface #0F1B33): ember, blue, jade, gold. No purple.
+// Multi-series charts show at most four lines; the rest are left out rather than given extra hues.
+export const SERIES = ['#e76624', '#338ced', '#00a888', '#d28e05'];
 const AXIS = { stroke: 'rgba(245,239,230,.35)', tick: { fill: 'rgba(245,239,230,.75)', fontSize: 12 } };
 const GRID = <CartesianGrid stroke="rgba(255,255,255,.07)" vertical={false} />;
 const TIP = { contentStyle: { background: '#0F1B33', border: '1px solid rgba(255,255,255,.15)', borderRadius: 12, color: '#F4F6FB' }, labelStyle: { color: '#F4F6FB' }, itemStyle: { color: '#F4F6FB' } };
@@ -34,7 +36,7 @@ export interface InsightsData {
 function ChartCard({ title, children, table }: { title: string; children: ReactNode; table: ReactNode }) {
   const { t } = useTranslation();
   return (
-    <section className="rounded-md border border-white/10 bg-[#0E182D] p-4">
+    <section className="rounded-md border border-white/10 bg-[#0F1B33] p-4">
       <h2 className="font-bold mb-4">{title}</h2>
       <div className="h-64">{children}</div>
       <details className="mt-2 text-sm">
@@ -122,7 +124,7 @@ export function Insights() {
           <ResponsiveContainer><LineChart data={d.charts.reportsByHour} margin={{ left: -10, right: 10 }}>
             {GRID}<XAxis dataKey="hour" tickFormatter={hourLabel} {...AXIS} /><YAxis allowDecimals={false} {...AXIS} />
             <Tooltip {...TIP} labelFormatter={(h) => hourLabel(Number(h))} cursor={{ stroke: 'rgba(255,255,255,.3)' }} />
-            <Line type="monotone" dataKey="reports" name={t('insights.col.reports')} stroke={SERIES[0]} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, stroke: '#0E182D' }} activeDot={{ r: 6 }} />
+            <Line type="monotone" dataKey="reports" name={t('insights.col.reports')} stroke={SERIES[0]} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, stroke: '#0F1B33' }} activeDot={{ r: 6 }} />
           </LineChart></ResponsiveContainer>
         </ChartCard>
 
@@ -139,7 +141,7 @@ export function Insights() {
             {GRID}<XAxis dataKey="date" tickFormatter={(v) => String(v).slice(5)} {...AXIS} /><YAxis domain={[0, 100]} unit="%" {...AXIS} />
             <Tooltip {...TIP} />
             <Legend wrapperStyle={{ color: '#F4F6FB', fontSize: 12 }} />
-            {d.charts.occupancyShelters.map((name, i) => <Line key={name} type="monotone" dataKey={name} stroke={SERIES[i % SERIES.length]} strokeWidth={2} dot={false} connectNulls />)}
+            {d.charts.occupancyShelters.slice(0, SERIES.length).map((name, i) => <Line key={name} type="monotone" dataKey={name} stroke={SERIES[i % SERIES.length]} strokeWidth={2} dot={false} connectNulls />)}
           </LineChart></ResponsiveContainer>
         </ChartCard>
 
@@ -156,7 +158,7 @@ export function Insights() {
             <CartesianGrid stroke="rgba(255,255,255,.07)" /><XAxis type="number" dataKey="temp" name="°C" unit="°C" reversed {...AXIS} /><YAxis type="number" dataKey="helped" name={t('insights.col.helped')} {...AXIS} />
             <ZAxis range={[80, 80]} />
             <Tooltip {...TIP} cursor={{ strokeDasharray: '3 3' }} />
-            <Scatter data={d.charts.helpedVsTemp} fill={SERIES[0]} stroke="#0E182D" strokeWidth={2} />
+            <Scatter data={d.charts.helpedVsTemp} fill={SERIES[0]} stroke="#0F1B33" strokeWidth={2} />
           </ScatterChart></ResponsiveContainer>
         </ChartCard>
 

@@ -87,7 +87,7 @@ export function Donate() {
                 {plan.allocations.map((a, i) => (
                   <li key={i} className="flex items-center justify-between gap-4 px-4 py-4">
                     <span><span className="font-semibold">{a.name}</span><span className="block text-sm text-paper/60">{hi ? a.reasonHi : a.reasonEn}</span></span>
-                    <span className="text-xl font-extrabold text-ember-400 tabular-nums">{a.blankets}</span>
+                    <span className="text-xl font-semibold text-ember-400 tabular-nums">{a.blankets}</span>
                   </li>
                 ))}
               </ul>
@@ -117,9 +117,9 @@ export function Donate() {
         <section className="space-y-4">
           <h2 className="text-xl font-bold">{t('donate.journeyTitle')}</h2>
           <div className="grid grid-cols-3 gap-4">
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.pledged, L)}</div><div className="text-sm text-paper/70">{t('donate.pledged')}</div></div>
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums text-ok-500">{fmtNum(journey.totals.delivered, L)}</div><div className="text-sm text-paper/70">{t('donate.delivered')}</div></div>
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(journey.totals.drives, L)}</div><div className="text-sm text-paper/70">{t('donate.drives')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums">{fmtNum(journey.totals.pledged, L)}</div><div className="text-sm text-paper/70">{t('donate.pledged')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums text-ok-500">{fmtNum(journey.totals.delivered, L)}</div><div className="text-sm text-paper/70">{t('donate.delivered')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums">{fmtNum(journey.totals.drives, L)}</div><div className="text-sm text-paper/70">{t('donate.drives')}</div></div>
           </div>
           {journey.events.length === 0 ? <Empty title={t('donate.journeyEmpty')} /> : (
             <ol className="relative border-l-2 border-ember-500/50 ml-2 space-y-4">

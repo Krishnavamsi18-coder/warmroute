@@ -12,7 +12,10 @@ export function LanguagePicker() {
   return (
     <main className="min-h-dvh flex flex-col items-center justify-center px-6 py-12 bg-[radial-gradient(ellipse_at_bottom,_#2a1a08_0%,_#070B18_60%)]">
       <Logo className="h-20 w-20 mb-4" />
-      <h1 className="text-2xl font-extrabold text-center">{t('lang.bilingualTitle')}</h1>
+      <h1 className="text-center text-4xl leading-tight">
+        <span className="block">Choose your language</span>
+        <span className="mt-1 block font-[Tiro_Devanagari_Hindi] text-3xl text-snow/85" lang="hi">अपनी भाषा चुनें</span>
+      </h1>
       <div className="mt-8 grid w-full max-w-md gap-4">
         {(['en', 'hi'] as const).map((l, i) => (
           <m.button

@@ -300,3 +300,6 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
   .fade-up { opacity: 1; transform: none; transition: none; }
   .embers { display: none; }
 }
+.pin-pulse { animation: pin-pulse 2.4s var(--ease-move) infinite; }
+@keyframes pin-pulse { 0% { box-shadow: 0 0 0 0 rgb(255 138 61 / 0.45); } 70%, 100% { box-shadow: 0 0 0 16px rgb(255 138 61 / 0); } }
+@media (prefers-reduced-motion: reduce) { .pin-pulse { animation: none; } }

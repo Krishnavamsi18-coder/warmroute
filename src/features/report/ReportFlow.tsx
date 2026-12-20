@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MapPin, PhoneCall } from 'lucide-react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m } from 'framer-motion';
@@ -92,16 +93,33 @@ export function ReportFlow() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-6 space-y-6">
-      <div className="rounded-md bg-danger-600 text-white p-4 flex items-center gap-4">
+      <div role="note" className="flex items-center gap-4 rounded-md border border-danger-500/60 bg-night-700 p-4">
+        <PhoneCall className="h-6 w-6 shrink-0 text-danger-500" strokeWidth={1.75} aria-hidden />
         <p className="flex-1 font-semibold">{t('report.banner112')}</p>
-        <a href="tel:112" className="btn bg-white text-danger-600 shrink-0">{t('home.call112')}</a>
+        <a href="tel:112" className="btn-danger shrink-0 !rounded-full">{t('home.call112')}</a>
       </div>
-      <h1 className="text-[1.85rem] font-extrabold leading-tight">{t('report.title')}</h1>
+      <h1 className="text-4xl leading-[1.05] sm:text-5xl">{t('report.title')}</h1>
+      <ol className="grid grid-cols-4 gap-2" aria-label={t('report.steps')}>
+        {[
+          { k: 'stepLocation', done: phase === 'form' && !!pin },
+          { k: 'stepWho', done: phase === 'form' && people > 0 },
+          { k: 'stepNeeds', done: needs.length > 0 },
+          { k: 'stepSend', done: busy },
+        ].map((st, i, all) => {
+          const current = !st.done && all.slice(0, i).every((x) => x.done);
+          return (
+            <li key={st.k} aria-current={current ? 'step' : undefined}>
+              <span className={`block h-1 rounded-full transition-colors duration-300 ${st.done ? 'bg-ember-500' : current ? 'bg-ember-500/40' : 'bg-white/12'}`} />
+              <span className={`mt-2 block text-sm ${st.done || current ? 'text-snow' : 'text-snow/50'}`}>{t(`report.${st.k}`)}</span>
+            </li>
+          );
+        })}
+      </ol>
 
       {phase === 'explain' && (
         <section className="rounded-md border border-frost-300/30 bg-night-800/70 p-6 space-y-4">
-          <svg viewBox="0 0 24 24" className="h-10 w-10 text-frost-300" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
-          <h2 className="text-xl font-bold">{t('report.permTitle')}</h2>
+          <span className="pin-pulse grid h-16 w-16 place-items-center rounded-full bg-ember-500/12 text-ember-500"><MapPin className="h-8 w-8" strokeWidth={1.75} aria-hidden /></span>
+          <h2 className="text-2xl">{t('report.permTitle')}</h2>
           <p className="text-paper/80">{t('report.permBody')}</p>
           <div className="flex flex-col sm:flex-row gap-4">
             <button className="btn-primary" onClick={() => void useMyLocation()}>{t('report.useLocation')}</button>
@@ -184,7 +202,7 @@ export function ReportFlow() {
       <AnimatePresence>
         {show112 && (
           <m.div className="fixed inset-0 z-50 bg-danger-600 text-white p-6 flex flex-col justify-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="alertdialog" aria-modal="true" aria-labelledby="t112">
-            <h2 id="t112" className="text-3xl font-extrabold leading-tight">{t('report.call112Title')}</h2>
+            <h2 id="t112" className="text-3xl font-semibold leading-tight">{t('report.call112Title')}</h2>
             <p className="text-lg">{t('report.call112Body')}</p>
             <a href="tel:112" className="btn bg-white text-danger-600 text-2xl !min-h-20">{t('home.call112')}</a>
             <button className="btn border-2 border-white text-white" onClick={() => { setShow112(false); if (!needs.includes('not_responding')) setNeeds([...needs, 'not_responding']); }}>{t('report.called112Continue')}</button>

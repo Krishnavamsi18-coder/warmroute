@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Angry, Frown, Meh, Smile, Laugh } from 'lucide-react';
+import { FoldedHandsIcon } from '../../components/icons';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { client, call } from '../../lib/api';
@@ -6,7 +8,7 @@ import { useSession } from '../../app/session';
 import { MicButton, Notice, ReadAloud, Spinner } from '../../components/ui';
 import { RATING_KEYS } from '../../../shared/quality';
 
-const FACES = ['😞', '🙁', '😐', '🙂', '😄'];
+const FACES = [Angry, Frown, Meh, Smile, Laugh];
 
 /** Shelter feedback — opens from the printed QR poster, works without login. */
 export function FeedbackPage() {
@@ -35,7 +37,7 @@ export function FeedbackPage() {
   if (done) {
     return (
       <main className="mx-auto max-w-xl px-4 py-12 space-y-4 text-center">
-        <p className="text-5xl" aria-hidden>🙏</p>
+        <FoldedHandsIcon className="h-16 w-16 text-ember-500" />
         <h1 className="text-2xl font-bold">{t('feedback.thanks')}</h1>
         <p className="text-paper/75">{t('feedback.thanksBody')}</p>
         <button className="btn-ghost" onClick={() => { setDone(null); setRatings({}); setComment(''); }}>{t('feedback.another')}</button>
@@ -47,7 +49,7 @@ export function FeedbackPage() {
     <main className="mx-auto max-w-xl px-4 py-6 space-y-6">
       <div>
         <p className="text-ember-400 font-semibold">{t('feedback.kicker')}</p>
-        <h1 className="text-[1.8rem] font-extrabold leading-tight">{hi ? shelter.nameHi : shelter.nameEn}</h1>
+        <h1 className="text-[1.8rem] font-semibold leading-tight">{hi ? shelter.nameHi : shelter.nameEn}</h1>
         <p className="text-paper/70">{t('feedback.sub')}</p>
       </div>
       <ReadAloud text={t('feedback.readAloud')} />
@@ -60,8 +62,8 @@ export function FeedbackPage() {
           <div className="grid grid-cols-5 gap-2">
             {FACES.map((f, i) => (
               <button key={i} type="button" aria-pressed={ratings[k] === i + 1} aria-label={`${t(`rating.${k}`)}: ${i + 1}/5`}
-                className={`min-h-14 rounded-sm text-3xl border-2 ${ratings[k] === i + 1 ? 'border-ember-500 bg-ember-500/15' : 'border-white/10 bg-night-800/60'}`}
-                onClick={() => setRatings({ ...ratings, [k]: i + 1 })}>{f}</button>
+                className={`grid min-h-16 place-items-center rounded-sm border-2 ${ratings[k] === i + 1 ? 'border-ember-500 bg-ember-500/15 text-ember-400' : 'border-white/10 bg-night-800/60 text-snow/80'}`}
+                onClick={() => setRatings({ ...ratings, [k]: i + 1 })}>{(() => { const F = f; return <F className="h-8 w-8" strokeWidth={1.5} aria-hidden />; })()}</button>
             ))}
           </div>
         </fieldset>

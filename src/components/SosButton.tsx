@@ -91,7 +91,7 @@ export function SosButton() {
           <div className="grid grid-cols-2 gap-2">
             {DIALS.map((d) => (
               <a key={d.n} href={`tel:${d.n}`} className="btn-ghost flex-col !items-start !py-4">
-                <span className="text-xl font-extrabold">{d.n}</span>
+                <span className="text-xl font-semibold">{d.n}</span>
                 <span className="text-sm text-paper/70">{t(`sos.dial.${d.key}`)}</span>
               </a>
             ))}

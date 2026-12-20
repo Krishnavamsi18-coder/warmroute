@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Footprints, ShieldCheck, Building2, HeartHandshake, Landmark, type LucideIcon } from 'lucide-react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { client } from '../../lib/amplify';
@@ -6,7 +7,7 @@ import { useSession } from '../../app/session';
 
 type Choice = 'CITIZEN' | 'OFFICER' | 'SHELTER_MANAGER' | 'DONOR' | 'AUTHORITY';
 const CHOICES: Choice[] = ['CITIZEN', 'OFFICER', 'SHELTER_MANAGER', 'DONOR', 'AUTHORITY'];
-const ICONS: Record<Choice, string> = { CITIZEN: '🧭', OFFICER: '🧣', SHELTER_MANAGER: '🏠', DONOR: '🎁', AUTHORITY: '🏛️' };
+const ICONS: Record<Choice, LucideIcon> = { CITIZEN: Footprints, OFFICER: ShieldCheck, SHELTER_MANAGER: Building2, DONOR: HeartHandshake, AUTHORITY: Landmark };
 
 export function Onboarding() {
   const { t, i18n } = useTranslation();
@@ -59,7 +60,7 @@ export function Onboarding() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">
-      <h1 className="text-3xl font-extrabold">{t('onboarding.title')}</h1>
+      <h1 className="text-3xl font-semibold">{t('onboarding.title')}</h1>
       <p className="mt-2 text-slate-300">{t('onboarding.subtitle')}</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -78,7 +79,7 @@ export function Onboarding() {
         {CHOICES.map((c) => (
           <label key={c} className={`card flex gap-4 items-start cursor-pointer transition ${choice === c ? 'border-ember-500 ring-2 ring-ember-500/40' : 'hover:border-white/20'}`}>
             <input type="radio" name="role" value={c} checked={choice === c} onChange={() => setChoice(c)} className="mt-2 h-5 w-5 accent-ember-500" />
-            <span aria-hidden className="text-3xl">{ICONS[c]}</span>
+            {(() => { const I = ICONS[c]; return <I aria-hidden className="mt-1 h-8 w-8 shrink-0 text-ember-500" strokeWidth={1.75} />; })()}
             <span>
               <span className="block font-bold text-lg">{t(`onboarding.roles.${c}.title`)}</span>
               <span className="block text-slate-300">{t(`onboarding.roles.${c}.body`)}</span>

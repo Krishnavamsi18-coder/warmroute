@@ -4,13 +4,14 @@ import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { speak, listen, voiceInputSupported } from '../../lib/speech';
 import { quoteOfTheNight } from '../../content/quotes';
 import { fmtNum } from '../../lib/format';
+import { Minus, Plus, Inbox, Info, AlertTriangle, CheckCircle2 } from 'lucide-react';
 
 export function PageTitle({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0 max-w-full">
-        <h1 className="text-[1.85rem] leading-tight font-extrabold tracking-tight text-paper break-words">{title}</h1>
-        {sub && <p className="mt-1 text-paper/70 max-w-prose">{sub}</p>}
+        <h1 className="break-words text-4xl leading-[1.05] sm:text-5xl">{title}</h1>
+        {sub && <p className="mt-2 max-w-[60ch] text-lg text-snow/75">{sub}</p>}
       </div>
       {children}
     </div>
@@ -22,11 +23,11 @@ export function Stepper({ value, onChange, min = 0, max = 999, label, big = fals
   const size = big ? 'h-20 w-20 text-4xl' : 'h-14 w-14 text-2xl';
   return (
     <div className="flex items-center gap-4" role="group" aria-label={label}>
-      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.max(min, value - 1))} aria-label={t('ui.decrease', { label })} disabled={value <= min}>−</button>
-      <m.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-extrabold tabular-nums ${big ? 'text-5xl' : 'text-3xl'}`} aria-live="polite">
+      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.max(min, value - 1))} aria-label={t('ui.decrease', { label })} disabled={value <= min}><Minus className={big ? 'h-8 w-8' : 'h-6 w-6'} strokeWidth={1.75} aria-hidden /></button>
+      <m.output key={value} initial={{ scale: 0.85, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className={`min-w-[3ch] text-center font-display tabular-nums ${big ? 'text-6xl' : 'text-4xl'}`} aria-live="polite">
         {fmtNum(value, i18n.language)}
       </m.output>
-      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.min(max, value + 1))} aria-label={t('ui.increase', { label })} disabled={value >= max}>+</button>
+      <button type="button" className={`btn-ghost !p-0 ${size} rounded-full`} onClick={() => onChange(Math.min(max, value + 1))} aria-label={t('ui.increase', { label })} disabled={value >= max}><Plus className={big ? 'h-8 w-8' : 'h-6 w-6'} strokeWidth={1.75} aria-hidden /></button>
     </div>
   );
 }
@@ -62,8 +63,9 @@ export function Skeleton({ className = '' }: { className?: string }) {
 
 export function Empty({ title, body, action }: { title: string; body?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-md border border-dashed border-white/15 p-6 text-center">
-      <p className="font-semibold text-paper">{title}</p>
+    <div className="flex flex-col items-center rounded-md border border-dashed border-white/15 p-8 text-center">
+      <Inbox className="mb-4 h-8 w-8 text-snow/40" strokeWidth={1.5} aria-hidden />
+      <p className="font-semibold text-snow">{title}</p>
       {body && <p className="mt-1 text-paper/65">{body}</p>}
       {action && <div className="mt-4 flex justify-center">{action}</div>}
     </div>
@@ -77,7 +79,13 @@ export function Notice({ tone = 'info', children }: { tone?: 'info' | 'warn' | '
     error: 'border-danger-500/50 bg-danger-500/10 text-red-100',
     ok: 'border-ok-500/50 bg-ok-500/10 text-green-100',
   } as const;
-  return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-md border px-4 py-4 ${map[tone]}`}>{children}</div>;
+  const Icon = { info: Info, warn: AlertTriangle, error: AlertTriangle, ok: CheckCircle2 }[tone];
+  return (
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`flex gap-4 rounded-md border px-4 py-4 ${map[tone]}`}>
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden />
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
 }
 
 /** Circular countdown ring (offers, holds). */
@@ -203,7 +211,7 @@ export function Stat({ label, value, tone = 'paper', hint }: { label: string; va
   const color = { paper: 'text-paper', ember: 'text-ember-400', frost: 'text-frost-300', ok: 'text-ok-500', danger: 'text-danger-500' }[tone];
   return (
     <div className="rounded-md bg-night-800/70 border border-white/8 px-4 py-4">
-      <div className={`text-2xl font-extrabold tabular-nums ${color}`}>{value}</div>
+      <div className={`font-display text-3xl tabular-nums ${color}`}>{value}</div>
       <div className="text-sm text-paper/70">{label}</div>
       {hint && <div className="text-xs text-paper/50 mt-1">{hint}</div>}
     </div>

@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BedDouble, Soup, Stethoscope, Hand } from 'lucide-react';
+import { BlanketIcon } from '../../components/icons';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, m } from 'framer-motion';
@@ -19,7 +21,10 @@ import { officerTitles } from '../../../shared/points';
 type Offer = Schema['Offer']['type'];
 const VEHICLES = ['walk', 'two_wheeler', 'car', 'van'] as const;
 const WISHES = ['blanket', 'shelter', 'food', 'medical', 'left_alone'] as const;
-const WISH_ICON: Record<string, string> = { blanket: '🧣', shelter: '🏠', food: '🍵', medical: '🩺', left_alone: '🤲' };
+const WISH_ICON: Record<string, (p: { className?: string }) => React.ReactNode> = {
+  blanket: (p) => <BlanketIcon {...p} />, shelter: (p) => <BedDouble {...p} strokeWidth={1.75} />, food: (p) => <Soup {...p} strokeWidth={1.75} />,
+  medical: (p) => <Stethoscope {...p} strokeWidth={1.75} />, left_alone: (p) => <Hand {...p} strokeWidth={1.75} />,
+};
 const PUSH_EVERY_MS = 15_000;
 const HIDDEN_STOP_MS = 10 * 60_000;
 
@@ -133,7 +138,7 @@ export function OfficerConsole() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-paper/60">{officer.ngoName}</p>
-          <h1 className="text-[1.9rem] font-extrabold leading-tight">{onDuty ? t('officer.onDutyTitle') : t('officer.offDutyTitle')}</h1>
+          <h1 className="text-[1.9rem] font-semibold leading-tight">{onDuty ? t('officer.onDutyTitle') : t('officer.offDutyTitle')}</h1>
         </div>
         <button className={`btn !min-h-16 !px-8 text-lg ${onDuty ? 'bg-ok-500 text-night-950' : 'btn-primary'}`} disabled={dutyBusy || !!job}
           onClick={() => (onDuty ? void goOffDuty() : setPermOpen(true))} aria-pressed={onDuty}>
@@ -179,10 +184,10 @@ export function OfficerConsole() {
           )}
 
           <section className="grid gap-4 sm:grid-cols-4">
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">{fmtNum(officer.jobsCompleted ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.jobs')}</div></div>
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums text-frost-300">{fmtNum(officer.coldJobs ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.coldJobs')}</div></div>
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums text-ember-400">{fmtNum(officer.nightStreak ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.streak')}</div></div>
-            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-extrabold tabular-nums">★ {fmtNum(officer.rating ?? 0, L, 1)}</div><div className="text-sm text-paper/70">{t('officer.rating')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums">{fmtNum(officer.jobsCompleted ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.jobs')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums text-frost-300">{fmtNum(officer.coldJobs ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.coldJobs')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums text-ember-400">{fmtNum(officer.nightStreak ?? 0, L)}</div><div className="text-sm text-paper/70">{t('officer.streak')}</div></div>
+            <div className="rounded-md bg-night-800/70 px-4 py-4"><div className="text-2xl font-semibold tabular-nums">★ {fmtNum(officer.rating ?? 0, L, 1)}</div><div className="text-sm text-paper/70">{t('officer.rating')}</div></div>
           </section>
           {titles.length > 0 && (
             <div className="flex flex-wrap gap-2" aria-label={t('officer.titles')}>
@@ -251,23 +256,23 @@ function OfferCard({ offer }: { offer: Offer }) {
       <div className="mx-auto w-full max-w-lg flex-1 flex flex-col gap-6 justify-center">
         {offer.kind === 'PRECONFIRM' && <Notice tone="warn">{t('officer.preconfirm')}</Notice>}
         <div className="flex items-center gap-6">
-          <Ring seconds={left} total={60} size={112}><span className="text-3xl font-extrabold tabular-nums">{left}</span></Ring>
+          <Ring seconds={left} total={60} size={112}><span className="text-3xl font-semibold tabular-nums">{left}</span></Ring>
           <div>
             <p className="text-ember-400 font-semibold">{t('officer.newRequest')}</p>
-            <h2 id="offer-title" className="text-2xl font-extrabold leading-tight">{offer.landmark}</h2>
+            <h2 id="offer-title" className="text-2xl font-semibold leading-tight">{offer.landmark}</h2>
           </div>
         </div>
         <dl className="grid grid-cols-3 gap-4 text-center">
-          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.peopleLabel')}</dt><dd className="text-2xl font-extrabold">{offer.peopleCount}</dd></div>
-          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.eta')}</dt><dd className="text-2xl font-extrabold">{Math.round(offer.etaMinutes ?? 0)}′</dd></div>
-          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.distance')}</dt><dd className="text-2xl font-extrabold">{fmtNum(offer.distanceKm, i18n.language, 1)}</dd></div>
+          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.peopleLabel')}</dt><dd className="text-2xl font-semibold">{offer.peopleCount}</dd></div>
+          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.eta')}</dt><dd className="text-2xl font-semibold">{Math.round(offer.etaMinutes ?? 0)}′</dd></div>
+          <div className="rounded-sm bg-night-800 py-4"><dt className="text-xs text-paper/60">{t('officer.distance')}</dt><dd className="text-2xl font-semibold">{fmtNum(offer.distanceKm, i18n.language, 1)}</dd></div>
         </dl>
         {needs && <p className="text-lg"><span className="text-paper/60">{t('officer.needsLabel')}: </span>{needs}</p>}
         {offer.note && <p className="text-paper/85 italic">“{offer.note}”</p>}
         {msg && <Notice tone="warn">{msg}</Notice>}
         <div className="grid grid-cols-2 gap-4">
           <button className="btn-ghost !min-h-16 text-lg" disabled={busy} onClick={() => void respond(false)}>{t('officer.decline')}</button>
-          <button className="btn !min-h-16 text-lg bg-ok-500 text-night-950 font-extrabold" disabled={busy || left <= 0} onClick={() => void respond(true)}>{offer.kind === 'PRECONFIRM' ? t('officer.go') : t('officer.accept')}</button>
+          <button className="btn !min-h-16 text-lg bg-ok-500 text-night-950 font-semibold" disabled={busy || left <= 0} onClick={() => void respond(true)}>{offer.kind === 'PRECONFIRM' ? t('officer.go') : t('officer.accept')}</button>
         </div>
       </div>
     </m.div>
@@ -337,7 +342,7 @@ function ActiveJob({ job, me, vehicle, blanketsInHand, onDone }: { job: Offer; m
     <section className="space-y-6">
       <div className="rounded-md border border-ok-500/40 bg-ok-500/5 p-4">
         <p className="text-ok-500 font-semibold">{t(`jobStatus.${js}`, { defaultValue: js })}</p>
-        <h2 className="text-2xl font-extrabold">{job.landmark}</h2>
+        <h2 className="text-2xl font-semibold">{job.landmark}</h2>
         <p className="text-paper/75">{t('officer.people', { n: job.peopleCount ?? 1 })}{job.needs?.length ? ` · ${job.needs.filter(Boolean).map((n: string | null) => t(`needs.${n}`)).join(', ')}` : ''}</p>
         {job.note && <p className="mt-1 italic text-paper/80">“{job.note}”</p>}
       </div>
@@ -356,7 +361,7 @@ function ActiveJob({ job, me, vehicle, blanketsInHand, onDone }: { job: Offer; m
           <div className="rounded-md bg-night-800/70 p-4">
             <label className="block font-semibold" htmlFor="code">{t('officer.enterCode')}</label>
             <div className="mt-2 flex gap-2">
-              <input id="code" inputMode="numeric" pattern="[0-9]*" maxLength={4} className="field text-center text-3xl tracking-[0.5em] font-extrabold" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 4))} />
+              <input id="code" inputMode="numeric" pattern="[0-9]*" maxLength={4} className="field text-center text-3xl tracking-[0.5em] font-semibold" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 4))} />
               <button className="btn-primary" disabled={code.length !== 4 || busy} onClick={() => void act('HANDOVER', { code })}>{t('officer.verify')}</button>
             </div>
           </div>
@@ -371,7 +376,7 @@ function ActiveJob({ job, me, vehicle, blanketsInHand, onDone }: { job: Offer; m
       {['HANDED_OVER', 'GUIDING', 'AT_SHELTER'].includes(js) && (
         <div className="space-y-4">
           <div className="rounded-md border border-ember-500/50 p-4 bg-ember-500/5">
-            <h3 className="text-2xl font-extrabold">{t('wishes.title')}</h3>
+            <h3 className="text-2xl font-semibold">{t('wishes.title')}</h3>
             <p className="mt-1 font-semibold text-ember-400">{t('wishes.askFirst')}</p>
             <ReadAloud className="mt-4" lang="hi" text={t('wishes.readAllHi')} label={t('wishes.readAll')} />
           </div>
@@ -386,7 +391,7 @@ function ActiveJob({ job, me, vehicle, blanketsInHand, onDone }: { job: Offer; m
                     if (!on && w === 'blanket') setBlanketOpen(true);
                     if (!on && w === 'shelter' && !shelters) void call<{ shelters: ShelterOpt[] }>(client.queries.shelterOptions({ offerId: job.id, beds: job.peopleCount ?? 1 })).then((r) => setShelters(r.shelters ?? [])).catch(() => setShelters([]));
                   }}>
-                  <span className="text-4xl" aria-hidden>{WISH_ICON[w]}</span>
+                  <span className="text-ember-400" aria-hidden>{WISH_ICON[w]?.({ className: 'h-10 w-10' })}</span>
                   <span className="font-bold text-lg leading-tight">{t(`wishes.${w}`)}</span>
                   <span className="text-sm text-paper/70" lang="hi">{t(`wishes.hiLabel.${w}`)}</span>
                 </button>

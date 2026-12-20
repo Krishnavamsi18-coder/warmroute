@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { client, call } from '../../lib/api';
@@ -42,9 +43,9 @@ export function Me() {
 
       {tr && (
         <section className={`rounded-md border p-6 grid grid-cols-3 gap-4 text-center ${tr.priorityTier === 'honor' ? 'border-ember-400 shadow-[0_0_24px_rgba(245,158,11,.25)]' : 'border-white/10'}`}>
-          <div><div className="text-3xl font-extrabold tabular-nums">{fmtNum(tr.trustScore, i18n.language)}</div><div className="text-sm text-paper/70">{t('me.trust')}</div></div>
-          <div><div className="text-3xl font-extrabold tabular-nums text-ember-400">{fmtNum(tr.warmthPoints, i18n.language)}</div><div className="text-sm text-paper/70">{t('me.points')}</div></div>
-          <div><div className="text-3xl font-extrabold">{t(`tier.${tr.priorityTier ?? 'normal'}`)}</div><div className="text-sm text-paper/70">{t('me.tier')}</div></div>
+          <div><div className="text-3xl font-semibold tabular-nums">{fmtNum(tr.trustScore, i18n.language)}</div><div className="text-sm text-paper/70">{t('me.trust')}</div></div>
+          <div><div className="text-3xl font-semibold tabular-nums text-ember-400">{fmtNum(tr.warmthPoints, i18n.language)}</div><div className="text-sm text-paper/70">{t('me.points')}</div></div>
+          <div><div className="text-3xl font-semibold">{t(`tier.${tr.priorityTier ?? 'normal'}`)}</div><div className="text-sm text-paper/70">{t('me.tier')}</div></div>
           {(tr.badges ?? []).filter(Boolean).length > 0 && (
             <div className="col-span-3 flex flex-wrap justify-center gap-2">{tr.badges!.filter(Boolean).map((b) => <span key={b} className="rounded-full border border-ember-500/60 px-4 py-1 text-ember-400 font-semibold">{t(`badges.${b}`)}</span>)}</div>
           )}
@@ -62,7 +63,7 @@ export function Me() {
             <div key={i} className="grid grid-cols-[1fr_1.4fr_auto] gap-2 mb-2">
               <input className="field" aria-label={t('me.contactName')} placeholder={t('me.contactName')} value={c.name} onChange={(e) => setContacts(contacts.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))} />
               <input className="field" type="email" aria-label={t('me.contactEmail')} placeholder="name@example.com" value={c.email} onChange={(e) => setContacts(contacts.map((x, j) => (j === i ? { ...x, email: e.target.value } : x)))} />
-              <button className="btn-ghost !px-4" aria-label={t('me.remove')} onClick={() => setContacts(contacts.filter((_, j) => j !== i))}>✕</button>
+              <button className="btn-ghost !px-4" aria-label={t('me.remove')} onClick={() => setContacts(contacts.filter((_, j) => j !== i))}><X className="h-5 w-5" strokeWidth={1.75} aria-hidden /></button>
             </div>
           ))}
           {contacts.length < 3 && <button className="btn-ghost" onClick={() => setContacts([...contacts, { name: '', email: '' }])}>{t('me.addContact')}</button>}
