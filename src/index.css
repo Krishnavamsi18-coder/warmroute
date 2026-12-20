@@ -288,3 +288,15 @@ html[lang="hi"] :is(h1, h2, h3, .font-display) { font-weight: 400; letter-spacin
 @media (prefers-reduced-motion: reduce) {
   .streak-flame, .chest-shake, .badge-flip, .stamp-in { animation: none; }
 }
+
+/* Saath */
+.fade-up { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-2) var(--ease-enter), transform var(--dur-2) var(--ease-enter); }
+.fade-up.is-in { opacity: 1; transform: none; }
+.post-card { transition: border-color var(--dur-2) var(--ease-move), box-shadow var(--dur-2) var(--ease-move); }
+.post-card.is-glowing { box-shadow: var(--glow-ember); }
+.embers i { position: absolute; bottom: 8px; width: 4px; height: 4px; border-radius: 9999px; background: #FFD9B8; animation: ember-rise 700ms var(--ease-enter) forwards; }
+@keyframes ember-rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-36px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity: 1; transform: none; transition: none; }
+  .embers { display: none; }
+}

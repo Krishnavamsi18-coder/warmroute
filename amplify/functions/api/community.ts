@@ -60,13 +60,16 @@ export async function createPost(ctx: Ctx) {
 export async function reactPost(ctx: Ctx) {
   const sub = requireUser(ctx);
   const c = await db();
-  const kind = String(ctx.args.kind) === 'cheer' ? 'cheer' : 'like';
+  // Saath reactions: like = Shukriya, cheer = Garmi, warmth = Send warmth (press and hold), kambal = Kambal.
+  const FIELDS = { like: 'likes', cheer: 'cheers', warmth: 'warmth', kambal: 'kambals' } as const;
+  const kind = (Object.keys(FIELDS).includes(String(ctx.args.kind)) ? String(ctx.args.kind) : 'like') as keyof typeof FIELDS;
   const post = must(await c.models.Post.get({ id: String(ctx.args.postId) }));
   if (!post) throw new UserError('not_found');
   const id = `${post.id}#${sub}#${kind}`;
   const existing = must(await c.models.Reaction.get({ id }));
-  const field = kind === 'cheer' ? 'cheers' : 'likes';
+  const field = FIELDS[kind];
   const current = (post[field] ?? 0) as number;
+  if (existing && kind === 'warmth') return { ok: true, active: true, count: current }; // warmth is sent once, never taken back
   if (existing) {
     must(await c.models.Reaction.delete({ id }));
     must(await c.models.Post.update({ id: post.id, [field]: Math.max(0, current - 1) }));

@@ -355,6 +355,8 @@ const schema = a
         moderationReason: a.string(),
         likes: a.integer(),
         cheers: a.integer(),
+        warmth: a.integer(),
+        kambals: a.integer(),
         commentCount: a.integer(),
         reports: a.integer(),
         createdAt: a.datetime(),

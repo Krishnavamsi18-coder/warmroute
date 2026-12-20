@@ -120,6 +120,15 @@ export async function deliverFromBatch(code: string, count: number, where: { geo
     const d = must(await c.models.DriveEvent.get({ id: b.driveId }));
     if (d) must(await c.models.DriveEvent.update({ id: d.id, blanketsHandedOver: (d.blanketsHandedOver ?? 0) + n, status: 'LIVE' }));
   }
+  // Saath: one automatic Blanket Journey post when a batch's last blanket is handed over.
+  if ((b.deliveredCount ?? 0) + n >= b.quantity) {
+    await c.models.Post.create({
+      authorName: 'WarmRoute', type: 'drive', language: 'en', translatedTo: 'hi', moderationStatus: 'APPROVED', createdAt: nowIso(),
+      likes: 0, cheers: 0, warmth: 0, kambals: 0, commentCount: 0,
+      textOriginal: `Blanket Journey: all ${b.quantity} blankets from batch ${b.qrCode} have reached people tonight. The last one was handed over near ${where.placeName}.`,
+      textTranslated: `कंबल यात्रा: बैच ${b.qrCode} के सभी ${b.quantity} कंबल आज रात लोगों तक पहुँच गए। आख़िरी कंबल ${where.placeName} के पास दिया गया।`,
+    }).catch(() => null);
+  }
   if (b.owner) {
     await award(b.owner, 'blanket_delivered', {
       quantity: n, geohash5: where.geohash6.slice(0, 5), placeName: where.placeName,

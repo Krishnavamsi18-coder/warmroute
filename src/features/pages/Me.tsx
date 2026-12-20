@@ -99,7 +99,7 @@ export function Me() {
       <nav className="flex flex-wrap gap-4 text-ember-400">
         <Link to="/about" className="underline min-h-12 grid place-items-center">{t('nav.about')}</Link>
         <Link to="/promises" className="underline min-h-12 grid place-items-center">{t('nav.promises')}</Link>
-        <Link to="/community" className="underline min-h-12 grid place-items-center">{t('nav.community')}</Link>
+        <Link to="/saath" className="underline min-h-12 grid place-items-center">{t('nav.community')}</Link>
       </nav>
       <button className="btn-ghost w-full" onClick={() => void s.signOut()}>{t('auth.signOut')}</button>
     </main>
