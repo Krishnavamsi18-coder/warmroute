@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { MapPin, Navigation, KeyRound, BedDouble, Phone, Code, ArrowRight, Play } from 'lucide-react';
+import { MapPin, Navigation, KeyRound, BedDouble, Phone, Code, ArrowRight, Play, Flame, Users, HeartHandshake } from 'lucide-react';
 import { StoryStage } from './story/StoryStage';
 import { Counter, LinkArrow, Section, Skeleton, SplitText, Grain } from '../../components/ui';
 import { usePublicStats } from '../../app/usePublicStats';
@@ -18,14 +18,13 @@ const REPO = 'https://github.com/Krishnavamsi18-coder/warmroute';
 /** Everything after the hero: the pinned story, then the product sections, ending at dawn. */
 export default function HomeRest() {
   const root = useRef<HTMLDivElement>(null);
-  const bg = useRef<HTMLDivElement>(null);
   useGSAP(() => {
-    // Midnight → dawn: one fixed layer, coloured by how far down the page you are.
+    // Midnight → dawn: the page itself warms as you reach the end (reverted when you leave).
     gsap.timeline({ scrollTrigger: { trigger: '#impact', start: 'top bottom', endTrigger: '#quote', end: 'center center', scrub: true } })
-      .to(bg.current, { backgroundColor: '#0F1B33', ease: 'none', duration: 1 })
-      .to(bg.current, { backgroundColor: '#3A5A7A', ease: 'none', duration: 1 })
-      .to(bg.current, { backgroundColor: '#F6C9A8', ease: 'none', duration: 1 })
-      .to(bg.current, { backgroundColor: '#FBEFE6', ease: 'none', duration: 1 });
+      .fromTo(document.body, { backgroundColor: '#070B18' }, { backgroundColor: '#0F1B33', ease: 'none', duration: 1 })
+      .to(document.body, { backgroundColor: '#3A5A7A', ease: 'none', duration: 1 })
+      .to(document.body, { backgroundColor: '#F6C9A8', ease: 'none', duration: 1 })
+      .to(document.body, { backgroundColor: '#FBEFE6', ease: 'none', duration: 1 });
     // Oversized titles slide behind their sections.
     gsap.utils.toArray<HTMLElement>('.big-title').forEach((el) => {
       gsap.fromTo(el, { xPercent: 4 }, { xPercent: -10, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -34,7 +33,6 @@ export default function HomeRest() {
 
   return (
     <div ref={root} className="relative">
-      <div ref={bg} className="pointer-events-none fixed inset-0 -z-10 bg-night-900" aria-hidden />
       <StoryStage mode="scroll" id="story" afterId="after-story" />
       <div id="after-story" tabIndex={-1} className="outline-none">
         <TonightStrip />
@@ -81,7 +79,7 @@ function Statement() {
   const { t } = useTranslation();
   return (
     <Section className="py-24" labelledBy="statement-title">
-      <h2 id="statement-title" className="text-6xl leading-[1] sm:text-8xl">
+      <h2 id="statement-title" className="text-5xl leading-[1] sm:text-8xl">
         <SplitText text={t('home.statement1')} className="block" />
         <SplitText text={t('home.statement2')} className="block text-ember-500" delay={200} />
       </h2>
@@ -97,16 +95,17 @@ function Statement() {
 }
 
 const TILES = [
-  { key: 'report', to: '/report', label: 'home.tileReport' },
-  { key: 'dispatch', to: '/live', label: 'home.tileDispatch' },
-  { key: 'live', to: '/live', label: 'home.tileLive' },
-  { key: 'quest', to: '/quest', label: 'home.tileQuest' },
-  { key: 'saath', to: '/saath', label: 'home.tileSaath' },
-  { key: 'donor', to: '/donate', label: 'home.tileDonor' },
+  { key: 'report', to: '/report', label: 'home.tileReport', Icon: MapPin },
+  { key: 'dispatch', to: '/live', label: 'home.tileDispatch', Icon: Navigation },
+  { key: 'live', to: '/live', label: 'home.tileLive', Icon: BedDouble },
+  { key: 'quest', to: '/quest', label: 'home.tileQuest', Icon: Flame },
+  { key: 'saath', to: '/saath', label: 'home.tileSaath', Icon: Users },
+  { key: 'donor', to: '/donate', label: 'home.tileDonor', Icon: HeartHandshake },
 ];
 
 /** A looping clip of the real app: muted, plays only while in view, poster first. */
 function Tile({ k, to, label, tall }: { k: string; to: string; label: string; tall?: boolean }) {
+  const Icon = TILES.find((x) => x.key === k)?.Icon ?? MapPin;
   const { t } = useTranslation();
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -118,10 +117,13 @@ function Tile({ k, to, label, tall }: { k: string; to: string; label: string; ta
   }, []);
   return (
     <Link to={to} className={`group relative block overflow-hidden rounded-md border border-white/10 bg-night-700 ${tall ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
-      <video ref={ref} className="h-full w-full object-cover object-top transition-transform duration-600 group-hover:scale-[1.02]" muted loop playsInline preload="none" poster={`/media/tiles/${k}.webp`} aria-label={t(label)}>
+      <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(80%_80%_at_30%_20%,#1A2B4A,#0F1B33)]" aria-hidden>
+        <Icon className="h-16 w-16 text-ember-500/80" strokeWidth={1.25} />
+      </div>
+      <video ref={ref} className="relative h-full w-full object-cover object-top transition-transform duration-600 group-hover:scale-[1.02]" muted loop playsInline preload="none" poster={`/media/tiles/${k}.webp`} aria-label={t(label)}>
         <source src={`/media/tiles/${k}.mp4`} type="video/mp4" />
       </video>
-      <span className="absolute left-4 top-4 rounded-full bg-night-900/85 px-4 py-2 text-sm font-semibold">{t(label)}</span>
+      <span className="absolute left-4 top-4 z-10 rounded-full bg-night-900/85 px-4 py-2 text-sm font-semibold">{t(label)}</span>
     </Link>
   );
 }
@@ -137,10 +139,10 @@ function Tiles() {
   }, { scope: cols });
   return (
     <section className="relative overflow-hidden py-24" aria-labelledby="tiles-title">
-      <p className="big-title pointer-events-none absolute left-0 top-12 whitespace-nowrap font-display text-8xl text-white/6 sm:text-9xl" aria-hidden>{t('home.tilesTitle')}</p>
+      <p className="big-title pointer-events-none absolute left-0 top-16 whitespace-nowrap font-display text-7xl uppercase text-white/10 sm:text-9xl" aria-hidden>{t('home.tilesTitle')}</p>
       <Section>
-        <h2 id="tiles-title" className="relative text-3xl">{t('home.tilesTitle')}</h2>
-        <div ref={cols} className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 id="tiles-title" className="sr-only">{t('home.tilesTitle')}</h2>
+        <div ref={cols} className="relative mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="tile-col grid gap-4"><Tile k={TILES[0].key} to={TILES[0].to} label={TILES[0].label} tall /><Tile k={TILES[3].key} to={TILES[3].to} label={TILES[3].label} /></div>
           <div className="tile-col grid gap-4 lg:pt-16"><Tile k={TILES[1].key} to={TILES[1].to} label={TILES[1].label} /><Tile k={TILES[4].key} to={TILES[4].to} label={TILES[4].label} tall /></div>
           <div className="tile-col grid gap-4 sm:col-span-2 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1"><Tile k={TILES[2].key} to={TILES[2].to} label={TILES[2].label} tall /><Tile k={TILES[5].key} to={TILES[5].to} label={TILES[5].label} /></div>
@@ -207,8 +209,8 @@ function HowItWorks() {
   }, { scope: wrap });
   return (
     <section id="how" ref={wrap} className="relative overflow-hidden py-24 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center" aria-labelledby="how-title">
-      <p className="big-title pointer-events-none absolute left-0 top-8 whitespace-nowrap font-display text-8xl text-white/6 sm:text-9xl" aria-hidden>{t('home.howLink')}</p>
-      <Section><h2 id="how-title" className="relative text-3xl">{t('home.howTitle')}</h2></Section>
+      <p className="big-title pointer-events-none absolute left-0 top-16 whitespace-nowrap font-display text-7xl uppercase text-white/10 sm:text-9xl lg:top-[12%]" aria-hidden>{t('home.howLink')}</p>
+      <Section><h2 id="how-title" className="relative mt-16 text-3xl">{t('home.howTitle')}</h2></Section>
       <ol ref={track} className="mt-12 flex flex-col gap-6 px-4 sm:px-6 lg:w-max lg:flex-row lg:pl-[max(24px,calc((100vw-1200px)/2+24px))]">
         {STEPS.map((s, i) => (
           <li key={s.k} className="flex flex-col gap-6 rounded-md border border-white/10 bg-night-700 p-6 lg:w-[440px]">
@@ -332,7 +334,7 @@ function HomeFooter() {
     <footer className="relative overflow-hidden pb-12 pt-24 text-ink">
       <Grain opacity={0.04} />
       <Section className="relative">
-        <p className="max-w-[14ch] font-display text-6xl leading-[1] sm:text-8xl" lang="hi-Latn">{t('home.footerLine')}</p>
+        <p className="max-w-[14ch] font-display text-5xl leading-[1] sm:text-8xl" lang="hi-Latn">{t('home.footerLine')}</p>
         <p className="mt-4 text-lg text-ink/75">{t('home.footerSub')}</p>
         <Link to="/report" className="btn-primary mt-8 !rounded-full">{t('menu.reportSomeone')} <ArrowRight className="h-5 w-5" strokeWidth={1.75} aria-hidden /></Link>
 

@@ -73,7 +73,7 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
       tl.timeScale(tl.duration() / FILM_SECONDS);
       tl.eventCallback('onComplete', () => setPlaying(false));
       ScrollTrigger.create({ trigger: root.current, start: 'top bottom', end: 'bottom top', onLeave: () => { tl.pause(); setPlaying(false); }, onLeaveBack: () => { tl.pause(); setPlaying(false); } });
-      tl.progress(0.02).pause();
+      tl.seek(sceneEnd(tl, 0)).pause();
     }
   }, { scope: root, dependencies: [L, mode], revertOnUpdate: true });
 
@@ -156,11 +156,11 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
       </div>
 
       {/* Scene 3: the real report UI inside her phone */}
-      <div className="st-phone invisible absolute left-1/2 top-1/2 w-[min(280px,64vw)] -translate-x-1/2 -translate-y-1/2" aria-hidden>
+      <div className="st-phone invisible absolute left-1/2 top-[54%] w-[min(280px,62vw)] -translate-x-1/2 -translate-y-1/2" aria-hidden>
         <div className="rounded-md border-4 border-night-600 bg-night-900 p-4 shadow-1">
           <p className="font-display text-xl">{t('story.phoneReport')}</p>
           <p className="text-sm text-snow/70">{t('story.phoneWhere')}</p>
-          <div className="relative mt-4 h-32 overflow-hidden rounded-sm bg-night-700">
+          <div className="relative mt-4 h-20 overflow-hidden rounded-sm bg-night-700 sm:h-32">
             <div className="absolute inset-0 opacity-40" style={{ backgroundImage: 'linear-gradient(#3A5A7A 1px, transparent 1px), linear-gradient(90deg, #3A5A7A 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
             <MapPin className="st-pin absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-full text-ember-500" strokeWidth={2} />
           </div>
@@ -169,7 +169,7 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
               <span key={k} className="st-chip rounded-full border border-ember-500/60 bg-ember-500/12 px-2 py-1 text-sm text-ember-400">{t(k)}</span>
             ))}
           </div>
-          <div className="st-send btn-primary mt-4 w-full !min-h-12">{t('story.phoneSend')}</div>
+          <div className="st-send btn-primary mt-4 w-full !min-h-12 !px-2 text-sm sm:text-base">{t('story.phoneSend')}</div>
           <p className="st-finding mt-2 flex items-center gap-2 text-sm text-frost-300"><Loader2 className="h-4 w-4 animate-spin" />{t('story.phoneFinding')}</p>
         </div>
       </div>
@@ -208,10 +208,10 @@ export function StoryStage({ mode, id, afterId, onReady }: { mode: Mode; id?: st
       </div>
 
       {/* Scene 7: live numbers, the doorways, the call to action */}
-      <div className="st-dawn-ui invisible absolute inset-x-0 top-44 mx-auto max-w-[1200px] px-4 sm:top-48 sm:px-6">
-        <div className="flex flex-wrap gap-8 text-ink">
-          <div><p className="font-display text-6xl tabular-nums">{stats ? fmtNum(stats.peopleHelpedTonight ?? stats.peopleHelpedWeek, L) : '—'}</p><p className="text-sm font-medium">{t(stats?.peopleHelpedTonight ? 'menu.helpedTonight' : 'home.cHelped')}</p></div>
-          <div><p className="font-display text-6xl tabular-nums">{stats ? fmtNum(stats.bedsFree, L) : '—'}</p><p className="text-sm font-medium">{t('menu.bedsFree')}</p></div>
+      <div className="st-dawn-ui invisible absolute inset-x-0 top-60 mx-auto max-w-[1200px] px-4 sm:top-48 sm:px-6">
+        <div className="inline-flex flex-wrap gap-8 rounded-md bg-dawn-100/85 p-4 text-ink sm:bg-transparent sm:p-0">
+          <div><p className="font-display text-5xl tabular-nums sm:text-6xl">{stats ? fmtNum(stats.peopleHelpedTonight || stats.peopleHelpedWeek, L) : '—'}</p><p className="text-sm font-medium">{t(stats?.peopleHelpedTonight ? 'menu.helpedTonight' : 'home.cHelped')}</p></div>
+          <div><p className="font-display text-5xl tabular-nums sm:text-6xl">{stats ? fmtNum(stats.bedsFree, L) : '—'}</p><p className="text-sm font-medium">{t('menu.bedsFree')}</p></div>
         </div>
         {mode === 'scroll' && (
           <div className="mt-6 hidden max-w-[880px] grid-cols-3 gap-4 md:grid">

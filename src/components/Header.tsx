@@ -119,10 +119,10 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/6 bg-night-900">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-2 min-[400px]:px-4 sm:px-6">
           <Link to={s.signedIn ? '/home' : '/'} className="mr-auto flex min-h-12 items-center gap-2" aria-label={t('nav.homeAria')}>
             <Logo className="h-8 w-8" />
-            <span className="font-display text-lg">{t('app.name')}</span>
+            <span className="hidden font-display text-lg min-[420px]:inline">{t('app.name')}</span>
           </Link>
           <nav className={`header-nav hidden items-center gap-1 xl:flex ${collapsed ? 'is-collapsed' : ''}`} aria-label={t('nav.main')} aria-hidden={collapsed || undefined}>
             {TOP_NAV.map((it) => (
@@ -146,7 +146,7 @@ export function Header() {
             </div>
             <Suspense fallback={null}><HelperChat inHeader /></Suspense>
             {s.signedIn && <Bell />}
-            <Link to="/report" className="btn-primary !min-h-12 !rounded-full !px-6 text-sm">{t('nav.report')}</Link>
+            <Link to="/report" className="btn-primary !min-h-12 !rounded-full !px-4 text-sm sm:!px-6">{t('nav.report')}</Link>
             <button type="button" className={`btn-ghost !min-h-12 !rounded-full !px-4 text-sm ${collapsed ? '' : 'xl:hidden'}`} aria-expanded={menu} aria-controls="site-menu" onClick={() => setMenu(true)}>
               <MenuIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden /> <span className="hidden sm:inline">{t('nav.menu')}</span>
             </button>
